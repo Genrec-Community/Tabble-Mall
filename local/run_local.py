@@ -30,6 +30,7 @@ import time
 import urllib.parse
 import urllib.request
 import webbrowser
+from collections.abc import Callable
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -272,6 +273,45 @@ def wait_port_free(port: int, seconds: int) -> bool:
             return True
         time.sleep(0.5)
     return not port_busy(port)
+
+
+def ensure_postgres_up(bin_dir: Path) -> None:
+    """The database can stop on its own after it started (seen on Windows: it was gone by the
+    time the demo was set up). Check it still answers, and start it again if not."""
+    if pg_ready(bin_dir, seconds=5):
+        return
+    say("  the database stopped by itself; starting it again")
+    note_pg_log("database stopped by itself before the demo set-up")
+    start_postgres()
+    if not pg_ready(bin_dir, seconds=60):
+        fail("the database stopped and would not start again:\n" + pg_log_tail())
+
+
+def seed_demo_with_database(bin_dir: Path, seed: Callable[[], int]) -> int:
+    """Run the demo set-up; if the database went away under it, start it again and retry once."""
+    ensure_postgres_up(bin_dir)
+    try:
+        return seed()
+    except OSError as e:  # ConnectionRefusedError and friends: nobody on the database port
+        say(f"  lost the database while setting up the demo ({e.__class__.__name__}); retrying")
+        ensure_postgres_up(bin_dir)
+        try:
+            return seed()
+        except OSError:
+            fail(
+                "the database keeps stopping while MallT starts. Send local\\logs\\postgres.log"
+                " to whoever helps you with MallT. Last lines:\n" + pg_log_tail()
+            )
+            raise  # not reached: fail() exits
+
+
+def note_pg_log(msg: str) -> None:
+    """Leave a marker in postgres.log so a later read shows where MallT noticed the problem."""
+    try:
+        with open(LOGS / "postgres.log", "a", encoding="utf-8") as f:
+            f.write(f"\n--- MallT {time.strftime('%Y-%m-%d %H:%M:%S')}: {msg} ---\n")
+    except OSError:
+        pass
 
 
 def stop_postgres(bin_dir: Path) -> None:
@@ -732,7 +772,7 @@ def main() -> None:
         sys.path.insert(0, str(LOCAL))
         import seed_demo
 
-        if seed_demo.main() == 0:
+        if seed_demo_with_database(bin_dir, seed_demo.main) == 0:
             DEMO_READY.write_text("ok\n", encoding="utf-8")
         start_kitchens()
 
