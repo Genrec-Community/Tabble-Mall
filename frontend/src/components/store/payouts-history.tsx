@@ -54,7 +54,7 @@ function Summary({ s }: { s: StorePayoutSummaryOut }) {
   return (
     <dl className="grid grid-cols-2 gap-3 sm:grid-cols-5">
       {items.map(([label, value, hint]) => (
-        <div key={label} className="rounded-lg border p-3" title={hint}>
+        <div key={label} className="rounded-xl border bg-card p-4 shadow-sm" title={hint}>
           <dt className="text-xs text-muted-foreground">{label}</dt>
           <dd className="text-lg font-semibold">{formatPaise(value)}</dd>
         </div>

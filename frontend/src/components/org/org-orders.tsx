@@ -24,7 +24,7 @@ export function OrgOrders() {
   return (
     <section className="space-y-4">
       <div className="flex items-center gap-3">
-        <h1 className="text-xl font-semibold">Orders</h1>
+        <h1 className="text-2xl font-bold tracking-tight">Orders</h1>
         <NativeSelect aria-label="Show" className="w-40" value={view} onChange={(e) => setView(e.target.value as typeof view)}>
           <option value="active">Open now</option><option value="history">Finished</option><option value="all">All</option>
         </NativeSelect>

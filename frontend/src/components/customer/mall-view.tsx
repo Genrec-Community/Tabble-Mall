@@ -53,7 +53,7 @@ export function MallView({
   return (
     <main className="mx-auto w-full max-w-6xl space-y-5 px-4 pt-5 pb-4">
       <header>
-        <p className="text-xs font-semibold tracking-[0.2em] text-lux-orange uppercase">
+        <p className="text-[11px] font-semibold tracking-[0.12em] text-lux-orange uppercase sm:text-xs sm:tracking-[0.2em]">
           Order from every restaurant · pay once
         </p>
         <h1 className="font-display mt-1 text-3xl leading-tight font-semibold sm:text-4xl">

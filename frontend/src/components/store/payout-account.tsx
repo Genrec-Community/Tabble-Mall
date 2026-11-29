@@ -62,14 +62,14 @@ export function PayoutAccount() {
   return (
     <div className="max-w-2xl space-y-6">
       <div className="space-y-1">
-        <h1 className="text-xl font-semibold">Payouts</h1>
+        <h1 className="text-2xl font-bold tracking-tight">Payouts</h1>
         <p className="text-sm text-muted-foreground">
           Customers pay once for their whole cart. Your share (your items minus a 0.50% payment gateway fee on your part; MallT keeps nothing) is sent to this
           bank account through Zoho Payments as soon as each order is paid. If an order is refunded, your transfer for it is taken back and the customer gets that amount; the fee is not refunded. Your store can take orders once the account is active.
         </p>
       </div>
       {a && (
-        <section className="space-y-2 rounded-lg border p-4" aria-label="Current payout account">
+        <section className="space-y-2 rounded-xl border bg-card p-5 shadow-sm" aria-label="Current payout account">
           <div className="flex items-center justify-between gap-2">
             <h2 className="font-medium">{a.account_name}</h2>
             <Badge variant={a.status === "active" ? "default" : "secondary"}>{STATUS[a.status]}</Badge>
@@ -119,8 +119,8 @@ function AccountForm({ storeId, resubmit, onSaved }: { storeId: string; resubmit
     save.mutate();
   }
   return (
-    <form onSubmit={submit} className="space-y-4">
-      <h2 className="font-medium">{resubmit ? "Submit corrected details" : "Add your bank account"}</h2>
+    <form onSubmit={submit} className="max-w-xl space-y-4 rounded-xl border bg-card p-5 shadow-sm">
+      <h2 className="font-semibold">{resubmit ? "Submit corrected details" : "Add your bank account"}</h2>
       {field("account_name", "Business or account holder name")}
       {field("email", "Email for payout notices", { type: "email" })}
       {field("pan", "PAN", { maxLength: 10, autoCapitalize: "characters" })}

@@ -5,6 +5,7 @@ import { useState } from "react";
 import { toast } from "sonner";
 import { NativeSelect } from "@/components/native-select";
 import { useStoreScope } from "@/components/store/use-store-scope";
+import { TicketPercent } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -103,16 +104,17 @@ export function OffersManager() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-xl font-semibold">Offers and coupons</h1>
+        <h1 className="text-2xl font-bold tracking-tight">Offers and coupons</h1>
         <p className="text-sm text-muted-foreground">
           A discount comes out of your share of the order. Without a code it applies by itself; with a code it is a coupon customers type in. Only the best one applies per order.
         </p>
       </div>
 
       <ul className="space-y-2" aria-label="Your offers">
-        {offers.data?.length === 0 && <li className="text-sm text-muted-foreground">No offers yet.</li>}
+        {offers.data?.length === 0 && <li className="rounded-xl border border-dashed px-4 py-8 text-center text-sm text-muted-foreground">No offers yet. Create your first one below.</li>}
         {offers.data?.map((o: OfferOut) => (
-          <li key={o.id} className="flex flex-wrap items-center gap-3 rounded-lg border p-3">
+          <li key={o.id} className="flex flex-wrap items-center gap-3 rounded-xl border bg-card p-4 shadow-sm">
+            <span className="flex size-10 items-center justify-center rounded-lg bg-brand-tint text-brand-text" aria-hidden><TicketPercent className="size-5" /></span>
             <div className="min-w-0 flex-1">
               <p className="font-medium">{o.title}</p>
               <p className="text-sm text-muted-foreground">{describeOffer(o)}{o.per_customer_limit ? " · once per customer" : ""}</p>
@@ -133,8 +135,8 @@ export function OffersManager() {
       </ul>
 
       {canWrite && (
-        <form onSubmit={submit} className="grid max-w-2xl gap-3 rounded-lg border p-4 sm:grid-cols-2" aria-label="New offer">
-          <h2 className="font-medium sm:col-span-2">New offer</h2>
+        <form onSubmit={submit} className="grid max-w-2xl gap-4 rounded-xl border bg-card p-5 shadow-sm sm:grid-cols-2" aria-label="New offer">
+          <h2 className="font-semibold sm:col-span-2">New offer</h2>
           <div className="space-y-1 sm:col-span-2">
             <Label htmlFor="offer-title">Name customers see</Label>
             <Input id="offer-title" value={draft.title} onChange={set("title")} placeholder="20% off on weekdays" />

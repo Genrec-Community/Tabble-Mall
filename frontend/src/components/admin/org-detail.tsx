@@ -41,7 +41,7 @@ export function AdminOrgDetail() {
       <div>
         <Link href="/admin" className="text-sm text-muted-foreground underline-offset-4 hover:underline">← Organizations</Link>
         <div className="mt-2 flex items-center gap-3">
-          <h1 className="text-xl font-semibold">{o.name}</h1>
+          <h1 className="text-2xl font-bold tracking-tight">{o.name}</h1>
           <Badge variant={o.status === "active" ? "default" : "destructive"}>{o.status}</Badge>
           {o.status === "active" ? (
             <ConfirmDialog

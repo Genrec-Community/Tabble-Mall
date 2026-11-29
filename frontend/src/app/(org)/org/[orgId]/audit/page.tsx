@@ -9,7 +9,7 @@ export default function OrgAuditPage() {
   const { orgId } = useParams<{ orgId: string }>();
   return (
     <section className="space-y-4">
-      <h1 className="text-xl font-semibold">Audit log</h1>
+      <h1 className="text-2xl font-bold tracking-tight">Audit log</h1>
       <AuditTable
         queryKey={["audit", orgId]}
         fetchPage={async (cursor) => unwrap(await auditListOrgAudit({ path: { org_id: orgId }, query: { cursor, limit: 50 } }))}

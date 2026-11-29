@@ -4,6 +4,8 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState, type FormEvent } from "react";
 import { toast } from "sonner";
 import { refreshFeatures, refreshMallPage } from "@/app/actions/revalidate";
+import { Building, Building2, Sparkles, Store, Users } from "lucide-react";
+import { PageHeader, StatTile } from "@/components/dash";
 import { DataTable } from "@/components/data-table";
 import { NativeSelect } from "@/components/native-select";
 import { Badge } from "@/components/ui/badge";
@@ -51,14 +53,35 @@ const purge = (slugs: string[]) => {
 /** The platform owner's one page to switch everything on or off. */
 export function OwnerControls() {
   return (
-    <div className="space-y-10">
-      <div>
-        <h1 className="text-xl font-semibold">Owner controls</h1>
-        <p className="text-sm text-muted-foreground">Every switch takes effect for customers and stores within a few seconds.</p>
-      </div>
+    <div className="space-y-8">
+      <PageHeader
+        eyebrow="Platform owner"
+        title="Owner controls"
+        description="Every switch takes effect for customers and stores within a few seconds."
+      />
+      <Summary />
       <FeatureSwitches />
       <Directory />
       <FeaturedHistory />
+    </div>
+  );
+}
+
+/** Headline counts across the whole platform, from the same directory the toggles use. */
+function Summary() {
+  const directory = useQuery({ queryKey: ["owner-directory"], queryFn: async () => unwrap(await ownerDirectory()) });
+  const features = useQuery({ queryKey: ["owner-features"], queryFn: async () => unwrap(await ownerListFeatures()) });
+  if (!directory.data) return null;
+  const orgs = directory.data.orgs;
+  const malls = orgs.flatMap((o) => o.malls);
+  const stores = malls.flatMap((m) => m.stores);
+  const on = features.data?.filter((f) => f.enabled).length;
+  return (
+    <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+      <StatTile icon={Building} label="Organizations" value={orgs.length} hint={`${orgs.filter((o) => o.status === "active").length} active`} />
+      <StatTile icon={Building2} label="Malls" value={malls.length} hint={`${malls.filter((m) => m.status === "active").length} open to customers`} />
+      <StatTile icon={Store} label="Stores" value={stores.length} hint={`${stores.filter((s) => s.status === "active").length} active`} />
+      <StatTile icon={Sparkles} label="Featured now" value={stores.filter((s) => s.featured).length} hint={on !== undefined ? `${on} of ${features.data!.length} features on` : undefined} tone="good" />
     </div>
   );
 }
@@ -85,9 +108,12 @@ function FeatureSwitches() {
   return (
     <section className="grid gap-4 lg:grid-cols-3" aria-label="Feature switches">
       {GROUPS.map((g) => (
-        <Card key={g.key}>
-          <CardHeader>
-            <CardTitle>{g.title}</CardTitle>
+        <Card key={g.key} className="gap-4">
+          <CardHeader className="border-b">
+            <CardTitle className="flex items-center gap-2">
+              {g.key === "customers" ? <Users className="size-4 text-muted-foreground" aria-hidden /> : g.key === "stores" ? <Store className="size-4 text-muted-foreground" aria-hidden /> : <Sparkles className="size-4 text-muted-foreground" aria-hidden />}
+              {g.title}
+            </CardTitle>
             <CardDescription>{g.hint}</CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
@@ -158,6 +184,7 @@ function Directory() {
         <Card key={o.id}>
           <CardHeader className="flex flex-row items-center justify-between gap-3">
             <CardTitle className="flex items-center gap-2">
+              <Building className="size-4 text-muted-foreground" aria-hidden />
               {o.name} <Badge variant="outline">organization</Badge>
             </CardTitle>
             <ToggleRow id={`org-${o.id}`} label="Active" checked={o.status === "active"} onChange={() => org.mutate(o)} />
@@ -170,10 +197,10 @@ function Directory() {
                   <p className="font-medium">{m.name} <span className="font-mono text-xs text-muted-foreground">/m/{m.slug}</span></p>
                   <ToggleRow id={`mall-${m.id}`} label="Open to customers" checked={m.status === "active"} onChange={() => mall.mutate(m)} />
                 </div>
-                <ul className="divide-y rounded-md border">
+                <ul className="divide-y overflow-hidden rounded-lg border">
                   {m.stores.length === 0 && <li className="p-3 text-sm text-muted-foreground">No stores yet.</li>}
                   {m.stores.map((s) => (
-                    <li key={s.id} className="flex flex-wrap items-center gap-x-6 gap-y-2 p-3">
+                    <li key={s.id} className="flex flex-wrap items-center gap-x-6 gap-y-2 px-4 py-3 hover:bg-muted/40">
                       <span className="min-w-40 flex-1">{s.name}{s.featured && <Badge variant="secondary" className="ml-2">Featured</Badge>}</span>
                       <ToggleRow id={`store-${s.id}`} label="Active" checked={s.status === "active"} onChange={() => store.mutate({ s, mallSlug: m.slug })} />
                       <ToggleRow id={`featured-${s.id}`} label="Featured" checked={s.featured} onChange={() => featured.mutate({ s, mallSlug: m.slug })} />

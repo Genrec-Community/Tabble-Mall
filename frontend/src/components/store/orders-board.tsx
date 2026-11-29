@@ -4,7 +4,8 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useParams } from "next/navigation";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { toast } from "sonner";
-import { Badge } from "@/components/ui/badge";
+import { Bell, BellOff, CalendarClock, Clock, Printer, ReceiptText } from "lucide-react";
+import { PageHeader, Pill } from "@/components/dash";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
@@ -28,10 +29,23 @@ import { useStaffSession } from "@/lib/auth/staff-session";
 import type { Scope } from "@/lib/auth/permissions";
 
 const COLUMNS = [
-  { title: "New", statuses: ["paid"] },
-  { title: "In the kitchen", statuses: ["accepted", "preparing"] },
-  { title: "Ready for pickup", statuses: ["ready"] },
+  { title: "New", statuses: ["paid"], bar: "bg-status-new-fill", hint: "Accept or reject" },
+  { title: "In the kitchen", statuses: ["accepted", "preparing"], bar: "bg-status-preparing-fill", hint: "Being made" },
+  { title: "Ready for pickup", statuses: ["ready"], bar: "bg-status-ready-fill", hint: "Ask for the code" },
 ] as const;
+
+/** Edge colour by urgency, as Tabble's kitchen tickets do (never the only signal: the pill says it too). */
+const EDGE: Record<string, string> = {
+  paid: "before:bg-status-new-fill",
+  accepted: "before:bg-status-accepted-fill",
+  preparing: "before:bg-status-preparing-fill",
+  ready: "before:bg-status-ready-fill",
+};
+const TONE = { paid: "new", accepted: "accepted", preparing: "preparing", ready: "ready" } as const;
+
+function minutesSince(iso: string, now: number) {
+  return Math.max(0, Math.floor((now - new Date(iso).getTime()) / 60_000));
+}
 
 function beep() {
   try {
@@ -55,6 +69,11 @@ export function OrdersBoard({ scope }: { scope: Scope }) {
   useEffect(() => {
     soundRef.current = sound;
   }, [sound]);
+  const [now, setNow] = useState(() => Date.now());
+  useEffect(() => {
+    const t = setInterval(() => setNow(Date.now()), 30_000);
+    return () => clearInterval(t);
+  }, []);
   const [collecting, setCollecting] = useState<StoreOrderOut | null>(null);
   const [declining, setDeclining] = useState<{ order: StoreOrderOut; kind: "reject" | "cancel" } | null>(null);
 
@@ -94,23 +113,43 @@ export function OrdersBoard({ scope }: { scope: Scope }) {
 
   return (
     <section className="space-y-4">
-      <div className="flex items-center gap-3">
-        <h1 className="text-xl font-semibold">Orders</h1>
-        <label className="flex items-center gap-2 text-sm">
-          <input type="checkbox" checked={sound} onChange={(e) => setSound(e.target.checked)} /> Sound alert for new orders
-        </label>
-      </div>
+      <PageHeader
+        title="Orders"
+        description="New orders appear here the moment they are paid. Move each one along as you cook."
+        actions={
+          <label className="flex h-9 cursor-pointer items-center gap-2 rounded-lg border bg-card px-3 text-sm font-medium shadow-xs">
+            <input type="checkbox" className="size-4 accent-primary" checked={sound} onChange={(e) => setSound(e.target.checked)} />
+            {sound ? <Bell className="size-4" aria-hidden /> : <BellOff className="size-4 text-muted-foreground" aria-hidden />}
+            Sound alert for new orders
+          </label>
+        }
+      />
       {orders.isLoading && <p className="text-muted-foreground">Loading…</p>}
-      <div className="grid gap-4 md:grid-cols-3">
+      <div className="grid items-start gap-4 lg:grid-cols-3">
         {COLUMNS.map((col) => {
-          const inColumn = items.filter((o) => (col.statuses as readonly string[]).includes(o.status));
+          // Oldest first, as a kitchen works: the order that has waited longest is at the top.
+          const inColumn = items
+            .filter((o) => (col.statuses as readonly string[]).includes(o.status))
+            .sort((a, b) => a.created_at.localeCompare(b.created_at));
           return (
-            <div key={col.title} className="space-y-3" aria-label={col.title}>
-              <h2 className="font-medium">{col.title} <span className="text-muted-foreground">({inColumn.length})</span></h2>
-              {inColumn.length === 0 && <p className="text-sm text-muted-foreground">Nothing here.</p>}
+            <div key={col.title} className="overflow-hidden rounded-xl border bg-muted/50" aria-label={col.title}>
+              <div className={`h-1 ${col.bar}`} aria-hidden />
+              <div className="flex items-center justify-between px-4 pt-3 pb-2">
+                <h2 className="font-semibold">{col.title}</h2>
+                <span className="num flex h-6 min-w-6 items-center justify-center rounded-full bg-card px-2 text-xs font-semibold shadow-xs">
+                  {inColumn.length}
+                </span>
+              </div>
+              <div className="space-y-3 px-3 pb-3">
+              {inColumn.length === 0 && (
+                <p className="rounded-lg border border-dashed px-3 py-6 text-center text-sm text-muted-foreground">
+                  Nothing here. <span className="block text-xs">{col.hint}</span>
+                </p>
+              )}
               {inColumn.map((o) => (
                 <OrderCard
                   key={o.id}
+                  now={now}
                   order={o}
                   busy={step.isPending}
                   canCancel={canCancel}
@@ -122,6 +161,7 @@ export function OrdersBoard({ scope }: { scope: Scope }) {
                   onReprint={(what) => reprint.mutate({ id: o.id, what })}
                 />
               ))}
+              </div>
             </div>
           );
         })}
@@ -134,6 +174,7 @@ export function OrdersBoard({ scope }: { scope: Scope }) {
 
 function OrderCard(props: {
   order: StoreOrderOut;
+  now: number;
   busy: boolean;
   canCancel: boolean;
   canPrint: boolean;
@@ -144,47 +185,86 @@ function OrderCard(props: {
   onReprint: (what: "ticket" | "bill") => void;
 }) {
   const { order: o, busy } = props;
+  const waited = minutesSince(o.created_at, props.now);
+  const tone = TONE[o.status as keyof typeof TONE] ?? "neutral";
   return (
-    <article className="space-y-2 rounded-lg border p-3" aria-label={`Order ${o.order_no}`}>
-      <div className="flex items-center justify-between">
-        <h3 className="text-lg font-semibold">#{o.order_no}</h3>
-        <Badge variant="secondary">{STORE_STATUS[o.status]}</Badge>
+    <article
+      className={`relative space-y-3 overflow-hidden rounded-lg border bg-card p-4 pl-5 shadow-sm before:absolute before:inset-y-0 before:left-0 before:w-1 ${EDGE[o.status] ?? ""}`}
+      aria-label={`Order ${o.order_no}`}
+    >
+      <div className="flex items-start justify-between gap-2">
+        <div>
+          <h3 className="num text-2xl leading-none font-bold">#{o.order_no}</h3>
+          <p className="mt-1.5 text-xs text-muted-foreground">
+            {o.customer_name ?? "Customer"}
+            {o.customer_phone ? ` · ${o.customer_phone}` : ""}
+          </p>
+        </div>
+        <div className="flex flex-col items-end gap-1">
+          <Pill tone={tone}>{STORE_STATUS[o.status]}</Pill>
+          <span
+            className={`num flex items-center gap-1 text-xs ${waited >= 10 && o.status !== "ready" ? "font-semibold text-brand-text" : "text-muted-foreground"}`}
+            title={new Date(o.created_at).toLocaleTimeString()}
+          >
+            <Clock className="size-3" aria-hidden />
+            {waited < 1 ? "just now" : `${waited} min`}
+          </span>
+        </div>
       </div>
       {o.pickup_at && (
-        <p className="rounded-md bg-amber-100 px-2 py-1 text-sm font-semibold text-amber-900">
+        <p className="flex items-center gap-2 rounded-md bg-status-preparing-fill/15 px-2.5 py-1.5 text-sm font-semibold text-status-preparing">
+          <CalendarClock className="size-4" aria-hidden />
           Scheduled: pickup at {new Date(o.pickup_at).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })}
         </p>
       )}
-      <p className="text-xs text-muted-foreground">
-        {o.customer_name ?? "Customer"} {o.customer_phone ? `· ${o.customer_phone}` : ""} · {new Date(o.created_at).toLocaleTimeString()}
-      </p>
-      <ul className="text-sm">
+      <ul className="space-y-1.5 border-y py-2.5 text-sm">
         {o.lines.map((l, i) => (
-          <li key={i}>
-            <strong>{l.quantity} ×</strong> {l.name}{l.variant_name ? ` (${l.variant_name})` : ""}
-            {l.options.length > 0 && <span className="text-muted-foreground"> — {l.options.map((x) => String(x.name)).join(", ")}</span>}
-            {l.note && <em className="block text-xs">Note: {l.note}</em>}
+          <li key={i} className="flex gap-2.5">
+            <span className="num flex h-5 min-w-6 shrink-0 items-center justify-center rounded bg-secondary px-1 text-xs font-bold">
+              {l.quantity}×
+            </span>
+            <span className="min-w-0">
+              <span className="font-medium">{l.name}{l.variant_name ? ` (${l.variant_name})` : ""}</span>
+              {l.options.length > 0 && <span className="text-muted-foreground"> — {l.options.map((x) => String(x.name)).join(", ")}</span>}
+              {l.note && <em className="block text-xs text-brand-text">Note: {l.note}</em>}
+            </span>
           </li>
         ))}
       </ul>
-      {o.note && <p className="text-sm">Order note: {o.note}</p>}
+      {o.note && <p className="rounded-md bg-secondary px-2.5 py-1.5 text-sm">Order note: {o.note}</p>}
       {(o.discounts ?? []).map((d, i) => (
         <p key={i} className="text-xs text-muted-foreground">
           {d.kind === "combo" ? "Combo" : "Offer"}: {d.name} − {formatPaise(d.amount_paise)}
         </p>
       ))}
-      <p className="text-sm font-medium">{formatPaise(o.total_paise)}</p>
-      <div className="flex flex-wrap gap-2">
-        {o.status === "paid" && (<><Button size="sm" disabled={busy} onClick={() => props.onStep("accept")}>Accept</Button><Button size="sm" variant="outline" onClick={props.onReject}>Reject</Button></>)}
-        {o.status === "accepted" && <Button size="sm" disabled={busy} onClick={() => props.onStep("preparing")}>Start preparing</Button>}
-        {o.status === "preparing" && <Button size="sm" disabled={busy} onClick={() => props.onStep("ready")}>Mark ready</Button>}
-        {o.status === "ready" && <Button size="sm" onClick={props.onCollect}>Customer collecting…</Button>}
-        {props.canCancel && o.status !== "paid" && <Button size="sm" variant="outline" onClick={props.onCancel}>Cancel</Button>}
-        {props.canPrint && (<>
-          <Button size="sm" variant="ghost" onClick={() => props.onReprint("ticket")}>Print KOT</Button>
-          <Button size="sm" variant="ghost" onClick={() => props.onReprint("bill")}>Print bill</Button>
-        </>)}
+      <div className="flex items-center justify-between text-sm">
+        <span className="text-muted-foreground">Total</span>
+        <span className="num font-semibold">{formatPaise(o.total_paise)}</span>
       </div>
+      <div className="flex flex-wrap gap-2">
+        {o.status === "paid" && (
+          <>
+            <Button className="h-11 flex-1" disabled={busy} onClick={() => props.onStep("accept")}>Accept</Button>
+            <Button className="h-11" variant="outline" onClick={props.onReject}>Reject</Button>
+          </>
+        )}
+        {o.status === "accepted" && <Button className="h-11 flex-1" disabled={busy} onClick={() => props.onStep("preparing")}>Start preparing</Button>}
+        {o.status === "preparing" && <Button className="h-11 flex-1" disabled={busy} onClick={() => props.onStep("ready")}>Mark ready</Button>}
+        {o.status === "ready" && <Button className="h-11 flex-1" onClick={props.onCollect}>Customer collecting…</Button>}
+      </div>
+      {(props.canPrint || (props.canCancel && o.status !== "paid")) && (
+        <div className="flex flex-wrap gap-1 border-t pt-2">
+          {props.canPrint && (
+            <>
+              <Button size="sm" variant="ghost" onClick={() => props.onReprint("ticket")}><Printer aria-hidden />Print KOT</Button>
+              <Button size="sm" variant="ghost" onClick={() => props.onReprint("bill")}><ReceiptText aria-hidden />Print bill</Button>
+            </>
+          )}
+          {props.canCancel && o.status !== "paid" && (
+            <Button size="sm" variant="ghost" className="ml-auto text-destructive hover:text-destructive" onClick={props.onCancel}>Cancel</Button>
+          )}
+        </div>
+      )}
     </article>
   );
 }

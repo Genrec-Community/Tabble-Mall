@@ -226,14 +226,17 @@ by the same targets (`uv run --no-project`); its releases are built per OS with 
 > uses the "lux" look of the Genrec-Community/tabble diner screens: black canvas, orange and gold,
 > Montserrat, two-up dish cards with photo or plate, one-tap add, sticky section strip, floating
 > cart bar, top alerts. It is scoped to the `.lux` class (`components/customer/lux.tsx`,
-> `globals.css`); staff dashboards keep stock shadcn until they get their own pass.
+> `globals.css`).
 >
-> **Elsewhere, functionality first.** Build plain, clean,
-> functional screens with stock shadcn/ui components and default styling. No
-> custom visual design, animation or branding work until the owner supplies
-> design inspiration. UI polish is a separate later pass after everything is
-> tested end to end. Keep components cleanly separated from data logic so
-> restyling later doesn't touch behaviour.
+> **Staff dashboards follow Tabble's admin panel** (owner, 2026-11-29; spec
+> `docs/superpowers/specs/2026-11-29-dashboard-ui-upgrade-design.md`): light canvas, white cards,
+> Tabble red only for the main action and real attention, Inter with JetBrains Mono (`.num`) for
+> money and order numbers, status colours by urgency, a light/dark toggle. Every dashboard sits in
+> `StaffShell` (sidebar; a store or organization adds its sections with `useShellSection`), and
+> pages are built from `components/dash.tsx` (`PageHeader`, `Panel`, `StatTile`, `Pill`,
+> `EmptyState`). Colours are tokens in `globals.css`, never raw hex in components. Link names on a
+> page must not contain a sidebar label ("Orders", "Menu", ...): e2e finds sidebar links by name.
+> Keep components cleanly separated from data logic so restyling never touches behaviour.
 
 - TypeScript `strict`. No `any` without a comment explaining why.
 - **All API calls go through the generated client** in `src/lib/api`.

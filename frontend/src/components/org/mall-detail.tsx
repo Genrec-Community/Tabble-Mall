@@ -8,6 +8,7 @@ import { toast } from "sonner";
 import { ConfirmDialog } from "@/components/confirm-dialog";
 import { CombosManager } from "@/components/org/combos-manager";
 import { MallQrCard } from "@/components/org/mall-qr";
+import { Panel } from "@/components/dash";
 import { DataTable, type Column } from "@/components/data-table";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -106,11 +107,11 @@ export function MallDetail() {
   ];
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-6">
       <div>
         <Link href={`/org/${orgId}/malls`} className="text-sm text-muted-foreground underline-offset-4 hover:underline">← Malls</Link>
-        <div className="mt-2 flex items-center gap-3">
-          <h1 className="text-xl font-semibold">{m.name}</h1>
+        <div className="mt-2 flex flex-wrap items-center gap-3">
+          <h1 className="text-2xl font-bold tracking-tight">{m.name}</h1>
           <Badge variant={m.status === "active" ? "default" : "destructive"}>{m.status}</Badge>
           {canMall && (m.status === "active" ? (
             <ConfirmDialog
@@ -136,15 +137,20 @@ export function MallDetail() {
 
       {features.on("mall_qr") && <MallQrCard slug={m.slug} orgId={orgId} mallId={mallId} />}
 
-      {canMall && <EditMallForm key={`${m.name}-${m.city}-${m.address}`} mall={m} onSaved={(updated) => { queryClient.setQueryData(["mall", mallId], updated); refreshPublic(updated.slug); }} />}
+      <Panel
+        title="Stores"
+        description="Each store runs its own kitchen, menu and payouts."
+        actions={canStores && <NewStoreButton mallId={mallId} onCreated={refreshStores} />}
+        bodyClassName="p-0"
+      >
+        {stores.isLoading ? <p className="p-5 text-muted-foreground">Loading…</p> : <DataTable bare columns={columns} rows={stores.data ?? []} rowKey={(s) => s.id} empty="No stores yet." />}
+      </Panel>
 
-      <section className="space-y-3">
-        <div className="flex items-center justify-between">
-          <h2 className="text-lg font-semibold">Stores</h2>
-          {canStores && <NewStoreButton mallId={mallId} onCreated={refreshStores} />}
-        </div>
-        {stores.isLoading ? <p className="text-muted-foreground">Loading…</p> : <DataTable columns={columns} rows={stores.data ?? []} rowKey={(s) => s.id} empty="No stores yet." />}
-      </section>
+      {canMall && (
+        <Panel title="Details" className="max-w-2xl">
+          <EditMallForm key={`${m.name}-${m.city}-${m.address}`} mall={m} onSaved={(updated) => { queryClient.setQueryData(["mall", mallId], updated); refreshPublic(updated.slug); }} />
+        </Panel>
+      )}
 
       {features.on("offers") && canMall && (
         <CombosManager mallId={mallId} stores={stores.data ?? []} canWrite={canMall && m.status === "active"} onChanged={() => refreshPublic(m.slug)} />
@@ -165,7 +171,6 @@ function EditMallForm({ mall, onSaved }: { mall: MallOut; onSaved: (m: MallOut) 
   function submit(e: FormEvent) { e.preventDefault(); save.mutate(); }
   return (
     <form onSubmit={submit} className="max-w-md space-y-4">
-      <h2 className="text-lg font-semibold">Details</h2>
       <div className="space-y-2"><Label htmlFor="edit-mall-name">Name</Label><Input id="edit-mall-name" value={name} required onChange={(e) => setName(e.target.value)} /></div>
       <div className="space-y-2"><Label htmlFor="edit-mall-city">City</Label><Input id="edit-mall-city" value={city} onChange={(e) => setCity(e.target.value)} /></div>
       <div className="space-y-2"><Label htmlFor="edit-mall-address">Address</Label><Input id="edit-mall-address" value={address} onChange={(e) => setAddress(e.target.value)} /></div>

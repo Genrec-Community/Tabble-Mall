@@ -92,11 +92,11 @@ function Editor({ storeId, storeName, initial }: { storeId: string; storeName: s
 
   return (
     <div className="grid gap-8 lg:grid-cols-2">
-      <form onSubmit={submit} className="space-y-6">
-        <h1 className="text-xl font-semibold">Bill &amp; kitchen ticket design</h1>
+      <form onSubmit={submit} className="space-y-5">
+        <h1 className="text-2xl font-bold tracking-tight">Bill &amp; kitchen ticket design</h1>
 
-        <fieldset className="space-y-3">
-          <legend className="font-medium">Top of the bill</legend>
+        <fieldset className="relative rounded-xl border bg-card p-5 pt-14 shadow-sm space-y-3">
+          <legend className="absolute top-5 left-5 font-semibold">Top of the bill</legend>
           <div className="space-y-2"><Label htmlFor="h-name">Shop name (blank = “{storeName}”)</Label><Input id="h-name" maxLength={60} value={d.header_name ?? ""} onChange={(e) => set({ header_name: e.target.value })} /></div>
           <div className="space-y-2"><Label htmlFor="h-addr">Address</Label><Input id="h-addr" maxLength={200} value={d.header_address ?? ""} onChange={(e) => set({ header_address: e.target.value })} /></div>
           <div className="grid grid-cols-2 gap-3">
@@ -116,27 +116,27 @@ function Editor({ storeId, storeName, initial }: { storeId: string; storeName: s
           </div>
         </fieldset>
 
-        <fieldset className="space-y-3">
-          <legend className="font-medium">Bottom of the bill</legend>
+        <fieldset className="relative rounded-xl border bg-card p-5 pt-14 shadow-sm space-y-3">
+          <legend className="absolute top-5 left-5 font-semibold">Bottom of the bill</legend>
           <div className="space-y-2"><Label htmlFor="f-text">Message (clear it to print none)</Label>
             <Input id="f-text" maxLength={120} value={d.footer_text ?? "Thank you"} onChange={(e) => set({ footer_text: e.target.value })} /></div>
         </fieldset>
 
-        <fieldset className="space-y-2">
-          <legend className="font-medium">What the bill shows</legend>
+        <fieldset className="relative rounded-xl border bg-card p-5 pt-14 shadow-sm space-y-2">
+          <legend className="absolute top-5 left-5 font-semibold">What the bill shows</legend>
           {BILL_SWITCHES.map((s) => (
             <label key={s.key} className="flex items-center gap-2 text-sm"><input type="checkbox" checked={flag(s.key, s.dflt)} onChange={(e) => setOpt({ [s.key]: e.target.checked })} />{s.label}</label>
           ))}
         </fieldset>
-        <fieldset className="space-y-2">
-          <legend className="font-medium">What the kitchen ticket shows</legend>
+        <fieldset className="relative rounded-xl border bg-card p-5 pt-14 shadow-sm space-y-2">
+          <legend className="absolute top-5 left-5 font-semibold">What the kitchen ticket shows</legend>
           {TICKET_SWITCHES.map((s) => (
             <label key={s.key} className="flex items-center gap-2 text-sm"><input type="checkbox" checked={flag(s.key, s.dflt)} onChange={(e) => setOpt({ [s.key]: e.target.checked })} />{s.label}</label>
           ))}
           <p className="text-xs text-muted-foreground">Kitchen tickets never show prices.</p>
         </fieldset>
-        <fieldset className="grid gap-3 sm:grid-cols-2">
-          <legend className="mb-1 font-medium">Wording</legend>
+        <fieldset className="relative rounded-xl border bg-card p-5 pt-14 shadow-sm grid gap-3 sm:grid-cols-2">
+          <legend className="absolute top-5 left-5 font-semibold">Wording</legend>
           {LABELS.map((l) => (
             <div key={l.key} className="space-y-1"><Label htmlFor={`l-${l.key}`} className="text-xs">{l.label}</Label>
               <Input id={`l-${l.key}`} maxLength={l.max} value={(o[l.key] as string | null | undefined) ?? ""} onChange={(e) => setOpt({ [l.key]: e.target.value || null })} /></div>
@@ -146,7 +146,7 @@ function Editor({ storeId, storeName, initial }: { storeId: string; storeName: s
         <Button type="submit" disabled={save.isPending}>Save design</Button>
       </form>
 
-      <aside className="space-y-4 lg:sticky lg:top-4 lg:self-start">
+      <aside className="space-y-4 rounded-xl border bg-card p-5 shadow-sm lg:sticky lg:top-4 lg:self-start">
         <div className="flex items-center gap-2">
           <h2 className="font-medium">Preview</h2>
           <NativeSelect aria-label="Paper width" className="w-40" value={String(paper)} onChange={(e) => setPaper(Number(e.target.value))}>

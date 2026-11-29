@@ -73,7 +73,7 @@ export function PaymentsPanel() {
     <div className="space-y-8">
       <section className="space-y-2" aria-labelledby="failed-heading">
         <div className="flex items-center gap-2">
-          <h1 id="failed-heading" className="text-xl font-semibold">Money that needs a person</h1>
+          <h1 id="failed-heading" className="text-2xl font-bold tracking-tight">Money that needs a person</h1>
           {failed.length > 0 && <Badge variant="destructive">{failed.length}</Badge>}
         </div>
         <p className="text-sm text-muted-foreground">
