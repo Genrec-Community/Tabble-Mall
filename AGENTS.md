@@ -222,20 +222,25 @@ by the same targets (`uv run --no-project`); its releases are built per OS with 
 
 ## 8. Frontend rules
 
-> **Customer pages follow Tabble** (owner, 2026-11-24): the customer surface (`/m/...`, `/account/...`)
-> uses the "lux" look of the Genrec-Community/tabble diner screens: black canvas, orange and gold,
-> Montserrat, two-up dish cards with photo or plate, one-tap add, sticky section strip, floating
-> cart bar, top alerts. It is scoped to the `.lux` class (`components/customer/lux.tsx`,
-> `globals.css`).
->
-> **Staff dashboards follow Tabble's admin panel** (owner, 2026-11-29; spec
-> `docs/superpowers/specs/2026-11-29-dashboard-ui-upgrade-design.md`): light canvas, white cards,
-> Tabble red only for the main action and real attention, Inter with JetBrains Mono (`.num`) for
-> money and order numbers, status colours by urgency, a light/dark toggle. Every dashboard sits in
-> `StaffShell` (sidebar; a store or organization adds its sections with `useShellSection`), and
-> pages are built from `components/dash.tsx` (`PageHeader`, `Panel`, `StatTile`, `Pill`,
-> `EmptyState`). Colours are tokens in `globals.css`, never raw hex in components. Link names on a
-> page must not contain a sidebar label ("Orders", "Menu", ...): e2e finds sidebar links by name.
+> **One design language: "Warm Ivory & Paprika"** (owner, 2026-11-29, replacing the earlier Tabble
+> looks; spec `docs/superpowers/specs/2026-11-29-warm-ivory-paprika-design.md`, research
+> `docs/research/2026-11-29-food-ordering-ui-design-direction.md`).
+> - Customer pages (`/m/...`, `/account/...`, scoped to `.lux`): a warm ivory canvas (#FBF8F3), white
+>   cards, big food photos, one paprika accent (#B83A0E) used only for add, cart and pay. Type is
+>   Plus Jakarta Sans, with Fraunces (`font-display`) only for headlines of 22 px and up. Menus are
+>   dish rows (FSSAI mark, name, price, photo on the right with an ADD pill that becomes a
+>   "− n +" stepper). The cart bar shows items, restaurants, total and "no extra charges". No blur
+>   on anything that scrolls.
+> - Staff dashboards: the same warm tokens on a light canvas, with a light/dark toggle. Every
+>   dashboard sits in `StaffShell` (sidebar; a store or organization adds its sections with
+>   `useShellSection`), and pages are built from `components/dash.tsx` (`PageHeader`, `Panel`,
+>   `StatTile`, `Pill`, `EmptyState`). The live order board is dark by default ("Kitchen mode"),
+>   with large order numbers, tickets that turn amber at 8 minutes and red at 15 (always with the
+>   minutes shown), and 56 px action buttons.
+> - Colours are tokens in `globals.css`, never raw hex in components. Customer prices use
+>   `formatPrice` (₹120); bills, reports and payouts keep `formatPaise` (₹120.00).
+> - Link names on a page must not contain a sidebar label ("Orders", "Menu", ...): e2e finds
+>   sidebar links by name.
 > Keep components cleanly separated from data logic so restyling never touches behaviour.
 
 - TypeScript `strict`. No `any` without a comment explaining why.
