@@ -4,25 +4,76 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
+  /* Staff dashboards follow Tabble's admin panel (Genrec-Community/tabble styles/tokens.css):
+     light canvas, white cards, one brand red spent on the main action and on genuine attention.
+     Contrast figures are Tabble's measured ones. */
+  --radius: 0.75rem;
+  --background: #f4f5f7; /* canvas */
+  --foreground: #0e0e0e; /* 17.7 on canvas */
+  --card: #ffffff;
+  --card-foreground: #0e0e0e;
+  --popover: #ffffff;
+  --popover-foreground: #0e0e0e;
+  --primary: #e51924; /* Tabble red; white label 4.67 */
+  --primary-foreground: #ffffff;
+  --secondary: #f2f3f5; /* quiet buttons, chips */
+  --secondary-foreground: #0e0e0e;
+  --muted: #e9ebee;
+  --muted-foreground: #5b6169; /* 5.73 on canvas */
+  --accent: #f2f3f5;
+  --accent-foreground: #0e0e0e;
+  --destructive: #c4151f;
+  --border: #e5e7eb;
+  --input: #cfd4da; /* input edges must read as a boundary */
+  --ring: #0e0e0e;
+  --sidebar: #ffffff;
+  --brand-tint: #fdecec; /* active nav item, soft red wells */
+  --brand-text: #c4151f; /* red text on non-white, 5.54 */
+  /* Order status, allocated by urgency (Tabble): new is loud, accepted quiet. */
+  --status-new: #dc1823;
+  --status-new-fill: #e51924;
+  --status-accepted: #5b6169;
+  --status-accepted-fill: #9aa1aa;
+  --status-preparing: #9a6306;
+  --status-preparing-fill: #c37d08;
+  --status-ready-fill: #16a149;
+  --elev-sm: 0 1px 2px rgb(14 14 14 / 0.06);
+  --elev-md: 0 2px 8px rgb(14 14 14 / 0.08);
+}
+
+/* Tabble's dark staff theme (the kitchen screen). Borders carry elevation here. */
+.dark {
+  color-scheme: dark;
+  --background: #1f2224;
+  --foreground: #ffffff;
+  --card: #26292b;
+  --card-foreground: #ffffff;
+  --popover: #26292b;
+  --popover-foreground: #ffffff;
+  --primary: #e51924;
+  --primary-foreground: #ffffff;
+  --secondary: #393e41;
+  --secondary-foreground: #ffffff;
+  --muted: #191c1e;
+  --muted-foreground: #a4aab3;
+  --accent: #393e41;
+  --accent-foreground: #ffffff;
+  --destructive: #f38c92;
+  --border: #4a5156;
+  --input: #6a7378;
+  --ring: #ffffff;
+  --sidebar: #26292b;
+  --brand-tint: rgb(229 25 36 / 0.18);
+  --brand-text: #f38c92;
+  --status-new: #f38c92;
+  --status-accepted: #a4aab3;
+  --status-accepted-fill: #6a7378;
+  --status-preparing: #f59e0b;
+  --status-preparing-fill: #f59e0b;
+  --status-ready: #1ac359;
+  --status-ready-fill: #16a34a;
+  --elev-sm: 0 0 #0000;
+  --elev-md: 0 0 #0000;
 }
 
 @theme inline {
@@ -48,8 +99,25 @@
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+  --color-sidebar: var(--sidebar);
+  --color-chart-1: var(--chart-1);
+  --color-ink: var(--ink);
+  --color-brand: var(--brand);
+  --color-brand-glow: var(--brand-glow);
+  --color-brand-tint: var(--brand-tint);
+  --color-brand-text: var(--brand-text);
+  --color-status-new: var(--status-new);
+  --color-status-new-fill: var(--status-new-fill);
+  --color-status-accepted: var(--status-accepted);
+  --color-status-accepted-fill: var(--status-accepted-fill);
+  --color-status-preparing: var(--status-preparing);
+  --color-status-preparing-fill: var(--status-preparing-fill);
+  --color-status-ready-fill: var(--status-ready-fill);
+  --shadow-xs: var(--elev-sm);
+  --shadow-sm: var(--elev-sm);
+  --shadow-md: var(--elev-md);
 }
 
 @layer base {
@@ -76,7 +144,7 @@
   --color-food-nonveg: #8b2e16;
   --color-food-egg: #c99a06;
   --color-status-ready: var(--status-ready);
-  --font-display: var(--font-montserrat), var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-montserrat), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
 }
 
 :root {
@@ -115,7 +183,7 @@
   --lux-plate-glow: rgb(255 165 0 / 0.22);
   --lux-plate-line: rgb(255 165 0 / 0.05);
   --lux-hairline: rgb(255 165 0 / 0.45);
-  --font-sans: var(--font-montserrat), var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-montserrat), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   font-family: var(--font-sans);
 }
 
@@ -237,4 +305,34 @@ html.lux body {
   .no-scrollbar {
     scrollbar-width: none;
   }
+}
+
+@keyframes slide-in {
+  from {
+    transform: translateX(-100%);
+  }
+}
+
+/* Money, order numbers and codes line up in columns (Tabble uses a mono face for these). */
+.num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums slashed-zero;
+}
+
+/* Data colour for dashboard charts (single series): dataviz reference blue, validated against the
+   card surface in both themes. Kept apart from the brand red, which means "act". */
+:root {
+  --chart-1: #257de0;
+  /* The sign-in brand panel stays dark in both themes. */
+  --ink: #0e0e0e;
+  --brand: #e51924;
+  --brand-glow: #ff6b72;
+}
+.dark {
+  --chart-1: #338ced;
+}
+
+input[type="checkbox"],
+input[type="radio"] {
+  accent-color: var(--primary);
 }
