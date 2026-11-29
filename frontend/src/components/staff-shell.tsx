@@ -210,7 +210,7 @@ function Frame({ label, nav, children }: { label: string; nav: NavItem[]; childr
 function BrandMark() {
   return (
     <span
-      className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-primary text-sm font-bold text-primary-foreground"
+      className="flex size-8 shrink-0 items-center justify-center rounded-[10px] bg-primary font-display text-lg font-semibold text-primary-foreground"
       aria-hidden
     >
       M

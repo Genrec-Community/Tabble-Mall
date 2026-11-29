@@ -102,14 +102,14 @@ export function monogramOf(name: string): string {
  * (a store adds photos a few at a time, so a half-illustrated menu is normal). */
 export function DishImage({ name, imageUrl, hint, className }: { name: string; imageUrl: string | null; hint: string; className?: string }) {
   return (
-    <span className={cn("relative block aspect-square w-full overflow-hidden bg-black", className)}>
+    <span className={cn("relative block aspect-square w-full overflow-hidden bg-secondary", className)}>
       {imageUrl ? (
         // A plain img: the image host is the store's CDN, not knowable at build time.
         // eslint-disable-next-line @next/next/no-img-element
         <img src={imageUrl} alt="" loading="lazy" decoding="async" className="size-full object-cover" />
       ) : (
         <span aria-hidden="true" className="lux-plate flex size-full items-center justify-center">
-          <span className="flex size-16 flex-col items-center justify-center gap-0.5 rounded-full border border-[#ffa500]/35 bg-[#121212]/40">
+          <span className="flex size-16 flex-col items-center justify-center gap-0.5 rounded-full border border-primary/35 bg-white/70">
             <span className="font-display text-xl leading-none font-semibold text-lux-orange">{monogramOf(name)}</span>
             <Glyph text={name} hint={hint} />
           </span>
@@ -167,6 +167,51 @@ export function QuickAdd({
   );
 }
 
+/** The ADD pill on a dish row's photo: white with paprika text, turning into a solid paprika
+ * "− n +" stepper in the same place once the dish is in the cart. Same labels as QuickAdd. */
+export function AddPill({
+  name,
+  quantity,
+  busy,
+  disabled,
+  onChange,
+}: {
+  name: string;
+  quantity: number;
+  busy?: boolean;
+  disabled?: boolean;
+  onChange: (quantity: number) => void;
+}) {
+  const shell = "flex h-9 w-[6.25rem] items-center rounded-xl text-sm font-extrabold shadow-[0_6px_14px_-6px_rgb(60_40_20/0.45)]";
+  if (quantity === 0) {
+    return (
+      <button
+        type="button"
+        onClick={() => onChange(1)}
+        disabled={disabled || busy}
+        aria-label={`Add ${name}`}
+        className={cn(shell, "cursor-pointer justify-center border border-border bg-card tracking-wide text-primary active:scale-95 disabled:cursor-not-allowed disabled:text-muted-foreground disabled:opacity-80 motion-safe:transition-transform")}
+      >
+        ADD
+      </button>
+    );
+  }
+  const step = "flex h-full w-8 cursor-pointer items-center justify-center rounded-xl active:bg-black/10 disabled:cursor-not-allowed disabled:opacity-50";
+  return (
+    <div role="group" aria-label={`${name} quantity`} className={cn(shell, "justify-between bg-primary text-primary-foreground")}>
+      <button type="button" onClick={() => onChange(quantity - 1)} disabled={busy} aria-label={quantity === 1 ? `Remove ${name}` : `One fewer ${name}`} className={step}>
+        <Minus className="size-4" strokeWidth={3} aria-hidden="true" />
+      </button>
+      <span key={quantity} className="tabular-nums motion-safe:animate-[pop_250ms_ease-out]" aria-live="polite">
+        {quantity}
+      </span>
+      <button type="button" onClick={() => onChange(quantity + 1)} disabled={busy || disabled || quantity >= MAX_QUANTITY} aria-label={`One more ${name}`} className={step}>
+        <Plus className="size-4" strokeWidth={3} aria-hidden="true" />
+      </button>
+    </div>
+  );
+}
+
 /** A section heading trailed by an orange hairline, the way a printed menu rules off its courses. */
 export function SectionHeading({ children, as: Tag = "h2", aside }: { children: React.ReactNode; as?: "h2" | "h3"; aside?: React.ReactNode }) {
   return (
@@ -180,7 +225,7 @@ export function SectionHeading({ children, as: Tag = "h2", aside }: { children: 
 
 /** Grey placeholder blocks while something loads, in the shape of what is coming. */
 export function Skeleton({ className }: { className?: string }) {
-  return <span aria-hidden="true" className={cn("block animate-pulse rounded-2xl bg-[#1c1c1c]", className)} />;
+  return <span aria-hidden="true" className={cn("block animate-pulse rounded-2xl bg-muted", className)} />;
 }
 
 /** Hides the default size name on lines and receipts: "Cheese Burger (Regular)" says nothing. */

@@ -7,7 +7,7 @@ export default function Home() {
     "group flex items-center gap-4 rounded-xl border bg-card p-4 shadow-sm transition-colors hover:border-primary/40 hover:bg-accent";
   return (
     <AuthFrame>
-      <h1 className="text-2xl font-bold tracking-tight">Welcome to MallT</h1>
+      <h1 className="font-display text-[1.75rem] leading-tight font-semibold tracking-tight">Welcome to MallT</h1>
       <p className="mt-1 text-sm text-muted-foreground">Staff and customers sign in from here.</p>
       <div className="mt-6 space-y-3">
         <Link className={card} href="/login">

@@ -120,8 +120,11 @@ export function MenuView({
   }, [popular.data, store.slug, menu.categories, vegOnly]);
   const filtering = deferred !== "" || vegOnly;
 
-  const dish = (p: PublicProductOut, hint: string) => (
+  const bestsellerIds = new Set(bestsellers.map((b) => b.id));
+  const dish = (p: PublicProductOut, hint: string, layout: "row" | "tile" = "row") => (
     <DishCard
+      layout={layout}
+      bestseller={layout === "row" && bestsellerIds.has(p.id)}
       product={p}
       hint={hint}
       canOrder={store.accepting_orders}
@@ -157,9 +160,9 @@ export function MenuView({
             onClick={() => toggle(store.slug)}
             aria-pressed={fav}
             aria-label={fav ? `Remove ${store.name} from favourites` : `Add ${store.name} to favourites`}
-            className="absolute top-3 right-3 flex size-11 items-center justify-center rounded-full bg-black/60 backdrop-blur transition active:scale-90"
+            className="absolute top-3 right-3 flex size-11 items-center justify-center rounded-full bg-white/95 shadow-sm transition active:scale-90"
           >
-            <Heart className={cn("size-5", fav ? "fill-lux-orange text-lux-orange" : "text-white")} aria-hidden="true" />
+            <Heart className={cn("size-5", fav ? "fill-lux-orange text-lux-orange" : "text-foreground")} aria-hidden="true" />
           </button>
         </div>
         <div className="relative z-10 -mt-10 px-4 sm:px-6">
@@ -185,7 +188,7 @@ export function MenuView({
             </p>
           )}
         </div>
-        <dl className="grid grid-cols-3 divide-x divide-white/10 border-t border-white/10 text-center">
+        <dl className="grid grid-cols-3 divide-x divide-border border-t border-border text-center">
           <Stat icon={<Clock className="size-4" />} label="Ready in">
             {dishCount > 0 ? `~${prep} min` : "—"}
           </Stat>
@@ -199,7 +202,7 @@ export function MenuView({
         {!store.accepting_orders && (
           <p
             role="status"
-            className="border-t border-[#ffa500]/20 px-4 py-3 text-sm sm:px-6"
+            className="border-t border-primary/20 px-4 py-3 text-sm sm:px-6"
           >
             This restaurant is not taking orders right now. You can still look
             at the menu.
@@ -224,7 +227,7 @@ export function MenuView({
               onChange={(e) => setQuery(e.target.value)}
               enterKeyHint="search"
               autoComplete="off"
-              className="min-h-12 w-full rounded-full border border-[#ffa500]/40 bg-[#161616] ps-11 pe-11 text-base text-foreground transition placeholder:text-muted-foreground focus:border-[#ffb733] focus:shadow-[0_0_0_4px_rgb(255_165_0/0.15)] focus:outline-none [&::-webkit-search-cancel-button]:appearance-none"
+              className="min-h-12 w-full rounded-full border border-border bg-card ps-11 pe-11 text-base text-foreground transition placeholder:text-muted-foreground focus:border-primary focus:shadow-[0_0_0_4px_rgb(184_58_14/0.15)] focus:outline-none [&::-webkit-search-cancel-button]:appearance-none"
             />
             {query !== "" && (
               <button
@@ -244,7 +247,7 @@ export function MenuView({
               onClick={() => setVegOnly(!vegOnly)}
               className={cn(
                 "flex h-12 shrink-0 items-center gap-1.5 rounded-full border px-4 text-sm font-semibold transition active:scale-95",
-                vegOnly ? "border-[#3fa34d] bg-[#3fa34d]/20 text-[#7fd68a]" : "border-white/10 bg-card text-muted-foreground",
+                vegOnly ? "border-food-veg bg-status-ready/10 text-food-veg" : "border-border bg-card text-muted-foreground",
               )}
             >
               <Leaf className="size-4" aria-hidden="true" /> Veg
@@ -266,7 +269,7 @@ export function MenuView({
       )}
       {filtering && shown.length === 0 && (
         <div className="py-12 text-center">
-          <p className="font-display text-lg font-semibold">
+          <p className="text-lg font-bold">
             {deferred ? <>Nothing matches &ldquo;{deferred}&rdquo;</> : "No veg dishes here"}
           </p>
           <p className="mt-1 text-sm text-muted-foreground">
@@ -278,7 +281,7 @@ export function MenuView({
               setQuery("");
               setVegOnly(false);
             }}
-            className="mt-4 min-h-11 rounded-full border border-[#ffa500]/40 px-5 text-sm font-semibold text-lux-orange"
+            className="mt-4 min-h-11 rounded-full border border-primary/40 px-5 text-sm font-semibold text-lux-orange"
           >
             Show the whole menu
           </button>
@@ -294,7 +297,7 @@ export function MenuView({
           <ul className="no-scrollbar -mx-4 mt-4 flex snap-x gap-3.5 overflow-x-auto px-4 pb-1 sm:mx-0 sm:grid sm:grid-cols-3 sm:px-0 lg:grid-cols-4">
             {bestsellers.map((p) => (
               <li key={p.id} className="w-44 shrink-0 snap-start sm:w-auto">
-                {dish(p, hintOf.get(p.id) ?? "")}
+                {dish(p, hintOf.get(p.id) ?? "", "tile")}
               </li>
             ))}
           </ul>
@@ -307,9 +310,9 @@ export function MenuView({
           className="mt-6 scroll-mt-32"
         >
           <SectionHeading>{category.name}</SectionHeading>
-          <ul className="mt-4 grid grid-cols-2 gap-3.5 sm:grid-cols-3 lg:grid-cols-4">
+          <ul className="mt-1 grid divide-y divide-border sm:grid-cols-2 sm:gap-x-8 sm:divide-y-0 lg:grid-cols-3">
             {category.products.map((p) => (
-              <li key={p.id}>{dish(p, category.name)}</li>
+              <li key={p.id} className="sm:border-b sm:border-border">{dish(p, category.name)}</li>
             ))}
           </ul>
         </section>
@@ -322,7 +325,7 @@ export function MenuView({
           type="button"
           onClick={() => setSectionsOpen(true)}
           aria-haspopup="dialog"
-          className="fixed right-4 bottom-[calc(9.5rem+env(safe-area-inset-bottom))] z-40 flex h-12 items-center gap-2 rounded-full bg-[#111] px-5 text-sm font-bold text-gold shadow-[0_10px_30px_rgb(0_0_0/0.6)] ring-1 ring-gold/40 transition active:scale-95 lg:bottom-28"
+          className="fixed right-4 bottom-[calc(9.5rem+env(safe-area-inset-bottom))] z-40 flex h-12 items-center gap-2 rounded-full bg-foreground px-5 text-sm font-bold text-background shadow-[0_10px_24px_-8px_rgb(28_25_23/0.5)] ring-1 ring-gold/40 transition active:scale-95 lg:bottom-28"
         >
           <List className="size-4" aria-hidden="true" /> Menu
         </button>
@@ -373,7 +376,7 @@ function SectionsSheet({ categories, onClose }: { categories: PublicCategoryOut[
   };
   return (
     <div className="fixed inset-0 z-50 flex items-end justify-end p-4 sm:items-center sm:justify-center" role="presentation">
-      <button type="button" aria-label="Close menu sections" className="absolute inset-0 bg-black/60 motion-safe:animate-[fade-in_150ms_ease-out]" onClick={close} />
+      <button type="button" aria-label="Close menu sections" className="absolute inset-0 bg-black/40 motion-safe:animate-[fade-in_150ms_ease-out]" onClick={close} />
       <div
         role="dialog"
         aria-modal="true"
@@ -387,7 +390,7 @@ function SectionsSheet({ categories, onClose }: { categories: PublicCategoryOut[
                 type="button"
                 autoFocus={i === 0}
                 onClick={() => jump(sectionId(c.id))}
-                className="flex min-h-11 w-full items-center justify-between gap-3 rounded-2xl px-4 text-left text-sm font-semibold hover:bg-white/5 focus-visible:bg-white/5"
+                className="flex min-h-11 w-full items-center justify-between gap-3 rounded-2xl px-4 text-left text-sm font-semibold hover:bg-secondary focus-visible:bg-secondary"
               >
                 <span className="truncate">{c.name}</span>
                 <span className="text-xs text-muted-foreground">{c.products.length}</span>

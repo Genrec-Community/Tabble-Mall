@@ -160,7 +160,7 @@ export function StaffManager({ scope }: { scope: Scope }) {
   return (
     <section className="space-y-4">
       <div className="flex items-center justify-between">
-        <h1 className="text-2xl font-bold tracking-tight">Staff</h1>
+        <h1 className="font-display text-[1.75rem] leading-tight font-semibold tracking-tight">Staff</h1>
         {grantable.length > 0 && (
           <AddStaffButton scope={scope} roles={grantable} onCreated={(s) => { setSecret(s); void refresh(); }} />
         )}

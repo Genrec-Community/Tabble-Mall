@@ -93,7 +93,7 @@ function Editor({ storeId, storeName, initial }: { storeId: string; storeName: s
   return (
     <div className="grid gap-8 lg:grid-cols-2">
       <form onSubmit={submit} className="space-y-5">
-        <h1 className="text-2xl font-bold tracking-tight">Bill &amp; kitchen ticket design</h1>
+        <h1 className="font-display text-[1.75rem] leading-tight font-semibold tracking-tight">Bill &amp; kitchen ticket design</h1>
 
         <fieldset className="relative rounded-xl border bg-card p-5 pt-14 shadow-sm space-y-3">
           <legend className="absolute top-5 left-5 font-semibold">Top of the bill</legend>

@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ShoppingBag } from "lucide-react";
 import { useCart } from "@/components/customer/customer-header";
-import { formatPaise } from "@/lib/money";
+import { formatPrice } from "@/lib/money";
 
 /**
  * The floating bar at the foot of the mall and store pages (after Tabble's "Review order" bar).
@@ -23,17 +23,22 @@ export function CartBar({ mallSlug }: { mallSlug: string }) {
     <div key={count} className="pointer-events-none motion-safe:animate-[pop_350ms_ease-out]">
       <Link
         href={`/m/${mallSlug}/cart`}
-        aria-label={`View cart, ${count} ${count === 1 ? "item" : "items"}, ${formatPaise(data.total_paise)}`}
-        className="lux-gradient pointer-events-auto mx-auto flex min-h-14 max-w-md shadow-gold items-center justify-between gap-3 rounded-full px-2.5 font-semibold transition hover:brightness-110 active:scale-[0.98]"
+        aria-label={`View cart, ${count} ${count === 1 ? "item" : "items"}, ${formatPrice(data.total_paise)}`}
+        className="lux-gradient pointer-events-auto mx-auto flex min-h-[3.75rem] max-w-md items-center justify-between gap-3 rounded-2xl px-4 transition hover:brightness-110 active:scale-[0.98]"
       >
-        <span className="flex size-9 items-center justify-center rounded-full bg-black/15 text-sm font-bold tabular-nums">{count}</span>
-        <span className="flex flex-col items-center leading-tight">
-          <span className="flex items-center gap-1.5 tracking-wide">
-            <ShoppingBag className="size-4" aria-hidden="true" /> View cart
+        <span className="flex min-w-0 flex-col leading-tight">
+          <span className="text-xs font-semibold opacity-90">
+            {count} {count === 1 ? "item" : "items"}
+            {stores > 1 ? ` · ${stores} restaurants` : ""}
           </span>
-          {stores > 1 && <span className="text-[0.6875rem] font-medium opacity-80">from {stores} stores · one payment</span>}
+          <span className="text-base font-extrabold tabular-nums">
+            {formatPrice(data.total_paise)}
+            <span className="ms-1.5 text-xs font-semibold opacity-90">· no extra charges</span>
+          </span>
         </span>
-        <span className="min-w-9 pe-2 text-right text-sm font-bold tabular-nums">{formatPaise(data.total_paise)}</span>
+        <span className="flex shrink-0 items-center gap-1.5 text-[0.9375rem] font-extrabold">
+          <ShoppingBag className="size-4" aria-hidden="true" /> View cart
+        </span>
       </Link>
     </div>
   );

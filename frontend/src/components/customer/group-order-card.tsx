@@ -53,7 +53,7 @@ export function GroupOrderCard({ mallSlug, cart }: { mallSlug: string; cart: Car
         type="button"
         onClick={() => start.mutate()}
         disabled={start.isPending}
-        className="lux-card flex w-full items-center gap-3 rounded-3xl p-4 text-left text-sm hover:bg-white/5"
+        className="lux-card flex w-full items-center gap-3 rounded-3xl p-4 text-left text-sm hover:bg-secondary"
       >
         <Users className="size-5 shrink-0 text-lux-orange" aria-hidden="true" />
         <span>
@@ -64,7 +64,7 @@ export function GroupOrderCard({ mallSlug, cart }: { mallSlug: string; cart: Car
     );
   }
   return (
-    <section aria-label="Group order" className="lux-card space-y-2 rounded-3xl border border-[#ffa500]/30 p-4 text-sm">
+    <section aria-label="Group order" className="lux-card space-y-2 rounded-3xl border border-primary/30 p-4 text-sm">
       <p className="flex items-center gap-2 font-semibold">
         <Users className="size-4 text-lux-orange" aria-hidden="true" /> Group order{g.name ? `: ${g.name}` : ""}
       </p>
@@ -73,7 +73,7 @@ export function GroupOrderCard({ mallSlug, cart }: { mallSlug: string; cart: Car
         <button
           type="button"
           onClick={() => void shareGroup(mallSlug, g.token, g.name)}
-          className="inline-flex min-h-10 items-center gap-1.5 rounded-full bg-white/10 px-4 font-semibold"
+          className="inline-flex min-h-10 items-center gap-1.5 rounded-full bg-secondary px-4 font-semibold"
         >
           <Share2 className="size-4" aria-hidden="true" /> Share link
         </button>

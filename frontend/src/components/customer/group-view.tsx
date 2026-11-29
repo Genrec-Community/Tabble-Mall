@@ -18,7 +18,7 @@ import {
 } from "@/lib/api";
 import { ApiError, ensureOk, unwrap } from "@/lib/api-error";
 import { useCustomerSession } from "@/lib/auth/customer-session";
-import { formatPaise } from "@/lib/money";
+import { formatPrice } from "@/lib/money";
 import { cn } from "@/lib/utils";
 
 /** A group order's shared page: who's in, what they picked, who has paid. */
@@ -106,13 +106,13 @@ export function GroupView({ mallSlug, token }: { mallSlug: string; token: string
           <Link href={`/m/${mallSlug}`} className={cn(LUX_PRIMARY, "inline-flex min-h-12 flex-1 items-center justify-center px-5 text-sm")}>
             Add food
           </Link>
-          <Link href={`/m/${mallSlug}/cart`} className="inline-flex min-h-12 items-center rounded-full border border-white/15 px-5 text-sm font-semibold">
+          <Link href={`/m/${mallSlug}/cart`} className="inline-flex min-h-12 items-center rounded-full border border-border px-5 text-sm font-semibold">
             Pay my share
           </Link>
           <button
             type="button"
             onClick={() => void shareGroup(mallSlug, g.token, g.name)}
-            className="inline-flex min-h-12 items-center gap-1.5 rounded-full bg-white/10 px-5 text-sm font-semibold"
+            className="inline-flex min-h-12 items-center gap-1.5 rounded-full bg-secondary px-5 text-sm font-semibold"
           >
             <Share2 className="size-4" aria-hidden="true" /> Invite
           </button>
@@ -121,7 +121,7 @@ export function GroupView({ mallSlug, token }: { mallSlug: string; token: string
 
       <ul className="space-y-3" aria-label="Who's in">
         {g.members.map((m, i) => (
-          <li key={i} className={cn("lux-card space-y-2 rounded-3xl p-4", m.is_you && "border border-[#ffa500]/30")}>
+          <li key={i} className={cn("lux-card space-y-2 rounded-3xl p-4", m.is_you && "border border-primary/30")}>
             <div className="flex items-baseline justify-between gap-2">
               <p className="flex items-center gap-1.5 font-semibold">
                 {m.is_host && <Crown className="size-4 text-gold" aria-label="Started the group" />}
@@ -130,10 +130,10 @@ export function GroupView({ mallSlug, token }: { mallSlug: string; token: string
               </p>
               {m.paid_paise > 0 ? (
                 <span className="flex items-center gap-1 text-xs font-semibold text-status-ready">
-                  <Check className="size-3.5" aria-hidden="true" /> Paid {formatPaise(m.paid_paise)}
+                  <Check className="size-3.5" aria-hidden="true" /> Paid {formatPrice(m.paid_paise)}
                 </span>
               ) : (
-                <span className="text-xs text-muted-foreground">{m.item_count ? `${m.item_count} items · ${formatPaise(m.total_paise)}` : "Still choosing"}</span>
+                <span className="text-xs text-muted-foreground">{m.item_count ? `${m.item_count} items · ${formatPrice(m.total_paise)}` : "Still choosing"}</span>
               )}
             </div>
             {m.lines.length > 0 && (

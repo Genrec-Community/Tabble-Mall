@@ -78,7 +78,7 @@ export function CountdownRing({ order }: { order: CustomerStoreOrderOut }) {
             <Check className="size-10 text-status-ready motion-safe:animate-[pop_400ms_ease-out]" aria-hidden="true" />
           ) : left != null ? (
             <>
-              <span className="font-display text-3xl leading-none font-bold">{left}</span>
+              <span className="text-3xl leading-none font-bold tabular-nums">{left}</span>
               <span className="text-[0.6875rem] text-muted-foreground">{left === 1 ? "min left" : "mins left"}</span>
             </>
           ) : (
@@ -87,7 +87,7 @@ export function CountdownRing({ order }: { order: CustomerStoreOrderOut }) {
         </span>
       </div>
       <div className="min-w-0 space-y-1">
-        <p className={cn("font-display text-lg leading-snug font-semibold", ready && "text-status-ready")}>
+        <p className={cn("text-lg leading-snug font-bold", ready && "text-status-ready")}>
           {FRIENDLY[order.status] ?? ""}
         </p>
         {cooking && at && (
@@ -129,26 +129,26 @@ export function PickupCodeScreen({
       role="dialog"
       aria-modal="true"
       aria-label="Your pickup code, full screen"
-      className="fixed inset-0 z-[60] flex flex-col items-center justify-center gap-6 bg-black px-6 text-center motion-safe:animate-[fade-in_200ms_ease-out]"
+      className="fixed inset-0 z-[60] flex flex-col items-center justify-center gap-6 bg-background px-6 text-center motion-safe:animate-[fade-in_200ms_ease-out]"
     >
       <button
         type="button"
         autoFocus
         onClick={close}
         aria-label="Close"
-        className="absolute top-[max(1rem,env(safe-area-inset-top))] right-4 flex size-12 items-center justify-center rounded-full bg-white/10"
+        className="absolute top-[max(1rem,env(safe-area-inset-top))] right-4 flex size-12 items-center justify-center rounded-full bg-secondary"
       >
         <X className="size-5" aria-hidden="true" />
       </button>
       <p className="text-sm tracking-[0.3em] text-muted-foreground uppercase">Show this at the counter</p>
       <ul className="space-y-1">
         {stores.map((s) => (
-          <li key={s.id} className="font-display text-xl font-semibold">
+          <li key={s.id} className="text-xl font-bold">
             {s.store_name} <span className="text-sm font-normal text-muted-foreground">· #{s.order_no}</span>
           </li>
         ))}
       </ul>
-      <p className="rounded-3xl bg-gold px-8 py-6 font-mono text-[clamp(4rem,22vw,9rem)] leading-none font-bold tracking-[0.15em] text-on-gold shadow-[0_0_80px_rgb(247_181_56/0.35)]">
+      <p className="rounded-3xl bg-foreground px-8 py-6 text-[clamp(4rem,22vw,9rem)] leading-none font-extrabold tracking-[0.15em] text-background tabular-nums">
         {code}
       </p>
       <p className="max-w-xs text-sm text-muted-foreground">
@@ -163,7 +163,7 @@ export function FullScreenButton({ onClick }: { onClick: () => void }) {
     <button
       type="button"
       onClick={onClick}
-      className="mx-auto mt-2 flex min-h-10 items-center gap-1.5 rounded-full border border-white/15 px-4 text-xs font-semibold text-foreground hover:border-gold/50"
+      className="mx-auto mt-2 flex min-h-10 items-center gap-1.5 rounded-full border border-border px-4 text-xs font-semibold text-foreground hover:border-gold/50"
     >
       <Maximize2 className="size-3.5" aria-hidden="true" /> Show code full screen
     </button>

@@ -63,7 +63,7 @@ export function CouponBox({ mallSlug, cart, onCart }: { mallSlug: string; cart: 
             onChange={(e) => setCode(e.target.value.toUpperCase())}
             placeholder="Have a coupon code?"
             maxLength={20}
-            className="h-11 min-w-0 flex-1 rounded-xl border border-white/15 bg-black px-3 uppercase placeholder:normal-case"
+            className="h-11 min-w-0 flex-1 rounded-xl border border-input bg-card px-3 uppercase placeholder:normal-case"
           />
           <button
             type="submit"

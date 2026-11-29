@@ -31,13 +31,14 @@ export function GoesWellWith({ mallSlug, cart }: { mallSlug: string; cart: CartO
   if (list.length === 0) return null;
   return (
     <section aria-label="Goes well with" className="space-y-3">
-      <h2 className="font-display flex items-center gap-2 text-lg font-semibold">
+      <h2 className="flex items-center gap-2 text-lg font-bold">
         <Sparkles className="size-4 text-gold" aria-hidden="true" /> Goes well with your order
       </h2>
       <ul className="no-scrollbar -mx-4 flex snap-x gap-3 overflow-x-auto px-4 pb-1">
         {list.map((it) => (
           <li key={it.product.id} className="w-40 shrink-0 snap-start sm:w-44">
             <DishCard
+              layout="tile"
               product={it.product}
               hint={it.store_name}
               storeName={it.store_name}

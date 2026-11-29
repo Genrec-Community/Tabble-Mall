@@ -37,7 +37,7 @@ export function OffersStrip({ mallSlug, data }: { mallSlug: string; data: Public
           <li key={o.id} className="snap-start">
             <Link
               href={`/m/${mallSlug}/s/${o.store_slug}`}
-              className="lux-card flex h-full w-60 flex-col gap-0.5 rounded-2xl px-3 py-2.5 hover:border-[#ffa500]/40"
+              className="lux-card flex h-full w-60 flex-col gap-0.5 rounded-2xl px-3 py-2.5 hover:border-primary/40"
             >
               <span className="flex items-center gap-1.5 text-sm font-semibold">
                 <BadgePercent className="size-4 text-lux-orange" aria-hidden="true" /> {o.title}

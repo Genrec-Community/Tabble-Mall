@@ -26,7 +26,7 @@ import { Label } from "@/components/ui/label";
 import { cartAddLine, type PublicProductOut } from "@/lib/api";
 import { ApiError, unwrap } from "@/lib/api-error";
 import { useCustomerSession } from "@/lib/auth/customer-session";
-import { formatPaise } from "@/lib/money";
+import { formatPrice } from "@/lib/money";
 import { cn } from "@/lib/utils";
 
 const REASON = {
@@ -36,7 +36,7 @@ const REASON = {
 
 /** Bottom sheet on a phone, centred dialog on a wide screen. */
 export const SHEET =
-  "top-auto bottom-0 left-0 max-w-none translate-x-0 translate-y-0 gap-0 overflow-hidden rounded-t-3xl rounded-b-none border-[#ffa500]/20 p-0 " +
+  "top-auto bottom-0 left-0 max-w-none translate-x-0 translate-y-0 gap-0 overflow-hidden rounded-t-3xl rounded-b-none border-primary/20 p-0 " +
   "data-[state=open]:slide-in-from-bottom-4 data-[state=open]:zoom-in-100 " +
   "sm:top-[50%] sm:left-[50%] sm:max-w-md sm:translate-x-[-50%] sm:translate-y-[-50%] sm:rounded-3xl";
 
@@ -180,14 +180,14 @@ export function DishSheet({
                     <input
                       type="radio"
                       name="variant"
-                      className="accent-[#f7b538]"
+                      className="accent-primary"
                       checked={variantId === v.id}
                       disabled={!v.available}
                       onChange={() => setVariantId(v.id)}
                     />
                     <span className="flex-1">{v.name}</span>
                     <span className="text-lux-orange">
-                      {formatPaise(v.price_paise)}
+                      {formatPrice(v.price_paise)}
                     </span>
                     {!v.available && (
                       <span className="text-destructive">(sold out)</span>
@@ -219,7 +219,7 @@ export function DishSheet({
                       <input
                         type={g.max_select === 1 ? "radio" : "checkbox"}
                         name={g.id}
-                        className="accent-[#f7b538]"
+                        className="accent-primary"
                         checked={on}
                         disabled={!o.available}
                         onChange={() => toggle(g.id, o.id, g.max_select)}
@@ -232,7 +232,7 @@ export function DishSheet({
                       <span className="flex-1">{o.name}</span>
                       {o.price_delta_paise > 0 && (
                         <span className="text-muted-foreground">
-                          +{formatPaise(o.price_delta_paise)}
+                          +{formatPrice(o.price_delta_paise)}
                         </span>
                       )}
                     </label>
@@ -253,7 +253,7 @@ export function DishSheet({
             </div>
           </div>
         </div>
-        <DialogFooter className="flex-row items-center gap-3 border-t border-[#ffa500]/20 bg-card px-5 pt-3 pb-safe sm:justify-between">
+        <DialogFooter className="flex-row items-center gap-3 border-t border-primary/20 bg-card px-5 pt-3 pb-safe sm:justify-between">
           <div
             role="group"
             aria-label="Quantity"
@@ -286,7 +286,7 @@ export function DishSheet({
           >
             {missing
               ? `Choose ${missing.name}`
-              : `Add to cart · ${formatPaise(unit * quantity)}`}
+              : `Add to cart · ${formatPrice(unit * quantity)}`}
           </Button>
         </DialogFooter>
       </DialogContent>

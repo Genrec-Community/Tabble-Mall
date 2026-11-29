@@ -104,7 +104,7 @@ export function OffersManager() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight">Offers and coupons</h1>
+        <h1 className="font-display text-[1.75rem] leading-tight font-semibold tracking-tight">Offers and coupons</h1>
         <p className="text-sm text-muted-foreground">
           A discount comes out of your share of the order. Without a code it applies by itself; with a code it is a coupon customers type in. Only the best one applies per order.
         </p>

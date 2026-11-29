@@ -4,74 +4,78 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  /* Staff dashboards follow Tabble's admin panel (Genrec-Community/tabble styles/tokens.css):
-     light canvas, white cards, one brand red spent on the main action and on genuine attention.
-     Contrast figures are Tabble's measured ones. */
+  /* "Warm Ivory & Paprika" (docs/research/2026-11-29-food-ordering-ui-design-direction.md).
+     Staff dashboards: a warm light canvas, white cards, one paprika accent spent on the main
+     action and on genuine attention. Contrast ratios are WCAG, measured on the canvas. */
   --radius: 0.75rem;
-  --background: #f4f5f7; /* canvas */
-  --foreground: #0e0e0e; /* 17.7 on canvas */
+  --background: #f7f4ef; /* canvas */
+  --foreground: #1c1917; /* 15.8 */
   --card: #ffffff;
-  --card-foreground: #0e0e0e;
+  --card-foreground: #1c1917;
   --popover: #ffffff;
-  --popover-foreground: #0e0e0e;
-  --primary: #e51924; /* Tabble red; white label 4.67 */
+  --popover-foreground: #1c1917;
+  --primary: #b83a0e; /* paprika; white label 5.75 */
   --primary-foreground: #ffffff;
-  --secondary: #f2f3f5; /* quiet buttons, chips */
-  --secondary-foreground: #0e0e0e;
-  --muted: #e9ebee;
-  --muted-foreground: #5b6169; /* 5.73 on canvas */
-  --accent: #f2f3f5;
-  --accent-foreground: #0e0e0e;
-  --destructive: #c4151f;
-  --border: #e5e7eb;
-  --input: #cfd4da; /* input edges must read as a boundary */
-  --ring: #0e0e0e;
+  --secondary: #f3eee7; /* quiet buttons, chips */
+  --secondary-foreground: #1c1917;
+  --muted: #efe9e1;
+  --muted-foreground: #57534e; /* 6.8 */
+  --accent: #f3eee7;
+  --accent-foreground: #1c1917;
+  --destructive: #b91c1c;
+  --border: #e7e0d6;
+  --input: #d3c9bc; /* input edges must read as a boundary */
+  --ring: #b83a0e;
   --sidebar: #ffffff;
-  --brand-tint: #fdecec; /* active nav item, soft red wells */
-  --brand-text: #c4151f; /* red text on non-white, 5.54 */
-  /* Order status, allocated by urgency (Tabble): new is loud, accepted quiet. */
-  --status-new: #dc1823;
-  --status-new-fill: #e51924;
-  --status-accepted: #5b6169;
-  --status-accepted-fill: #9aa1aa;
-  --status-preparing: #9a6306;
-  --status-preparing-fill: #c37d08;
-  --status-ready-fill: #16a149;
-  --elev-sm: 0 1px 2px rgb(14 14 14 / 0.06);
-  --elev-md: 0 2px 8px rgb(14 14 14 / 0.08);
+  --brand-tint: #fbede5; /* active nav item, soft paprika wells */
+  --brand-text: #9a3412; /* paprika text on tints, 6.9 */
+  /* Order status by urgency, each always paired with a word or icon: new is blue (needs a
+     decision), preparing amber, ready green; red is kept for late. */
+  --status-new: #1d4ed8;
+  --status-new-fill: #2563eb;
+  --status-accepted: #57534e;
+  --status-accepted-fill: #a8a29e;
+  --status-preparing: #b45309;
+  --status-preparing-fill: #d97706;
+  --status-ready-fill: #15803d;
+  --status-late: #b91c1c;
+  --elev-sm: 0 1px 2px rgb(60 40 20 / 0.05);
+  --elev-md: 0 6px 16px -6px rgb(60 40 20 / 0.14);
 }
 
-/* Tabble's dark staff theme (the kitchen screen). Borders carry elevation here. */
+/* Warm dark: the kitchen board, and staff who pick dark. Flat; borders carry elevation. */
 .dark {
   color-scheme: dark;
-  --background: #1f2224;
-  --foreground: #ffffff;
-  --card: #26292b;
-  --card-foreground: #ffffff;
-  --popover: #26292b;
-  --popover-foreground: #ffffff;
-  --primary: #e51924;
-  --primary-foreground: #ffffff;
-  --secondary: #393e41;
-  --secondary-foreground: #ffffff;
-  --muted: #191c1e;
-  --muted-foreground: #a4aab3;
-  --accent: #393e41;
-  --accent-foreground: #ffffff;
-  --destructive: #f38c92;
-  --border: #4a5156;
-  --input: #6a7378;
-  --ring: #ffffff;
-  --sidebar: #26292b;
-  --brand-tint: rgb(229 25 36 / 0.18);
-  --brand-text: #f38c92;
-  --status-new: #f38c92;
-  --status-accepted: #a4aab3;
-  --status-accepted-fill: #6a7378;
-  --status-preparing: #f59e0b;
-  --status-preparing-fill: #f59e0b;
-  --status-ready: #1ac359;
-  --status-ready-fill: #16a34a;
+  --background: #14110f;
+  --foreground: #f5f0e8;
+  --card: #1e1a17;
+  --card-foreground: #f5f0e8;
+  --popover: #1e1a17;
+  --popover-foreground: #f5f0e8;
+  --primary: #ff7a3d; /* dark label on it, 7.3 */
+  --primary-foreground: #1c1917;
+  --secondary: #2a2420;
+  --secondary-foreground: #f5f0e8;
+  --muted: #1a1613;
+  --muted-foreground: #b9afa3;
+  --accent: #2a2420;
+  --accent-foreground: #f5f0e8;
+  --destructive: #f87171;
+  --border: #332c27;
+  --input: #4a413a;
+  --ring: #ff7a3d;
+  --sidebar: #1a1613;
+  --brand-tint: rgb(255 122 61 / 0.16);
+  --brand-text: #ff9a66;
+  --status-new: #8fb0f5;
+  --status-new-fill: #5b8def;
+  --status-accepted: #b9afa3;
+  --status-accepted-fill: #78716c;
+  --status-preparing: #f2a93b;
+  --status-preparing-fill: #f2a93b;
+  --status-ready: #3fb96b;
+  --status-ready-fill: #3fb96b;
+  --status-late: #f05252;
   --elev-sm: 0 0 #0000;
   --elev-md: 0 0 #0000;
 }
@@ -99,7 +103,9 @@
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-fraunces), Georgia, ui-serif, serif;
+  --color-status-late: var(--status-late);
   --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
   --color-sidebar: var(--sidebar);
   --color-chart-1: var(--chart-1);
@@ -130,66 +136,64 @@
 }
 
 /* ==========================================================================
-   Customer surface ("lux"), after the Tabble diner QR screens: pure black, brand orange and
-   gold, Montserrat. Scoped to `.lux` (set on <html> by <LuxTheme/> while a customer page is
-   mounted, and on the page wrapper for the server render), so staff dashboards keep the stock
-   shadcn look. It only re-points the shadcn tokens, so every stock component follows.
+   Customer surface (the `.lux` scope, set on <html> by <LuxTheme/> while a customer page is
+   mounted and on the page wrapper for the server render): warm ivory canvas, white cards, big
+   food photos, one paprika accent for add / cart / pay, Plus Jakarta Sans with Fraunces for
+   large headlines. It only re-points the shadcn tokens, so every stock component follows.
    ========================================================================== */
 
 @theme inline {
   --color-gold: var(--gold);
   --color-gold-hover: var(--gold-hover);
   --color-on-gold: var(--on-gold);
-  --color-food-veg: #138a36;
-  --color-food-nonveg: #8b2e16;
-  --color-food-egg: #c99a06;
+  --color-food-veg: #14803a;
+  --color-food-nonveg: #7a3b12;
+  --color-food-egg: #a16207;
   --color-status-ready: var(--status-ready);
-  --font-display: var(--font-montserrat), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --color-tag: var(--tag);
 }
 
 :root {
-  --gold: #f7b538;
-  --gold-hover: #ffb800;
-  --on-gold: #1a1408;
-  --status-ready: #117f3a;
+  --gold: #b83a0e;
+  --gold-hover: #9a3412;
+  --on-gold: #ffffff;
+  --status-ready: #15803d;
+  --tag: #8a6a1f; /* "Bestseller" and similar earned labels, 5.2 on white */
 }
 
 .lux {
-  color-scheme: dark;
-  --background: #000000;
-  --foreground: #ffffff;
-  --card: #121212;
-  --card-foreground: #ffffff;
-  --popover: #121212;
-  --popover-foreground: #ffffff;
-  --primary: #ffa500;
-  --primary-foreground: #1a1408;
-  --secondary: #1c1c1c;
-  --secondary-foreground: #ffffff;
-  --muted: #1c1c1c;
-  --muted-foreground: #e0e0e0;
-  --accent: #1c1c1c;
-  --accent-foreground: #ffffff;
-  --destructive: #ff6b6b;
-  --border: rgb(255 165 0 / 0.2);
-  --input: rgb(255 165 0 / 0.45);
-  --ring: #ffa500;
-  --status-ready: #6ecf77;
-  --lux-orange: #ffa500;
-  --lux-orange-text: #ffb733;
-  --lux-glass: rgb(20 20 20 / 0.78);
-  --lux-card-edge: rgb(255 255 255 / 0.08);
-  --lux-highlight: rgb(255 255 255 / 0.06);
-  --lux-plate-glow: rgb(255 165 0 / 0.22);
-  --lux-plate-line: rgb(255 165 0 / 0.05);
-  --lux-hairline: rgb(255 165 0 / 0.45);
-  --font-sans: var(--font-montserrat), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  color-scheme: light;
+  --background: #fbf8f3;
+  --foreground: #1c1917;
+  --card: #ffffff;
+  --card-foreground: #1c1917;
+  --popover: #ffffff;
+  --popover-foreground: #1c1917;
+  --primary: #b83a0e;
+  --primary-foreground: #ffffff;
+  --secondary: #f3eee7;
+  --secondary-foreground: #1c1917;
+  --muted: #f3eee7;
+  --muted-foreground: #57534e;
+  --accent: #f3eee7;
+  --accent-foreground: #1c1917;
+  --destructive: #b91c1c;
+  --border: #ece5db;
+  --input: #d9d0c4;
+  --ring: #b83a0e;
+  --status-ready: #15803d;
+  --lux-orange: #b83a0e;
+  --lux-orange-text: #b83a0e; /* 5.4 on ivory */
+  --lux-plate-glow: rgb(184 58 14 / 0.1);
+  --lux-plate-line: rgb(184 58 14 / 0.06);
+  --lux-hairline: #e2d8cb;
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
   font-family: var(--font-sans);
 }
 
 html.lux,
 html.lux body {
-  background-color: #000000;
+  background-color: #fbf8f3;
 }
 
 @keyframes rise-in {
@@ -249,34 +253,29 @@ html.lux body {
   .text-lux-orange {
     color: var(--lux-orange-text);
   }
+  /* Sticky bars over scrolling content: near-opaque, no blur (blur stutters on low-end Android). */
   .lux-glass {
-    background-color: var(--lux-glass);
-    border: 1px solid rgb(255 165 0 / 0.2);
-    -webkit-backdrop-filter: blur(18px) saturate(140%);
-    backdrop-filter: blur(18px) saturate(140%);
+    background-color: var(--card);
+    border: 1px solid var(--border);
   }
+  /* The one forward action (cart bar, pay). Solid paprika: restraint reads as premium. */
   .lux-gradient {
-    background-image: linear-gradient(135deg, #ffa500, #ffb733);
-    color: #1a1408;
-    box-shadow: 0 8px 28px rgb(255 165 0 / 0.25);
+    background-color: var(--primary);
+    color: var(--primary-foreground);
+    box-shadow: 0 12px 24px -10px rgb(154 52 18 / 0.55);
   }
   .shadow-gold {
-    box-shadow: 0 2px 8px rgb(247 181 56 / 0.3);
+    box-shadow: 0 4px 12px -4px rgb(154 52 18 / 0.4);
   }
-  /* A card lit from above, like a table under a pendant. */
+  /* Flat white card with a hairline; depth is saved for things that float. */
   .lux-card {
-    background: linear-gradient(180deg, var(--lux-highlight, transparent), transparent 45%), var(--card);
-    border: 1px solid var(--lux-card-edge, var(--border));
-    box-shadow: 0 8px 20px rgb(0 0 0 / 0.5);
+    background: var(--card);
+    border: 1px solid var(--border);
+    box-shadow: 0 1px 2px rgb(60 40 20 / 0.04);
   }
-  /* The foot of a full-bleed photo darkening into the card body. */
+  /* Photos meet the white card edge cleanly; kept as a hook for cards that need a fade. */
   .lux-photo-fade {
-    background: linear-gradient(
-      to top,
-      var(--card) 0%,
-      color-mix(in srgb, var(--card) 45%, transparent) 18%,
-      transparent 35%
-    );
+    background: none;
   }
   /* The tile for a dish with no photograph yet: a designed state, not a failed image. */
   .lux-plate {
@@ -284,17 +283,14 @@ html.lux body {
       radial-gradient(60% 55% at 50% 42%, var(--lux-plate-glow, transparent), transparent 72%),
       repeating-linear-gradient(45deg, var(--lux-plate-line, transparent) 0 1px, transparent 1px 10px),
       repeating-linear-gradient(-45deg, var(--lux-plate-line, transparent) 0 1px, transparent 1px 10px),
-      linear-gradient(160deg, #1c1c1c, #0a0a0a);
+      linear-gradient(160deg, #f7f0e7, #efe5d8);
   }
-  /* The thin orange rule beside a section heading. */
   .lux-rule {
     height: 1px;
     background: linear-gradient(to right, var(--lux-hairline, var(--border)), transparent);
   }
   .lux-canvas {
-    background:
-      radial-gradient(120% 40% at 50% -8%, rgb(255 165 0 / 0.13), transparent 70%),
-      #000000;
+    background: #fbf8f3;
   }
   .pb-safe {
     padding-bottom: max(1rem, env(safe-area-inset-bottom));
@@ -324,9 +320,9 @@ html.lux body {
 :root {
   --chart-1: #257de0;
   /* The sign-in brand panel stays dark in both themes. */
-  --ink: #0e0e0e;
-  --brand: #e51924;
-  --brand-glow: #ff6b72;
+  --ink: #1c1917;
+  --brand: #b83a0e;
+  --brand-glow: #ff7a3d;
 }
 .dark {
   --chart-1: #338ced;

@@ -37,7 +37,7 @@ export function ReviewsList() {
   return (
     <div className="space-y-4">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight">Ratings and reviews</h1>
+        <h1 className="font-display text-[1.75rem] leading-tight font-semibold tracking-tight">Ratings and reviews</h1>
         <p className="text-sm text-muted-foreground">
           Customers rate an order after they collect it. Good ratings lift your dishes in the mall&apos;s Popular section.
           {average !== null && ` Average of these: ${average.toFixed(1)} ★ from ${items.length}.`}

@@ -16,7 +16,7 @@ import { useQuickAdd } from "@/components/customer/use-quick-add";
 import { publicPublicItems, type PopularItemOut, type PublicItemOut, type PublicProductOut, type PublicStoreCardOut } from "@/lib/api";
 import { unwrap } from "@/lib/api-error";
 import { useFavourites } from "@/lib/customer/favourites";
-import { formatPaise } from "@/lib/money";
+import { formatPrice } from "@/lib/money";
 import { cn } from "@/lib/utils";
 
 const FAST_MINUTES = 15;
@@ -203,7 +203,7 @@ export function MallBrowser({
             onBlur={() => setTimeout(() => setFocused(false), 150)}
             enterKeyHint="search"
             autoComplete="off"
-            className="min-h-12 w-full rounded-full border border-[#ffa500]/40 bg-[#161616] ps-11 pe-11 text-base text-foreground shadow-[0_6px_20px_rgb(0_0_0/0.45)] transition placeholder:text-muted-foreground focus:border-[#ffb733] focus:shadow-[0_0_0_4px_rgb(255_165_0/0.15)] focus:outline-none [&::-webkit-search-cancel-button]:appearance-none"
+            className="min-h-12 w-full rounded-full border border-border bg-card ps-11 pe-11 text-base text-foreground shadow-[0_6px_20px_-10px_rgb(60_40_20/0.25)] transition placeholder:text-muted-foreground focus:border-primary focus:shadow-[0_0_0_4px_rgb(184_58_14/0.15)] focus:outline-none [&::-webkit-search-cancel-button]:appearance-none"
           />
           {text !== "" && (
             <button
@@ -230,7 +230,7 @@ export function MallBrowser({
                     type="button"
                     onMouseDown={(e) => e.preventDefault()}
                     onClick={() => setText(r)}
-                    className="min-h-9 rounded-full border border-white/10 bg-card px-3 text-sm hover:border-[#ffa500]/50"
+                    className="min-h-9 rounded-full border border-border bg-card px-3 text-sm hover:border-primary/50"
                   >
                     {r}
                   </button>
@@ -273,7 +273,7 @@ export function MallBrowser({
                     <span
                       className={cn(
                         "block size-[4.5rem] overflow-hidden rounded-full border-2 transition",
-                        on ? "border-gold shadow-[0_0_0_4px_rgb(247_181_56/0.25)]" : "border-[#ffa500]/25 group-hover:border-[#ffa500]/60",
+                        on ? "border-gold shadow-[0_0_0_4px_rgb(184_58_14/0.18)]" : "border-primary/25 group-hover:border-primary/60",
                       )}
                     >
                       {c.image ? (
@@ -298,9 +298,9 @@ export function MallBrowser({
 
       {nothing && (
         <div className="py-12 text-center">
-          <p className="font-display text-lg font-semibold">Nothing matches</p>
+          <p className="text-lg font-bold">Nothing matches</p>
           <p className="mt-1 text-sm text-muted-foreground">Try another word, or clear the search and filters.</p>
-          <button type="button" onClick={clearAll} className="mt-4 min-h-11 rounded-full border border-[#ffa500]/40 px-5 text-sm font-semibold text-lux-orange">
+          <button type="button" onClick={clearAll} className="mt-4 min-h-11 rounded-full border border-primary/40 px-5 text-sm font-semibold text-lux-orange">
             Clear all
           </button>
         </div>
@@ -311,7 +311,7 @@ export function MallBrowser({
           <button
             type="button"
             onClick={() => void dishes.refetch()}
-            className="mt-2 min-h-11 rounded-full border border-[#ffa500]/40 px-5 font-semibold text-lux-orange"
+            className="mt-2 min-h-11 rounded-full border border-primary/40 px-5 font-semibold text-lux-orange"
           >
             Try again
           </button>
@@ -360,7 +360,7 @@ export function MallBrowser({
               <select
                 value={sort}
                 onChange={(e) => setSort(e.target.value as SortKey)}
-                className="min-h-9 rounded-full border border-white/10 bg-card px-2 text-xs font-semibold text-foreground"
+                className="min-h-9 rounded-full border border-border bg-card px-2 text-xs font-semibold text-foreground"
               >
                 <option value="recommended">Recommended</option>
                 <option value="fastest">Fastest first</option>
@@ -381,7 +381,7 @@ export function MallBrowser({
       {!searching && filtered && restaurants.length === 0 && (
         <div className="py-8 text-center">
           <p className="text-muted-foreground">No restaurant matches these filters right now.</p>
-          <button type="button" onClick={clearAll} className="mt-3 min-h-11 rounded-full border border-[#ffa500]/40 px-5 text-sm font-semibold text-lux-orange">
+          <button type="button" onClick={clearAll} className="mt-3 min-h-11 rounded-full border border-primary/40 px-5 text-sm font-semibold text-lux-orange">
             Clear filters
           </button>
         </div>
@@ -407,7 +407,7 @@ function FeaturedRail({ mallSlug, stores }: { mallSlug: string; stores: PublicSt
           <li key={s.slug} className="shrink-0">
             <Link
               href={`/m/${mallSlug}/s/${s.slug}`}
-              className="flex max-w-56 items-center gap-2 rounded-full border border-white/10 bg-card py-1 pr-3.5 pl-1 transition active:scale-[0.98]"
+              className="flex max-w-56 items-center gap-2 rounded-full border border-border bg-card py-1 pr-3.5 pl-1 transition active:scale-[0.98]"
             >
               <StoreLogo name={s.name} logoUrl={s.logo_url} size="size-8" />
               <span className="min-w-0">
@@ -442,7 +442,7 @@ function PopularRail({ mallSlug, items }: { mallSlug: string; items: PopularItem
               <span className="relative block aspect-[4/3] overflow-hidden">
                 <DishImage name={it.product.name} imageUrl={it.product.image_url} hint={it.store_name} className="size-full transition-transform duration-300 group-hover:scale-105" />
                 {i < 3 && it.orders > 0 && (
-                  <span className="absolute top-2 left-2 rounded-lg bg-black/80 px-2 py-0.5 text-[0.6875rem] font-bold text-gold backdrop-blur">
+                  <span className="absolute top-2 left-2 rounded-lg bg-white px-2 py-0.5 text-[0.6875rem] font-bold text-primary shadow-sm">
                     #{i + 1} here
                   </span>
                 )}
@@ -454,7 +454,7 @@ function PopularRail({ mallSlug, items }: { mallSlug: string; items: PopularItem
                 </span>
                 <span className="block truncate text-xs text-muted-foreground">{it.store_name}</span>
                 <span className="block text-xs font-semibold text-lux-orange">{it.product.variants.length > 1 ? "From " : ""}
-                  {formatPaise(Math.min(...it.product.variants.map((v) => v.price_paise)))}</span>
+                  {formatPrice(Math.min(...it.product.variants.map((v) => v.price_paise)))}</span>
               </span>
             </Link>
           </li>
@@ -472,7 +472,7 @@ function FilterChip({ on, onClick, icon, children }: { on: boolean; onClick: () 
       onClick={onClick}
       className={cn(
         "flex h-10 shrink-0 items-center gap-1.5 rounded-full border px-4 text-[0.8125rem] font-semibold transition-colors active:scale-95",
-        on ? "border-gold bg-gold text-on-gold" : "border-white/10 bg-card text-muted-foreground hover:text-foreground",
+        on ? "border-gold bg-gold text-on-gold" : "border-border bg-card text-muted-foreground hover:text-foreground",
       )}
     >
       {icon && <span aria-hidden="true">{icon}</span>}

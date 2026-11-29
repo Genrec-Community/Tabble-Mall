@@ -13,12 +13,12 @@ export function StoreLogo({
     <img
       src={logoUrl}
       alt=""
-      className={`${size} shrink-0 rounded-2xl border border-white/10 bg-black object-cover shadow-lg shadow-black/50`}
+      className={`${size} shrink-0 rounded-2xl border border-border bg-card object-cover shadow-sm`}
     />
   ) : (
     <span
       aria-hidden="true"
-      className={`lux-plate font-display flex ${size} shrink-0 items-center justify-center rounded-2xl border border-[#ffa500]/35 text-xl font-semibold text-lux-orange`}
+      className={`lux-plate font-display flex ${size} shrink-0 items-center justify-center rounded-2xl border border-primary/35 text-xl font-semibold text-lux-orange`}
     >
       {monogram(name)}
     </span>

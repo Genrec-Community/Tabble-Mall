@@ -45,7 +45,7 @@ export function BackButton({ fallback }: { fallback: string }) {
       type="button"
       onClick={() => (canGoBack() ? router.back() : router.push(fallback))}
       aria-label="Back"
-      className="-ms-2 flex size-11 shrink-0 items-center justify-center rounded-full hover:bg-white/5 active:scale-95"
+      className="-ms-2 flex size-11 shrink-0 items-center justify-center rounded-full hover:bg-secondary active:scale-95"
     >
       <ChevronLeft className="size-6" aria-hidden="true" />
     </button>
@@ -88,7 +88,7 @@ export function CustomerHeader({ mallSlug }: { mallSlug?: string }) {
           <>
             <Link
               href="/account/orders"
-              className="flex min-h-11 items-center gap-1.5 rounded-full px-3 hover:bg-white/5"
+              className="flex min-h-11 items-center gap-1.5 rounded-full px-3 hover:bg-secondary"
             >
               <ClipboardList className="size-4" aria-hidden="true" />
               <span className="max-sm:sr-only">My orders</span>
@@ -96,7 +96,7 @@ export function CustomerHeader({ mallSlug }: { mallSlug?: string }) {
             {mall && (
               <Link
                 href={`/m/${mall}/cart`}
-                className="flex min-h-11 items-center gap-1.5 rounded-full px-3 hover:bg-white/5"
+                className="flex min-h-11 items-center gap-1.5 rounded-full px-3 hover:bg-secondary"
               >
                 <ShoppingBag className="size-4" aria-hidden="true" />
                 Cart
@@ -112,7 +112,7 @@ export function CustomerHeader({ mallSlug }: { mallSlug?: string }) {
           status === "anon" && (
             <Link
               href={`/account/login?next=${encodeURIComponent(pathname === "/account/login" ? home : pathname)}`}
-              className="flex min-h-11 items-center rounded-full border border-[#ffa500]/40 px-4 font-semibold text-lux-orange"
+              className="flex min-h-11 items-center rounded-full border border-primary/40 px-4 font-semibold text-lux-orange"
             >
               Sign in
             </Link>

@@ -2,9 +2,9 @@
 
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useParams } from "next/navigation";
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore, type FormEvent } from "react";
 import { toast } from "sonner";
-import { Bell, BellOff, CalendarClock, Clock, Printer, ReceiptText } from "lucide-react";
+import { AlertTriangle, Bell, BellOff, CalendarClock, Clock, Moon, Printer, ReceiptText, Sun } from "lucide-react";
 import { PageHeader, Pill } from "@/components/dash";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
@@ -43,6 +43,42 @@ const EDGE: Record<string, string> = {
 };
 const TONE = { paid: "new", accepted: "accepted", preparing: "preparing", ready: "ready" } as const;
 
+/** Ticket age: neutral, then amber, then red, always shown with the minutes (never colour alone). */
+export const AGE_WARN_MIN = 8;
+export const AGE_LATE_MIN = 15;
+export function ageLevel(minutes: number, status: string): "ok" | "warn" | "late" {
+  if (status === "ready") return "ok";
+  return minutes >= AGE_LATE_MIN ? "late" : minutes >= AGE_WARN_MIN ? "warn" : "ok";
+}
+
+/** Kitchen mode: the board is dark by default (bright screens glare in a kitchen and text reads
+ * from further away on dark), remembered per device. */
+const BOARD_KEY = "mallt-board-theme";
+const boardListeners = new Set<() => void>();
+let boardPicked: "dark" | "light" | null = null;
+function readBoardDark(): boolean {
+  let v: string | null = boardPicked;
+  try {
+    v = localStorage.getItem(BOARD_KEY) ?? v;
+  } catch {
+    /* storage blocked */
+  }
+  return v !== "light";
+}
+function subscribeBoard(cb: () => void) {
+  boardListeners.add(cb);
+  return () => void boardListeners.delete(cb);
+}
+function setBoardDark(dark: boolean) {
+  boardPicked = dark ? "dark" : "light";
+  try {
+    localStorage.setItem(BOARD_KEY, boardPicked);
+  } catch {
+    /* not remembered */
+  }
+  boardListeners.forEach((l) => l());
+}
+
 function minutesSince(iso: string, now: number) {
   return Math.max(0, Math.floor((now - new Date(iso).getTime()) / 60_000));
 }
@@ -65,6 +101,7 @@ export function OrdersBoard({ scope }: { scope: Scope }) {
   const queryClient = useQueryClient();
   const { can } = useStaffSession();
   const [sound, setSound] = useState(true);
+  const dark = useSyncExternalStore(subscribeBoard, readBoardDark, () => true);
   const soundRef = useRef(sound);
   useEffect(() => {
     soundRef.current = sound;
@@ -112,16 +149,26 @@ export function OrdersBoard({ scope }: { scope: Scope }) {
   const canPrint = can("store.order.print", scope);
 
   return (
-    <section className="space-y-4">
+    <section className={`space-y-4 ${dark ? "dark bg-background text-foreground shadow-[0_0_0_100vmax_var(--background)]" : ""}`}>
       <PageHeader
         title="Orders"
         description="New orders appear here the moment they are paid. Move each one along as you cook."
         actions={
-          <label className="flex h-9 cursor-pointer items-center gap-2 rounded-lg border bg-card px-3 text-sm font-medium shadow-xs">
-            <input type="checkbox" className="size-4 accent-primary" checked={sound} onChange={(e) => setSound(e.target.checked)} />
-            {sound ? <Bell className="size-4" aria-hidden /> : <BellOff className="size-4 text-muted-foreground" aria-hidden />}
-            Sound alert for new orders
-          </label>
+          <div className="flex flex-wrap gap-2">
+            <label className="flex h-11 cursor-pointer items-center gap-2 rounded-lg border bg-card px-3 text-sm font-medium shadow-xs">
+              <input type="checkbox" className="size-4 accent-primary" checked={sound} onChange={(e) => setSound(e.target.checked)} />
+              {sound ? <Bell className="size-4" aria-hidden /> : <BellOff className="size-4 text-muted-foreground" aria-hidden />}
+              Sound alert for new orders
+            </label>
+            <button
+              type="button"
+              onClick={() => setBoardDark(!dark)}
+              className="flex h-11 items-center gap-2 rounded-lg border bg-card px-3 text-sm font-medium shadow-xs hover:bg-accent"
+            >
+              {dark ? <Sun className="size-4" aria-hidden /> : <Moon className="size-4" aria-hidden />}
+              {dark ? "Light board" : "Kitchen mode"}
+            </button>
+          </div>
         }
       />
       {orders.isLoading && <p className="text-muted-foreground">Loading…</p>}
@@ -132,11 +179,11 @@ export function OrdersBoard({ scope }: { scope: Scope }) {
             .filter((o) => (col.statuses as readonly string[]).includes(o.status))
             .sort((a, b) => a.created_at.localeCompare(b.created_at));
           return (
-            <div key={col.title} className="overflow-hidden rounded-xl border bg-muted/50" aria-label={col.title}>
+            <div key={col.title} className="overflow-hidden rounded-2xl border bg-muted/50" aria-label={col.title}>
               <div className={`h-1 ${col.bar}`} aria-hidden />
               <div className="flex items-center justify-between px-4 pt-3 pb-2">
-                <h2 className="font-semibold">{col.title}</h2>
-                <span className="num flex h-6 min-w-6 items-center justify-center rounded-full bg-card px-2 text-xs font-semibold shadow-xs">
+                <h2 className="text-sm font-extrabold tracking-wider uppercase">{col.title}</h2>
+                <span className="num flex h-7 min-w-7 items-center justify-center rounded-lg border bg-card px-2 text-sm font-bold">
                   {inColumn.length}
                 </span>
               </div>
@@ -187,14 +234,15 @@ function OrderCard(props: {
   const { order: o, busy } = props;
   const waited = minutesSince(o.created_at, props.now);
   const tone = TONE[o.status as keyof typeof TONE] ?? "neutral";
+  const age = ageLevel(waited, o.status);
   return (
     <article
-      className={`relative space-y-3 overflow-hidden rounded-lg border bg-card p-4 pl-5 shadow-sm before:absolute before:inset-y-0 before:left-0 before:w-1 ${EDGE[o.status] ?? ""}`}
+      className={`relative space-y-3 overflow-hidden rounded-xl border bg-card p-4 pl-5 shadow-sm before:absolute before:inset-y-0 before:left-0 before:w-1.5 ${age === "late" ? "before:bg-status-late" : (EDGE[o.status] ?? "")}`}
       aria-label={`Order ${o.order_no}`}
     >
       <div className="flex items-start justify-between gap-2">
         <div>
-          <h3 className="num text-2xl leading-none font-bold">#{o.order_no}</h3>
+          <h3 className="num text-[2rem] leading-none font-bold">#{o.order_no}</h3>
           <p className="mt-1.5 text-xs text-muted-foreground">
             {o.customer_name ?? "Customer"}
             {o.customer_phone ? ` · ${o.customer_phone}` : ""}
@@ -203,10 +251,12 @@ function OrderCard(props: {
         <div className="flex flex-col items-end gap-1">
           <Pill tone={tone}>{STORE_STATUS[o.status]}</Pill>
           <span
-            className={`num flex items-center gap-1 text-xs ${waited >= 10 && o.status !== "ready" ? "font-semibold text-brand-text" : "text-muted-foreground"}`}
+            className={`num flex items-center gap-1 rounded-md px-1.5 py-0.5 text-sm font-bold ${
+              age === "late" ? "bg-status-late text-white" : age === "warn" ? "bg-status-preparing-fill text-ink" : "text-muted-foreground"
+            }`}
             title={new Date(o.created_at).toLocaleTimeString()}
           >
-            <Clock className="size-3" aria-hidden />
+            {age === "late" ? <AlertTriangle className="size-3.5" aria-hidden /> : <Clock className="size-3.5" aria-hidden />}
             {waited < 1 ? "just now" : `${waited} min`}
           </span>
         </div>
@@ -217,14 +267,14 @@ function OrderCard(props: {
           Scheduled: pickup at {new Date(o.pickup_at).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })}
         </p>
       )}
-      <ul className="space-y-1.5 border-y py-2.5 text-sm">
+      <ul className="space-y-2 border-y py-3 text-base">
         {o.lines.map((l, i) => (
           <li key={i} className="flex gap-2.5">
-            <span className="num flex h-5 min-w-6 shrink-0 items-center justify-center rounded bg-secondary px-1 text-xs font-bold">
+            <span className="num flex h-6 min-w-7 shrink-0 items-center justify-center rounded bg-secondary px-1 text-sm font-bold text-primary">
               {l.quantity}×
             </span>
             <span className="min-w-0">
-              <span className="font-medium">{l.name}{l.variant_name ? ` (${l.variant_name})` : ""}</span>
+              <span className="font-semibold">{l.name}{l.variant_name ? ` (${l.variant_name})` : ""}</span>
               {l.options.length > 0 && <span className="text-muted-foreground"> — {l.options.map((x) => String(x.name)).join(", ")}</span>}
               {l.note && <em className="block text-xs text-brand-text">Note: {l.note}</em>}
             </span>
@@ -244,13 +294,13 @@ function OrderCard(props: {
       <div className="flex flex-wrap gap-2">
         {o.status === "paid" && (
           <>
-            <Button className="h-11 flex-1" disabled={busy} onClick={() => props.onStep("accept")}>Accept</Button>
-            <Button className="h-11" variant="outline" onClick={props.onReject}>Reject</Button>
+            <Button className="h-14 flex-1 text-base font-bold" disabled={busy} onClick={() => props.onStep("accept")}>Accept</Button>
+            <Button className="h-14" variant="outline" onClick={props.onReject}>Reject</Button>
           </>
         )}
-        {o.status === "accepted" && <Button className="h-11 flex-1" disabled={busy} onClick={() => props.onStep("preparing")}>Start preparing</Button>}
-        {o.status === "preparing" && <Button className="h-11 flex-1" disabled={busy} onClick={() => props.onStep("ready")}>Mark ready</Button>}
-        {o.status === "ready" && <Button className="h-11 flex-1" onClick={props.onCollect}>Customer collecting…</Button>}
+        {o.status === "accepted" && <Button className="h-14 flex-1 text-base font-bold" disabled={busy} onClick={() => props.onStep("preparing")}>Start preparing</Button>}
+        {o.status === "preparing" && <Button className="h-14 flex-1 text-base font-bold" disabled={busy} onClick={() => props.onStep("ready")}>Mark ready</Button>}
+        {o.status === "ready" && <Button className="h-14 flex-1 bg-status-ready-fill text-base font-bold text-white hover:bg-status-ready-fill/90" onClick={props.onCollect}>Customer collecting…</Button>}
       </div>
       {(props.canPrint || (props.canCancel && o.status !== "paid")) && (
         <div className="flex flex-wrap gap-1 border-t pt-2">

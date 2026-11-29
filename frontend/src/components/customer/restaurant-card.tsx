@@ -40,9 +40,9 @@ export function RestaurantCard({
     <div className="group relative h-full">
       <Link
         href={`/m/${mallSlug}/s/${store.slug}`}
-        className="lux-card flex h-full flex-col overflow-hidden rounded-3xl transition-[border-color,transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:border-[#ffa500]/40 hover:shadow-[0_14px_30px_rgb(0_0_0/0.6)] active:scale-[0.99]"
+        className="lux-card flex h-full flex-col overflow-hidden rounded-3xl transition-[border-color,transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-[0_14px_30px_-12px_rgb(60_40_20/0.25)] active:scale-[0.99]"
       >
-        <span className="relative block aspect-[16/9] w-full overflow-hidden bg-[#0a0a0a]">
+        <span className="relative block aspect-[16/9] w-full overflow-hidden bg-secondary">
           {store.banner_url ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img
@@ -62,13 +62,13 @@ export function RestaurantCard({
           <span aria-hidden="true" className="lux-photo-fade pointer-events-none absolute inset-0" />
           {open ? (
             store.prep_minutes != null && (
-              <span className="absolute top-3 left-3 flex items-center gap-1.5 rounded-full bg-black/80 px-2.5 py-1 text-xs font-semibold backdrop-blur">
+              <span className="absolute top-3 left-3 flex items-center gap-1.5 rounded-full bg-white/95 px-2.5 py-1 text-xs font-semibold text-foreground shadow-sm">
                 <span aria-hidden="true" className="size-1.5 rounded-full bg-status-ready" />
                 Ready in ~{store.prep_minutes} min
               </span>
             )
           ) : (
-            <span className="absolute top-3 left-3 rounded-full bg-black/80 px-3 py-1 text-xs font-semibold text-[#e0e0e0]">
+            <span className="absolute top-3 left-3 rounded-full bg-white/95 px-3 py-1 text-xs font-semibold text-muted-foreground shadow-sm">
               Not taking orders
             </span>
           )}
@@ -76,7 +76,7 @@ export function RestaurantCard({
         <span className="relative z-10 -mt-8 flex items-end gap-3 px-4">
           <StoreLogo name={store.name} logoUrl={store.logo_url} size="size-14" />
           <span className="min-w-0 pb-1">
-            <span className="font-display block text-lg leading-tight font-semibold">{store.name}</span>
+            <span className="block text-lg leading-tight font-bold">{store.name}</span>
             {featuredTag && <span className="block text-[0.625rem] font-medium tracking-[0.14em] text-muted-foreground uppercase">Featured</span>}
           </span>
         </span>
@@ -122,9 +122,9 @@ export function RestaurantCard({
         onClick={() => toggle(store.slug)}
         aria-pressed={fav}
         aria-label={fav ? `Remove ${store.name} from favourites` : `Add ${store.name} to favourites`}
-        className="absolute top-2 right-2 z-20 flex size-11 items-center justify-center rounded-full bg-black/60 backdrop-blur transition active:scale-90"
+        className="absolute top-2 right-2 z-20 flex size-11 items-center justify-center rounded-full bg-white/95 shadow-sm transition active:scale-90"
       >
-        <Heart className={cn("size-5 transition-colors", fav ? "fill-[#ff4d5e] text-[#ff4d5e]" : "text-white")} aria-hidden="true" />
+        <Heart className={cn("size-5 transition-colors", fav ? "fill-destructive text-destructive" : "text-foreground")} aria-hidden="true" />
       </button>
     </div>
   );

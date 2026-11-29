@@ -176,7 +176,7 @@ function StoreOrderCard({
       aria-label={order.store_name}
     >
       <div className="flex flex-col items-start gap-2">
-        <h2 className="font-display text-lg leading-tight font-semibold">
+        <h2 className="text-lg leading-tight font-bold">
           {order.store_name}
           <span className="block text-sm font-normal text-muted-foreground">
             Order #{order.order_no}
@@ -184,7 +184,7 @@ function StoreOrderCard({
         </h2>
         <Badge
           variant={OPEN.has(order.status) ? "default" : "secondary"}
-          className={cn(ready && "bg-status-ready text-black")}
+          className={cn(ready && "bg-status-ready text-white")}
         >
           {CUSTOMER_STATUS[order.status]}
         </Badge>
@@ -197,7 +197,7 @@ function StoreOrderCard({
               <span
                 className={cn(
                   "block h-1 rounded-full",
-                  i <= at ? "bg-gold" : "bg-white/10",
+                  i <= at ? "bg-gold" : "bg-secondary",
                 )}
                 aria-hidden="true"
               />
@@ -216,7 +216,7 @@ function StoreOrderCard({
       {order.reason && (
         <p className="text-sm text-muted-foreground">Reason: {order.reason}</p>
       )}
-      <ul className="divide-y divide-white/10 text-sm">
+      <ul className="divide-y divide-border text-sm">
         {order.lines.map((l, i) => (
           <li key={i} className="flex justify-between gap-3 py-1.5">
             <span>
@@ -295,13 +295,15 @@ function OrderCode({ order }: { order: CustomerOrderOut }) {
     <section
       aria-label="Code to collect your order"
       className={cn(
-        "rounded-3xl border p-4 text-center",
-        ready.length > 0 ? "border-status-ready/50 bg-status-ready/10" : "border-[#ffa500]/25 bg-black/40",
+        "rounded-3xl border p-5 text-center",
+        ready.length > 0
+          ? "border-status-ready bg-status-ready text-white [&_.text-muted-foreground]:text-white/90"
+          : "border-primary/25 bg-brand-tint",
       )}
     >
-      <p className="text-xs tracking-[0.2em] text-muted-foreground uppercase">Your pickup code</p>
+      <p className="text-xs font-bold tracking-[0.18em] text-muted-foreground uppercase">Your pickup code</p>
       <p
-        className="font-mono text-5xl font-bold tracking-[0.3em] text-lux-orange"
+        className={cn("my-1 text-6xl font-extrabold tracking-[0.2em] tabular-nums", ready.length > 0 ? "text-white" : "text-foreground")}
         aria-label={`Pickup code ${code.split("").join(" ")}`}
       >
         {code}

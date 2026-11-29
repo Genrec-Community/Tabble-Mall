@@ -62,7 +62,7 @@ export function SectionStrip({ sections, label }: { sections: StripSection[]; la
   }
 
   return (
-    <nav aria-label={label} className="sticky top-14 z-10 -mx-4 border-b border-[#ffa500]/20 bg-black/90 py-2 backdrop-blur-md">
+    <nav aria-label={label} className="sticky top-14 z-10 -mx-4 border-b border-border bg-background/[0.97] py-2">
       <div ref={strip} className="no-scrollbar flex snap-x gap-1.5 overflow-x-auto px-4">
         {sections.map((s) => (
           <button
@@ -76,7 +76,7 @@ export function SectionStrip({ sections, label }: { sections: StripSection[]; la
             <span
               className={cn(
                 "flex h-9 items-center rounded-full border px-4 text-[0.8125rem] font-semibold tracking-wide transition-colors",
-                active === s.id ? "border-gold bg-gold font-bold text-on-gold" : "border-white/10 bg-card text-muted-foreground group-hover:text-foreground",
+                active === s.id ? "border-gold bg-gold font-bold text-on-gold" : "border-border bg-card text-muted-foreground group-hover:text-foreground",
               )}
             >
               {s.label}

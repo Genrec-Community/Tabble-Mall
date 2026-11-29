@@ -37,12 +37,12 @@ export function PickupTime({
         <Clock className="size-4 text-lux-orange" aria-hidden="true" /> When will you collect?
       </h2>
       <div role="radiogroup" className="grid grid-cols-2 gap-2">
-        <label className={cn("flex cursor-pointer flex-col rounded-2xl border p-3", !chosen ? "border-[#ffa500] bg-white/5" : "border-white/10")}>
+        <label className={cn("flex cursor-pointer flex-col rounded-2xl border p-3", !chosen ? "border-primary bg-secondary" : "border-border")}>
           <input type="radio" name="pickup" className="sr-only" checked={!chosen} onChange={() => onChange(null)} />
           <span className="font-semibold">Now</span>
           <span className="text-xs text-muted-foreground">Ready in ~{data.asap_minutes} min</span>
         </label>
-        <label className={cn("flex cursor-pointer flex-col rounded-2xl border p-3", chosen ? "border-[#ffa500] bg-white/5" : "border-white/10", later.length === 0 && "opacity-50")}>
+        <label className={cn("flex cursor-pointer flex-col rounded-2xl border p-3", chosen ? "border-primary bg-secondary" : "border-border", later.length === 0 && "opacity-50")}>
           <input
             type="radio"
             name="pickup"
@@ -62,7 +62,7 @@ export function PickupTime({
             aria-label="Pickup time"
             value={chosen}
             onChange={(e) => onChange(e.target.value)}
-            className="h-11 w-full rounded-xl border border-white/15 bg-black px-3"
+            className="h-11 w-full rounded-xl border border-input bg-card px-3"
           >
             {later.map((s) => (
               <option key={s} value={s}>

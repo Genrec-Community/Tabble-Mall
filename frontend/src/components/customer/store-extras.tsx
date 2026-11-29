@@ -61,7 +61,7 @@ export function RecentReviews({ reviews }: { reviews: StoreReviewOut[] }) {
             <p className="mt-1 text-sm">{r.comment}</p>
             {r.dishes.length > 0 && <p className="mt-1 line-clamp-1 text-xs text-muted-foreground">{r.dishes.join(", ")}</p>}
             {r.reply && (
-              <p className="mt-2 border-l-2 border-[#ffa500]/40 pl-2 text-xs text-muted-foreground">
+              <p className="mt-2 border-l-2 border-primary/40 pl-2 text-xs text-muted-foreground">
                 <span className="font-semibold text-foreground">Reply: </span>
                 {r.reply}
               </p>

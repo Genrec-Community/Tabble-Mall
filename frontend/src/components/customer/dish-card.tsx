@@ -1,18 +1,20 @@
 "use client";
 
 import { memo } from "react";
-import { DishImage, FoodMark, QuickAdd } from "@/components/customer/lux";
+import { AddPill, DishImage, FoodMark, QuickAdd } from "@/components/customer/lux";
 import { needsChoice } from "@/components/customer/use-quick-add";
 import type { PublicProductOut } from "@/lib/api";
-import { formatPaise } from "@/lib/money";
+import { formatPrice } from "@/lib/money";
 import { cn } from "@/lib/utils";
 
 const REASON = { sold_out: "Sold out", not_now: "Not available now" } as const;
 
 /**
- * A dish on a phone, two to a row (after Tabble's menu card): full-bleed photo or plate, name,
- * two lines of description, price, and the add control. Tapping the body opens the dish's sheet;
- * the "+" adds in one tap unless a size or add-on must be chosen, when it opens the sheet too.
+ * A dish. `row` (the menu list, the layout Indian diners know from Swiggy and Zomato): the mark,
+ * name, price and two lines of description on the left, the photo on the right with the ADD
+ * pill sitting on its lower edge. `tile` (horizontal strips): photo on top, details below.
+ * Tapping the body opens the dish's sheet; ADD adds in one tap unless a size or add-on must be
+ * chosen, when it opens the sheet too.
  */
 export const DishCard = memo(function DishCard({
   product,
@@ -24,8 +26,14 @@ export const DishCard = memo(function DishCard({
   busy,
   onOpen,
   onQuantity,
+  layout = "row",
+  bestseller = false,
 }: {
   product: PublicProductOut;
+  /** `row` for menu lists, `tile` for horizontal strips. */
+  layout?: "row" | "tile";
+  /** An honest "most ordered" label (it lifts orders for that dish; see the design research). */
+  bestseller?: boolean;
   /** Section or store name: picks the plate's glyph when there is no photo. */
   hint: string;
   canOrder: boolean;
@@ -48,6 +56,44 @@ export const DishCard = memo(function DishCard({
         ? REASON.not_now
         : null;
   const choice = needsChoice(product);
+  const addName = storeName ? `${product.name} from ${storeName}` : product.name;
+  const onAdd = (next: number) => (choice ? onOpen(product) : onQuantity(product, next));
+  if (layout === "row") {
+    return (
+      <div className="relative flex w-full gap-4 py-5">
+        <button
+          type="button"
+          onClick={() => onOpen(product)}
+          aria-label={`${product.name}, details`}
+          className="flex min-w-0 flex-1 cursor-pointer flex-col items-start gap-1 text-left active:opacity-80"
+        >
+          <span className="flex items-center gap-2">
+            <FoodMark diet={product.diet} size={14} />
+            {bestseller && <span className="text-[0.6875rem] font-extrabold tracking-wide text-tag uppercase">★ Bestseller</span>}
+          </span>
+          <span className="line-clamp-2 text-base leading-snug font-bold">{product.name}</span>
+          {storeName && <span className="truncate text-xs font-semibold text-lux-orange">{storeName}</span>}
+          <span className={cn("text-[0.9375rem] font-bold tabular-nums", blocked && "opacity-60")}>
+            {product.variants.length > 1 ? "From " : ""}
+            {formatPrice(from)}
+          </span>
+          {product.description && (
+            <span className="mt-1 line-clamp-2 text-[0.8125rem] leading-snug text-muted-foreground">{product.description}</span>
+          )}
+          {veil && <span className="mt-1 text-xs font-bold text-destructive">{veil}</span>}
+        </button>
+        <div className="relative w-[7.5rem] shrink-0 pb-4">
+          <button type="button" onClick={() => onOpen(product)} tabIndex={-1} aria-hidden="true" className="block w-full cursor-pointer">
+            <DishImage name={product.name} imageUrl={product.image_url} hint={hint} className={cn("rounded-2xl", blocked && "grayscale-[60%]")} />
+          </button>
+          <div className="absolute inset-x-0 bottom-0 flex justify-center">
+            <AddPill name={addName} quantity={choice ? 0 : quantity} busy={busy} disabled={blocked} onChange={onAdd} />
+          </div>
+          {choice && <span className="absolute inset-x-0 -bottom-5 text-center text-[0.6875rem] text-muted-foreground">Customisable</span>}
+        </div>
+      </div>
+    );
+  }
   return (
     <div className="lux-card group relative flex h-full w-full flex-col overflow-hidden rounded-[1.25rem] text-left">
       <button
@@ -63,15 +109,15 @@ export const DishCard = memo(function DishCard({
             hint={hint}
           />
           {veil && (
-            <span className="absolute inset-0 flex items-center justify-center bg-black/80 backdrop-blur-[2px]">
-              <span className="rounded-full border border-[#ffa500]/45 px-3 py-1 text-center text-[0.6875rem] font-semibold tracking-[0.12em] text-[#e0e0e0] uppercase">
+            <span className="absolute inset-0 flex items-center justify-center bg-white/80">
+              <span className="rounded-full border border-primary/45 px-3 py-1 text-center text-[0.6875rem] font-semibold tracking-[0.12em] text-muted-foreground uppercase">
                 {veil}
               </span>
             </span>
           )}
         </span>
         <span className="-mt-3 flex flex-col gap-1 px-3.5">
-          <span className="font-display relative line-clamp-3 text-base leading-snug font-semibold">
+          <span className="relative line-clamp-3 text-base leading-snug font-bold">
             <span className="me-1.5 inline-flex align-[-0.1em]">
               <FoodMark diet={product.diet} size={13} />
             </span>
@@ -97,22 +143,14 @@ export const DishCard = memo(function DishCard({
           )}
         >
           {product.variants.length > 1 ? "From " : ""}
-          {formatPaise(from)}
+          {formatPrice(from)}
           {choice && (
             <span className="block text-[0.6875rem] font-normal text-muted-foreground">
               Customisable
             </span>
           )}
         </span>
-        <QuickAdd
-          name={storeName ? `${product.name} from ${storeName}` : product.name}
-          quantity={choice ? 0 : quantity}
-          busy={busy}
-          disabled={blocked}
-          onChange={(next) =>
-            choice ? onOpen(product) : onQuantity(product, next)
-          }
-        />
+        <QuickAdd name={addName} quantity={choice ? 0 : quantity} busy={busy} disabled={blocked} onChange={onAdd} />
       </div>
     </div>
   );

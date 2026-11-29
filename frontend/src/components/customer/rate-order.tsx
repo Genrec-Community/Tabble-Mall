@@ -36,7 +36,7 @@ export function RateOrder({ order, orderId }: { order: CustomerStoreOrderOut; or
   if (order.status !== "picked_up" || !features.on("reviews")) return null;
   if (!editing && order.review) {
     return (
-      <div className="flex items-center justify-between rounded-2xl bg-white/5 p-3 text-sm">
+      <div className="flex items-center justify-between rounded-2xl bg-secondary p-3 text-sm">
         <span>
           You rated it <span className="font-semibold text-gold">{"★".repeat(order.review.rating)}</span>
           {order.review.reply && <span className="block text-xs text-muted-foreground">{order.store_name}: {order.review.reply}</span>}
@@ -50,7 +50,7 @@ export function RateOrder({ order, orderId }: { order: CustomerStoreOrderOut; or
   return (
     <form
       aria-label={`Rate ${order.store_name}`}
-      className="space-y-2 rounded-2xl bg-white/5 p-3"
+      className="space-y-2 rounded-2xl bg-secondary p-3"
       onSubmit={(e) => {
         e.preventDefault();
         if (stars) save.mutate();
@@ -68,7 +68,7 @@ export function RateOrder({ order, orderId }: { order: CustomerStoreOrderOut; or
             onClick={() => setStars(n)}
             className="p-1"
           >
-            <Star className={cn("size-7", n <= stars ? "fill-gold text-gold" : "text-white/25")} aria-hidden="true" />
+            <Star className={cn("size-7", n <= stars ? "fill-gold text-gold" : "text-muted-foreground/40")} aria-hidden="true" />
           </button>
         ))}
         <span className="ml-2 text-xs text-muted-foreground">{WORDS[stars]}</span>
@@ -85,7 +85,7 @@ export function RateOrder({ order, orderId }: { order: CustomerStoreOrderOut; or
             maxLength={500}
             rows={2}
             placeholder="Tell others about it (optional)"
-            className="w-full rounded-xl border border-white/15 bg-black p-2 text-sm"
+            className="w-full rounded-xl border border-input bg-card p-2 text-sm"
           />
           <button type="submit" disabled={save.isPending} className="rounded-full bg-gold px-4 py-2 text-sm font-semibold text-on-gold">
             Send rating

@@ -9,7 +9,7 @@ import { SectionHeading } from "@/components/customer/lux";
 import { cartReorder, type CustomerOrderOut } from "@/lib/api";
 import { ApiError, unwrap } from "@/lib/api-error";
 import { useMyOrders } from "@/lib/customer/use-my-orders";
-import { formatPaise } from "@/lib/money";
+import { formatPrice } from "@/lib/money";
 
 const DONE = new Set(["picked_up", "ready", "preparing", "accepted", "paid"]);
 
@@ -72,7 +72,7 @@ export function OrderAgain({ mallSlug }: { mallSlug: string }) {
               <p className="line-clamp-2 text-sm font-semibold leading-snug">{items.join(", ")}</p>
               <div className="mt-auto flex items-center justify-between gap-2 pt-1">
                 <span className="text-xs text-muted-foreground">
-                  {formatPaise(o.total_paise)} · {when(o.created_at)}
+                  {formatPrice(o.total_paise)} · {when(o.created_at)}
                 </span>
                 <button
                   type="button"

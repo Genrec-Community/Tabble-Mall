@@ -93,7 +93,7 @@ export function MallQrPosters() {
     <div className="space-y-6">
       <div className="space-y-3 print:hidden">
         <Link href={`/org/${orgId}/malls/${mallId}`} className="text-sm text-muted-foreground underline-offset-4 hover:underline">← {mall.data.name}</Link>
-        <h1 className="text-2xl font-bold tracking-tight">QR posters</h1>
+        <h1 className="font-display text-[1.75rem] leading-tight font-semibold tracking-tight">QR posters</h1>
         <p className="text-sm text-muted-foreground">
           Every poster has the same code. The place name only helps your team put each one in the right spot.
         </p>

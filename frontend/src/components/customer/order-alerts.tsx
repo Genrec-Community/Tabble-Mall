@@ -82,7 +82,7 @@ export function OrderAlerts() {
             type="button"
             onClick={dismiss}
             aria-label="Dismiss notification"
-            className="flex size-11 shrink-0 items-center justify-center rounded-full text-muted-foreground hover:bg-white/5 hover:text-foreground"
+            className="flex size-11 shrink-0 items-center justify-center rounded-full text-muted-foreground hover:bg-secondary hover:text-foreground"
           >
             <X className="size-4" aria-hidden="true" />
           </button>
@@ -96,7 +96,7 @@ export function OrderAlerts() {
 export function ConnectionNotice({ status }: { status: string }) {
   if (status !== "reconnecting") return null;
   return (
-    <p role="status" className="mx-auto flex w-fit items-center gap-2 rounded-full border border-[#ffa500]/30 bg-card px-3 py-1 text-xs text-muted-foreground">
+    <p role="status" className="mx-auto flex w-fit items-center gap-2 rounded-full border border-primary/30 bg-card px-3 py-1 text-xs text-muted-foreground">
       <span className="size-2 animate-pulse rounded-full bg-gold" aria-hidden="true" />
       Connection lost. Reconnecting… updates may be late.
     </p>

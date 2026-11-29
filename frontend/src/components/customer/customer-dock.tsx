@@ -31,7 +31,7 @@ export function CustomerDock({ mallSlug }: { mallSlug?: string }) {
           {mall && <CartBar mallSlug={mall} />}
         </div>
         <BottomNav mall={mall} />
-        <div className="pb-inset pointer-events-auto bg-black/90 lg:hidden" />
+        <div className="pb-inset pointer-events-auto bg-card lg:hidden" />
       </div>
     </>
   );
@@ -51,11 +51,11 @@ function LiveOrderPill() {
     <Link
       href={`/account/orders/${order.id}`}
       className={cn(
-        "pointer-events-auto mx-auto flex w-full max-w-md items-center gap-3 rounded-2xl border px-3.5 py-2.5 text-sm shadow-lg shadow-black/40 backdrop-blur-md motion-safe:animate-[rise-in_300ms_cubic-bezier(0.2,0,0.3,1)]",
-        ready ? "border-status-ready/60 bg-[#0f2414]/95" : "border-white/10 bg-[#161616]/95",
+        "pointer-events-auto mx-auto flex w-full max-w-md items-center gap-3 rounded-2xl border px-3.5 py-2.5 text-sm shadow-[0_10px_24px_-10px_rgb(60_40_20/0.3)] motion-safe:animate-[rise-in_300ms_cubic-bezier(0.2,0,0.3,1)]",
+        ready ? "border-status-ready/40 bg-status-ready/10" : "border-border bg-card",
       )}
     >
-      <span className="relative flex size-9 shrink-0 items-center justify-center rounded-full bg-white/5">
+      <span className="relative flex size-9 shrink-0 items-center justify-center rounded-full bg-secondary">
         <ChefHat className={cn("size-4", ready ? "text-status-ready" : "text-gold")} aria-hidden="true" />
         <span aria-hidden="true" className={cn("absolute -top-0.5 -right-0.5 size-2.5 rounded-full motion-safe:animate-pulse", ready ? "bg-status-ready" : "bg-gold")} />
       </span>
@@ -64,7 +64,7 @@ function LiveOrderPill() {
           {store.store_name} · {ready ? "Ready to collect!" : STATUS_WORDS[store.status]}
           {more}
         </span>
-        <span className="mt-1 block h-1 overflow-hidden rounded-full bg-white/10">
+        <span className="mt-1 block h-1 overflow-hidden rounded-full bg-secondary">
           <span className={cn("block h-full rounded-full transition-[width] duration-700", ready ? "bg-status-ready" : "bg-gold")} style={{ width: `${progressOf(store.status) * 100}%` }} />
         </span>
       </span>
@@ -93,7 +93,7 @@ function BottomNav({ mall }: { mall: string }) {
     { href: mall ? `/m/${mall}/cart` : home, label: "Cart", icon: ShoppingBag, on: pathname.endsWith("/cart"), badge: count },
   ];
   return (
-    <nav aria-label="Main" className="pointer-events-auto border-t border-[#ffa500]/20 bg-black/90 backdrop-blur-md lg:hidden">
+    <nav aria-label="Main" className="pointer-events-auto border-t border-border bg-card lg:hidden">
       <ul className="mx-auto flex max-w-md">
         {tabs.map(({ href, label, icon: Icon, on, badge }) => (
           <li key={label} className="flex-1">

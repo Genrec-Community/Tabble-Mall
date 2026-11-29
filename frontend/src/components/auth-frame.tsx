@@ -12,11 +12,11 @@ export function AuthFrame({ children }: { children: ReactNode }) {
           aria-hidden
         />
         <div className="relative flex items-center gap-3">
-          <span className="flex size-10 items-center justify-center rounded-xl bg-brand text-lg font-bold">M</span>
+          <span className="flex size-10 items-center justify-center rounded-xl bg-brand font-display text-xl font-semibold">M</span>
           <span className="text-xl font-bold tracking-tight">MallT</span>
         </div>
         <div className="relative mt-auto max-w-md space-y-6">
-          <h2 className="text-4xl leading-tight font-bold tracking-tight">
+          <h2 className="font-display text-[2.75rem] leading-[1.1] font-semibold tracking-tight">
             One QR for the whole food court.
           </h2>
           <ul className="space-y-4 text-sm text-white/75">
@@ -39,7 +39,7 @@ export function AuthFrame({ children }: { children: ReactNode }) {
       <main className="flex items-center justify-center p-4 sm:p-8">
         <div className="w-full max-w-sm">
           <div className="mb-8 flex items-center gap-3 lg:hidden">
-            <span className="flex size-9 items-center justify-center rounded-lg bg-primary text-base font-bold text-primary-foreground">M</span>
+            <span className="flex size-9 items-center justify-center rounded-lg bg-primary font-display text-lg font-semibold text-primary-foreground">M</span>
             <span className="text-lg font-bold tracking-tight">MallT</span>
           </div>
           {children}

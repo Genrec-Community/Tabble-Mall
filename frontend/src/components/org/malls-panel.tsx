@@ -33,7 +33,7 @@ export function MallsPanel() {
   return (
     <section className="space-y-4">
       <div className="flex items-center justify-between">
-        <h1 className="text-2xl font-bold tracking-tight">Malls</h1>
+        <h1 className="font-display text-[1.75rem] leading-tight font-semibold tracking-tight">Malls</h1>
         {canCreate && <NewMallButton orgId={orgId} onCreated={() => queryClient.invalidateQueries({ queryKey: ["malls", orgId] })} />}
       </div>
       {malls.isLoading ? <p className="text-muted-foreground">Loading…</p> : <DataTable columns={columns} rows={malls.data ?? []} rowKey={(m) => m.id} empty="No malls yet." />}

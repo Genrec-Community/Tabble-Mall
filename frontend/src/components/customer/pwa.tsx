@@ -18,7 +18,7 @@ export function InstallButton() {
     <button
       type="button"
       onClick={() => void install()}
-      className="flex min-h-11 items-center gap-1.5 rounded-full px-3 hover:bg-white/5"
+      className="flex min-h-11 items-center gap-1.5 rounded-full px-3 hover:bg-secondary"
     >
       <Download className="size-4" aria-hidden="true" />
       <span className="max-sm:sr-only">Install app</span>

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { formatPaise, parseRupees } from "@/lib/money";
+import { formatPaise, formatPrice, parseRupees } from "@/lib/money";
 
 describe("formatPaise", () => {
   it("formats paise as rupees with Indian digit grouping", () => {
@@ -8,6 +8,18 @@ describe("formatPaise", () => {
     expect(formatPaise(12000)).toBe("₹120.00");
     expect(formatPaise(123456789)).toBe("₹12,34,567.89");
     expect(formatPaise(-250)).toBe("-₹2.50");
+  });
+});
+
+describe("formatPrice", () => {
+  it("drops .00 on whole rupees, as menus print prices", () => {
+    expect(formatPrice(12000)).toBe("₹120");
+    expect(formatPrice(0)).toBe("₹0");
+    expect(formatPrice(123450000)).toBe("₹12,34,500");
+  });
+  it("keeps the paise when there are any", () => {
+    expect(formatPrice(12050)).toBe("₹120.50");
+    expect(formatPrice(-250)).toBe("-₹2.50");
   });
 });
 

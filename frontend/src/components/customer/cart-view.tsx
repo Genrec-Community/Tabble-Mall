@@ -150,12 +150,12 @@ export function CartView({ mallSlug }: { mallSlug: string }) {
         <ol aria-label="Steps" className="mb-3 flex items-center gap-2 text-xs font-semibold">
           {["Cart", "Pay", "Collect"].map((step, i) => (
             <li key={step} className="flex items-center gap-2">
-              {i > 0 && <span aria-hidden="true" className="h-px w-6 bg-white/20" />}
+              {i > 0 && <span aria-hidden="true" className="h-px w-6 bg-border" />}
               <span
                 aria-current={i === 0 ? "step" : undefined}
                 className={cn(
                   "flex items-center gap-1.5 rounded-full px-2.5 py-1",
-                  i === 0 ? "bg-gold text-on-gold" : "bg-white/5 text-muted-foreground",
+                  i === 0 ? "bg-gold text-on-gold" : "bg-secondary text-muted-foreground",
                 )}
               >
                 <span aria-hidden="true">{i + 1}</span> {step}
@@ -180,7 +180,7 @@ export function CartView({ mallSlug }: { mallSlug: string }) {
               className="lux-card space-y-2 rounded-3xl p-4"
             >
               <div className="flex items-baseline justify-between gap-2">
-                <h2 className="font-display text-lg font-semibold">
+                <h2 className="text-lg font-bold">
                   <Link
                     href={`/m/${mallSlug}/s/${store.store_slug}`}
                     className="hover:text-lux-orange"
@@ -201,7 +201,7 @@ export function CartView({ mallSlug }: { mallSlug: string }) {
                   {PROBLEMS.store_closed}
                 </p>
               )}
-              <ul className="divide-y divide-white/10">
+              <ul className="divide-y divide-border">
                 {store.lines.map((line) => (
                   <LineRow
                     key={line.id}
@@ -213,7 +213,7 @@ export function CartView({ mallSlug }: { mallSlug: string }) {
                   />
                 ))}
               </ul>
-              <p className="flex justify-between border-t border-white/10 pt-2 text-sm">
+              <p className="flex justify-between border-t border-border pt-2 text-sm">
                 <span className="text-muted-foreground">Subtotal</span>
                 <span className="font-semibold">
                   {formatPaise(store.subtotal_paise)}
@@ -229,7 +229,7 @@ export function CartView({ mallSlug }: { mallSlug: string }) {
           ))}
           <Link
             href={`/m/${mallSlug}`}
-            className="flex min-h-11 items-center justify-center gap-1.5 rounded-full border border-dashed border-[#ffa500]/40 text-sm font-semibold text-lux-orange hover:bg-white/5"
+            className="flex min-h-11 items-center justify-center gap-1.5 rounded-full border border-dashed border-primary/40 text-sm font-semibold text-lux-orange hover:bg-secondary"
           >
             <Plus className="size-4" aria-hidden="true" /> Add from another
             restaurant
@@ -275,7 +275,7 @@ export function CartView({ mallSlug }: { mallSlug: string }) {
                 <span className="font-semibold text-status-ready">₹0 · Free</span>
               </span>
             </p>
-            <p className="flex justify-between border-t border-white/10 pt-2 text-lg font-semibold">
+            <p className="flex justify-between border-t border-border pt-2 text-lg font-semibold">
               <span>To pay</span>
               <span className="text-lux-orange">
                 {formatPaise(data.total_paise)}
@@ -315,7 +315,7 @@ export function CartView({ mallSlug }: { mallSlug: string }) {
             Clear cart
           </Button>
           {/* One pay button: in the summary column on a wide screen, pinned to the bottom on a phone. */}
-          <div className="fixed inset-x-0 bottom-[calc(3.5rem+env(safe-area-inset-bottom))] z-40 border-t border-[#ffa500]/20 bg-black/90 px-4 py-3 backdrop-blur-md lg:static lg:border-0 lg:bg-transparent lg:p-0 lg:backdrop-blur-none">
+          <div className="fixed inset-x-0 bottom-[calc(3.5rem+env(safe-area-inset-bottom))] z-40 border-t border-border bg-card/95 px-4 py-3 shadow-[0_-8px_24px_-12px_rgb(60_40_20/0.18)] lg:static lg:border-0 lg:bg-transparent lg:p-0 lg:backdrop-blur-none">
             <Button
               onClick={() => checkout.mutate()}
               disabled={

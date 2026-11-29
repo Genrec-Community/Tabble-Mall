@@ -36,7 +36,7 @@ export function OrgsPanel() {
   return (
     <section className="space-y-4">
       <div className="flex items-center justify-between">
-        <h1 className="text-2xl font-bold tracking-tight">Organizations</h1>
+        <h1 className="font-display text-[1.75rem] leading-tight font-semibold tracking-tight">Organizations</h1>
         <NewOrgButton
           onCreated={(s) => {
             setSecret(s);

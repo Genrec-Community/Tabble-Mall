@@ -26,7 +26,7 @@ export function RequireStaff({ area, children }: { area: Area; children: ReactNo
     const home = homePath(me);
     return (
       <main className="mx-auto max-w-md space-y-3 p-6">
-        <h1 className="text-2xl font-bold tracking-tight">You don&apos;t have access to this area</h1>
+        <h1 className="font-display text-[1.75rem] leading-tight font-semibold tracking-tight">You don&apos;t have access to this area</h1>
         <p className="text-muted-foreground">Your account has no role here.</p>
         <Link className="underline" href={home === "/login/no-access" ? AREA_PATH[area] : home}>
           Go to your dashboard
