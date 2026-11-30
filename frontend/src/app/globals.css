@@ -3,7 +3,7 @@
 /* Every colour, font, radius and shadow value lives in theme.css. This file only wires them up. */
 @import "./theme.css";
 
-@custom-variant dark (&:is(.dark *));
+@custom-variant dark (&:is(.theme-deep *));
 
 @theme inline {
   --color-background: var(--background);
@@ -39,6 +39,8 @@
   --color-brand-glow: var(--brand-glow);
   --color-brand-2: var(--brand-2);
   --color-brand-tint: var(--brand-tint);
+  --color-nav-active: var(--nav-active);
+  --color-nav-active-text: var(--nav-active-text);
   --color-brand-text: var(--brand-text);
   --color-status-new: var(--status-new);
   --color-status-new-fill: var(--status-new-fill);

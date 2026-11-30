@@ -222,19 +222,20 @@ by the same targets (`uv run --no-project`); its releases are built per OS with 
 
 ## 8. Frontend rules
 
-> **One design language: the Tabble brand on cream** (owner, 2026-11-30, from the Tabble identity
-> board; replaces "Warm Ivory & Paprika" of 2026-11-29, whose layout rules below still hold).
+> **One design language: the Tabble brand board v2** (owner, 2026-11-30; replaces "Warm Ivory &
+> Paprika" of 2026-11-29, whose layout rules below still hold).
 > - **Every colour, font, radius and shadow lives in `frontend/src/app/theme.css`** (owner rule: the
 >   whole look changes from that one file). `globals.css` only wires tokens to Tailwind;
 >   components never hold raw hex. The one exception is `lib/theme.ts` (`THEME_COLOR`, the phone
 >   browser bar), which TypeScript needs and must equal `--theme-color`. Printed KOTs, bills and
 >   QR posters stay black on white.
-> - Palette: Spice Red #D6452F (brand; buttons use a slightly deeper red so white text reads),
->   Saffron Orange #F59E0B, Tech Slate #0F172A text, Cream #FFF7E6 canvas, Herb Green #4D7C3A
->   (veg, ready). Two looks, one per device for the whole site: light cream and dark cream
->   (`.theme-deep` on `<html>`, switched by `ThemeSwitch`). There is no black dark mode.
-> - Logos are circles: the MallT mark (`BrandLogo`, a T whose stem is a fork) and store logos
->   (`StoreLogo`). Type is Plus Jakarta Sans throughout (no serif).
+> - Palette: Espresso #5B2E1F (brand), Spice Red #8B2E2A (buttons, action), Saffron #D2873C
+>   (highlight), Cream #F9F3E9 (surface), Dark Cream #EFE3D5 (secondary surface), Mocha #C9B3A3
+>   (neutral). Two looks, one per device for the whole site: light cream, and dark cream (rich
+>   espresso-brown surfaces with cream text and cream buttons; `.theme-deep` on `<html>`, switched
+>   by `ThemeSwitch`; Tailwind's `dark:` variant follows it).
+> - Logos are circles: the MallT mark (`BrandLogo`, a disc with bands and a fork) and store logos
+>   (`StoreLogo`). Fonts: Sora for headings and the logo (`font-display`), Inter for body text.
 > - Customer pages (`/m/...`, `/account/...`, scoped to `.lux`): big food photos, one red accent
 >   used only for add, cart and pay. Menus are dish rows (FSSAI mark, name, price, photo on the
 >   right with an ADD pill that becomes a "− n +" stepper). The cart bar shows items,

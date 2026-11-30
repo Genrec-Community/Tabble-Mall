@@ -1,15 +1,21 @@
 import type { Metadata, Viewport } from "next";
-import { JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
+import { Inter, JetBrains_Mono, Sora } from "next/font/google";
 import { THEME_COLOR } from "@/lib/theme";
 import "./globals.css";
 import { Providers } from "./providers";
 
-// Fonts are picked in app/theme.css. Plus Jakarta Sans for everything people read and for
-// headlines (it has the ₹ sign, which lives in latin-ext, and tabular figures), JetBrains Mono for
-// order numbers.
-const jakarta = Plus_Jakarta_Sans({
-  variable: "--font-jakarta",
+// Which font goes where is set in app/theme.css. From the brand board: Sora for headings, the
+// logo and key UI; Inter for body text (both carry the ₹ sign, which lives in latin-ext);
+// JetBrains Mono for order numbers and codes.
+const inter = Inter({
+  variable: "--font-inter",
   subsets: ["latin", "latin-ext"],
+});
+
+const sora = Sora({
+  variable: "--font-sora",
+  subsets: ["latin", "latin-ext"],
+  weight: ["600", "700"],
 });
 
 const jetbrainsMono = JetBrains_Mono({
@@ -31,7 +37,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${jakarta.variable} ${jetbrainsMono.variable} h-full antialiased`}
+      className={`${inter.variable} ${sora.variable} ${jetbrainsMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col"><Providers>{children}</Providers></body>
     </html>

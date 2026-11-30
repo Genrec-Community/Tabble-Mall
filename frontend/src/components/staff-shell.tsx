@@ -175,7 +175,7 @@ function NavLink({ item, onNavigate }: { item: NavItem; onNavigate: () => void }
       className={cn(
         "flex h-10 items-center gap-3 rounded-lg px-3 text-sm font-medium text-muted-foreground transition-colors",
         "hover:bg-accent hover:text-foreground",
-        active && "bg-brand-tint text-brand-text hover:bg-brand-tint hover:text-brand-text",
+        active && "bg-nav-active text-nav-active-text hover:bg-nav-active hover:text-nav-active-text",
       )}
     >
       {Icon && <Icon className="size-4 shrink-0" aria-hidden />}
@@ -208,7 +208,7 @@ function Sidebar({
       <Link href="/" onClick={onNavigate} className="flex h-16 shrink-0 items-center gap-3 border-b px-5">
         <BrandLogo />
         <span className="flex flex-col leading-tight">
-          <span className="text-base font-bold tracking-tight">MallT</span>
+          <span className="font-display text-base font-bold tracking-tight">MallT</span>
           <span className="text-xs font-medium text-muted-foreground">{label}</span>
         </span>
       </Link>
