@@ -1,21 +1,15 @@
 import type { Metadata, Viewport } from "next";
-import { Fraunces, JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
+import { JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
+import { THEME_COLOR } from "@/lib/theme";
 import "./globals.css";
 import { Providers } from "./providers";
 
-// "Warm Ivory & Paprika" (docs/research/2026-11-29-food-ordering-ui-design-direction.md):
-// Plus Jakarta Sans for everything people read (it has the ₹ sign, which lives in latin-ext, and
-// tabular figures), Fraunces only for large headlines, JetBrains Mono for order numbers.
+// Fonts are picked in app/theme.css. Plus Jakarta Sans for everything people read and for
+// headlines (it has the ₹ sign, which lives in latin-ext, and tabular figures), JetBrains Mono for
+// order numbers.
 const jakarta = Plus_Jakarta_Sans({
   variable: "--font-jakarta",
   subsets: ["latin", "latin-ext"],
-});
-
-// Display serif, headlines at 22 px and up only.
-const fraunces = Fraunces({
-  variable: "--font-fraunces",
-  subsets: ["latin", "latin-ext"],
-  weight: ["500", "600"],
 });
 
 const jetbrainsMono = JetBrains_Mono({
@@ -31,13 +25,13 @@ export const metadata: Metadata = {
   appleWebApp: { capable: true, title: "MallT", statusBarStyle: "default" },
 };
 
-export const viewport: Viewport = { themeColor: "#FBF8F3" };
+export const viewport: Viewport = { themeColor: THEME_COLOR };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${jakarta.variable} ${fraunces.variable} ${jetbrainsMono.variable} h-full antialiased`}
+      className={`${jakarta.variable} ${jetbrainsMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col"><Providers>{children}</Providers></body>
     </html>

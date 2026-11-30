@@ -8,11 +8,14 @@
 
 import { CakeSlice, CupSoda, Drumstick, Leaf, Minus, Plus, Sandwich, Soup, UtensilsCrossed } from "lucide-react";
 import { useEffect } from "react";
+import { useApplyThemeMode } from "@/components/theme-switch";
 import { cn } from "@/lib/utils";
 
 /** Puts the lux tokens on <html> while a customer page is mounted, so dialogs and toasts (which
- * render in a portal outside the page) are dark too. Removed again for staff pages. */
+ * render in a portal outside the page) get them too, with the light/dark cream choice. Removed
+ * again for staff pages. */
 export function LuxTheme() {
+  useApplyThemeMode();
   useEffect(() => {
     const root = document.documentElement;
     root.classList.add("lux");
@@ -109,7 +112,7 @@ export function DishImage({ name, imageUrl, hint, className }: { name: string; i
         <img src={imageUrl} alt="" loading="lazy" decoding="async" className="size-full object-cover" />
       ) : (
         <span aria-hidden="true" className="lux-plate flex size-full items-center justify-center">
-          <span className="flex size-16 flex-col items-center justify-center gap-0.5 rounded-full border border-primary/35 bg-white/70">
+          <span className="flex size-16 flex-col items-center justify-center gap-0.5 rounded-full border border-primary/35 bg-card/70">
             <span className="font-display text-xl leading-none font-semibold text-lux-orange">{monogramOf(name)}</span>
             <Glyph text={name} hint={hint} />
           </span>

@@ -109,7 +109,7 @@ export const DishCard = memo(function DishCard({
             hint={hint}
           />
           {veil && (
-            <span className="absolute inset-0 flex items-center justify-center bg-white/80">
+            <span className="absolute inset-0 flex items-center justify-center bg-card/80">
               <span className="rounded-full border border-primary/45 px-3 py-1 text-center text-[0.6875rem] font-semibold tracking-[0.12em] text-muted-foreground uppercase">
                 {veil}
               </span>

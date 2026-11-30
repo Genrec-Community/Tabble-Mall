@@ -160,7 +160,7 @@ export function MenuView({
             onClick={() => toggle(store.slug)}
             aria-pressed={fav}
             aria-label={fav ? `Remove ${store.name} from favourites` : `Add ${store.name} to favourites`}
-            className="absolute top-3 right-3 flex size-11 items-center justify-center rounded-full bg-white/95 shadow-sm transition active:scale-90"
+            className="absolute top-3 right-3 flex size-11 items-center justify-center rounded-full bg-card/95 shadow-sm transition active:scale-90"
           >
             <Heart className={cn("size-5", fav ? "fill-lux-orange text-lux-orange" : "text-foreground")} aria-hidden="true" />
           </button>

@@ -1,0 +1,146 @@
+/* ==========================================================================
+   MallT theme: the ONE place for colours, fonts, corner radius and shadows.
+   Change a value here and the whole site follows (customer pages and every dashboard).
+   Components never hold a raw colour; they use these tokens through Tailwind classes
+   (bg-primary, text-muted-foreground, border-border, ...), wired up in globals.css.
+
+   Brand: the Tabble identity board (2026-11-30). Spice Red #D6452F, Saffron Orange #F59E0B,
+   Tech Slate #0F172A, Cream #FFF7E6, Herb Green #4D7C3A.
+   Two looks, switched by the sun/moon button (the `.theme-deep` class on <html>):
+     - Light cream (default)
+     - Dark cream: deeper, toasted cream surfaces for dim rooms and kitchens
+   Numbers in comments are WCAG contrast ratios against the surface the colour sits on.
+   ========================================================================== */
+
+:root {
+  /* ---- Fonts (loaded in app/layout.tsx) ---- */
+  --typeface-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --typeface-display:
+    var(--font-jakarta), ui-sans-serif, system-ui, sans-serif; /* headlines */
+  --typeface-mono:
+    var(--font-jetbrains-mono), ui-monospace, monospace; /* money, order numbers */
+
+  /* ---- Shape ---- */
+  --radius: 0.875rem;
+
+  /* ---- Brand (logo, glows; never for small text) ---- */
+  --brand: #d6452f; /* Spice Red */
+  --brand-2: #f59e0b; /* Saffron Orange: second stop of the logo gradient */
+  --brand-glow: #f59e0b;
+  --ink: #0f172a; /* Tech Slate: the sign-in brand panel */
+
+  /* ---- Light cream ---- */
+  color-scheme: light;
+  --background: #fff7e6; /* Cream canvas */
+  --foreground: #0f172a; /* Tech Slate text, 16.8 */
+  --card: #fffcf5; /* cards sit a shade lighter than the canvas */
+  --card-foreground: #0f172a;
+  --popover: #fffcf5;
+  --popover-foreground: #0f172a;
+  --sidebar: #f8ead0; /* darker-cream surfaces: sidebar, header */
+  --primary: #c23c27; /* Spice Red, deepened a touch so white button text reads (5.3) */
+  --primary-foreground: #ffffff;
+  --primary-shadow: rgb(194 60 39 / 0.45);
+  --secondary: #f6e8cc; /* quiet buttons, chips */
+  --secondary-foreground: #0f172a;
+  --muted: #f6e8cc;
+  --muted-foreground: #5b4a3a; /* 7.9 */
+  --accent: #f3e2c2;
+  --accent-foreground: #0f172a;
+  --destructive: #b91c1c;
+  --border: #eddcbc;
+  --input: #d7c19b; /* input edges must read as a boundary */
+  --ring: #c23c27;
+  --brand-tint: #fbe3d4; /* active nav item, soft spice wells */
+  --brand-text: #a8321c; /* spice text on cream and tints, 6.2 */
+  --price-text: #b8361f; /* prices and small accents on customer pages, 5.6 */
+  --tag: #92400e; /* saffron family, for "Bestseller" and earned labels, 6.5 */
+  --star: #f59e0b; /* rating stars (always next to the number) */
+
+  /* Food marks (FSSAI): shape differs too, never colour alone */
+  --food-veg: #4d7c3a; /* Herb Green */
+  --food-nonveg: #8a3a12;
+  --food-egg: #a16207;
+
+  /* Order status by urgency, always with a word or icon: new blue, preparing saffron, ready herb
+     green; red is kept for late. */
+  --status-new: #1d4ed8;
+  --status-new-fill: #2563eb;
+  --status-accepted: #5b4a3a;
+  --status-accepted-fill: #a8977f;
+  --status-preparing: #b45309;
+  --status-preparing-fill: #f59e0b;
+  --status-ready: #3f6a2f;
+  --status-ready-fill: #4d7c3a;
+  --status-late: #b91c1c;
+
+  /* Single-series dashboard charts: a calm blue, kept apart from the red that means "act". */
+  --chart-1: #257de0;
+
+  /* Customer extras */
+  --gold: var(--primary); /* legacy name for the add / cart / pay colour */
+  --gold-hover: #a8321c;
+  --on-gold: #ffffff;
+  --plate-from: #fbeedb; /* the tile for a dish with no photo yet */
+  --plate-to: #f1dfc0;
+  --plate-glow: rgb(214 69 47 / 0.1);
+  --plate-line: rgb(214 69 47 / 0.06);
+  --hairline: #e6d2ad;
+
+  /* Shadows: soft and warm */
+  --elev-sm: 0 1px 2px rgb(80 50 20 / 0.06);
+  --elev-md: 0 6px 16px -6px rgb(80 50 20 / 0.16);
+
+  /* Browser chrome colour on phones (app/layout.tsx reads THEME_COLOR, keep in step) */
+  --theme-color: #fff7e6;
+}
+
+/* ---- Dark cream: the same family, a few steps deeper (leans dark, stays cream) ---- */
+.theme-deep {
+  color-scheme: light; /* still a light surface: keep native controls light */
+  --background: #e4d5ba; /* toasted cream */
+  --foreground: #0f172a; /* 12.4 */
+  --card: #efe4cf;
+  --card-foreground: #0f172a;
+  --popover: #efe4cf;
+  --popover-foreground: #0f172a;
+  --sidebar: #d9c7a6;
+  --primary: #b8361f; /* white label 5.9 */
+  --primary-foreground: #ffffff;
+  --primary-shadow: rgb(150 45 25 / 0.45);
+  --secondary: #d8c6a5;
+  --secondary-foreground: #0f172a;
+  --muted: #dccbad;
+  --muted-foreground: #4a3a28; /* 7.5 on the canvas */
+  --accent: #d3bf9b;
+  --accent-foreground: #0f172a;
+  --destructive: #a61b1b;
+  --border: #ccb791;
+  --input: #ad9670;
+  --ring: #b8361f;
+  --brand-tint: #ebc9b2;
+  --brand-text: #8f2a16; /* 6.1 on the canvas */
+  --price-text: #a8321c; /* 4.6 on the canvas, 5.3 on cards */
+  --tag: #7c3a0a;
+  --star: #c27803;
+  --food-veg: #3f6a2f;
+  --food-nonveg: #7a3010;
+  --food-egg: #855005;
+  --status-new: #1e40af;
+  --status-new-fill: #2563eb;
+  --status-accepted: #4a3a28;
+  --status-accepted-fill: #8f7d63;
+  --status-preparing: #92400e;
+  --status-preparing-fill: #d97706;
+  --status-ready: #335a26;
+  --status-ready-fill: #3f6a2f;
+  --status-late: #a61b1b;
+  --chart-1: #1d6fd0;
+  --gold-hover: #8f2a16;
+  --plate-from: #eadcc2;
+  --plate-to: #dcc7a3;
+  --hairline: #c9b38b;
+  --elev-sm: 0 1px 2px rgb(60 35 10 / 0.1);
+  --elev-md: 0 6px 16px -6px rgb(60 35 10 / 0.22);
+  --theme-color: #e4d5ba;
+}

@@ -16,13 +16,14 @@ import {
   useContext,
   useEffect,
   useState,
-  useSyncExternalStore,
   type ComponentType,
   type Dispatch,
   type SetStateAction,
   type ReactNode,
 } from "react";
-import { KeyRound, LogOut, Menu, Moon, Sun, X } from "lucide-react";
+import { KeyRound, LogOut, Menu, X } from "lucide-react";
+import { BrandLogo } from "@/components/brand-logo";
+import { ThemeSwitch, useApplyThemeMode } from "@/components/theme-switch";
 import { RequireStaff } from "@/components/require-staff";
 import type { Area } from "@/lib/auth/home";
 import { StaffSessionProvider, useStaffSession } from "@/lib/auth/staff-session";
@@ -97,62 +98,13 @@ export function StaffShell({
   );
 }
 
-const THEME_KEY = "mallt-staff-theme";
-
-/** Light or dark per device, following the OS until someone picks (as Tabble's staff panels do).
- * A tiny external store, so the choice is read without a setState-in-effect and stays in step
- * across tabs. */
-const themeListeners = new Set<() => void>();
-/** The choice made on this page load, for when storage is blocked and cannot remember it. */
-let pickedTheme: "light" | "dark" | null = null;
-function readDark(): boolean {
-  let saved: string | null = pickedTheme;
-  try {
-    saved = localStorage.getItem(THEME_KEY) ?? saved;
-  } catch {
-    /* storage blocked: follow the OS */
-  }
-  if (saved) return saved === "dark";
-  return !!window.matchMedia?.("(prefers-color-scheme: dark)").matches;
-}
-function subscribeTheme(cb: () => void) {
-  themeListeners.add(cb);
-  const mq = window.matchMedia?.("(prefers-color-scheme: dark)");
-  mq?.addEventListener?.("change", cb);
-  window.addEventListener("storage", cb);
-  return () => {
-    themeListeners.delete(cb);
-    mq?.removeEventListener?.("change", cb);
-    window.removeEventListener("storage", cb);
-  };
-}
-
-function useStaffTheme() {
-  const dark = useSyncExternalStore(subscribeTheme, readDark, () => false);
-  useEffect(() => {
-    const root = document.documentElement;
-    root.classList.toggle("dark", dark);
-    return () => root.classList.remove("dark");
-  }, [dark]);
-  function toggle() {
-    pickedTheme = dark ? "light" : "dark";
-    try {
-      localStorage.setItem(THEME_KEY, pickedTheme);
-    } catch {
-      /* not remembered; fine */
-    }
-    themeListeners.forEach((l) => l());
-  }
-  return { dark, toggle };
-}
-
 function Frame({ label, nav, children }: { label: string; nav: NavItem[]; children: ReactNode }) {
   const [section, setSection] = useState<ShellSection | null>(null);
   const [open, setOpen] = useState(false);
-  const theme = useStaffTheme();
+  useApplyThemeMode();
 
   const sidebar = (
-    <Sidebar label={label} nav={nav} section={section} theme={theme} onNavigate={() => setOpen(false)} />
+    <Sidebar label={label} nav={nav} section={section} onNavigate={() => setOpen(false)} />
   );
 
   return (
@@ -172,7 +124,7 @@ function Frame({ label, nav, children }: { label: string; nav: NavItem[]; childr
             >
               <Menu className="size-5" aria-hidden />
             </button>
-            <BrandMark />
+            <BrandLogo />
             <span className="truncate text-sm font-semibold">{section?.title ?? label}</span>
           </header>
 
@@ -207,17 +159,6 @@ function Frame({ label, nav, children }: { label: string; nav: NavItem[]; childr
   );
 }
 
-function BrandMark() {
-  return (
-    <span
-      className="flex size-8 shrink-0 items-center justify-center rounded-[10px] bg-primary font-display text-lg font-semibold text-primary-foreground"
-      aria-hidden
-    >
-      M
-    </span>
-  );
-}
-
 function isActive(pathname: string, item: NavItem) {
   return pathname === item.href || (!!item.prefix && pathname.startsWith(item.href + "/"));
 }
@@ -247,13 +188,11 @@ function Sidebar({
   label,
   nav,
   section,
-  theme,
   onNavigate,
 }: {
   label: string;
   nav: NavItem[];
   section: ShellSection | null;
-  theme: { dark: boolean; toggle: () => void };
   onNavigate: () => void;
 }) {
   const { me, logout } = useStaffSession();
@@ -267,7 +206,7 @@ function Sidebar({
   return (
     <div className="flex h-full min-h-0 flex-col">
       <Link href="/" onClick={onNavigate} className="flex h-16 shrink-0 items-center gap-3 border-b px-5">
-        <BrandMark />
+        <BrandLogo />
         <span className="flex flex-col leading-tight">
           <span className="text-base font-bold tracking-tight">MallT</span>
           <span className="text-xs font-medium text-muted-foreground">{label}</span>
@@ -333,15 +272,7 @@ function Sidebar({
             <span className="block truncate text-sm font-medium">{me?.display_name}</span>
             <span className="block truncate text-xs text-muted-foreground">{me?.username}</span>
           </span>
-          <button
-            type="button"
-            onClick={theme.toggle}
-            className="flex size-9 items-center justify-center rounded-md text-muted-foreground hover:bg-accent hover:text-foreground"
-            aria-label={theme.dark ? "Switch to light theme" : "Switch to dark theme"}
-            title={theme.dark ? "Light theme" : "Dark theme"}
-          >
-            {theme.dark ? <Sun className="size-4" aria-hidden /> : <Moon className="size-4" aria-hidden />}
-          </button>
+          <ThemeSwitch className="size-9 justify-center rounded-full px-0 text-muted-foreground hover:text-foreground" />
         </div>
         <div className="flex gap-1">
           <Link

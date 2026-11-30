@@ -1,84 +1,9 @@
 @import "tailwindcss";
 @import "tw-animate-css";
+/* Every colour, font, radius and shadow value lives in theme.css. This file only wires them up. */
+@import "./theme.css";
 
 @custom-variant dark (&:is(.dark *));
-
-:root {
-  /* "Warm Ivory & Paprika" (docs/research/2026-11-29-food-ordering-ui-design-direction.md).
-     Staff dashboards: a warm light canvas, white cards, one paprika accent spent on the main
-     action and on genuine attention. Contrast ratios are WCAG, measured on the canvas. */
-  --radius: 0.75rem;
-  --background: #f7f4ef; /* canvas */
-  --foreground: #1c1917; /* 15.8 */
-  --card: #ffffff;
-  --card-foreground: #1c1917;
-  --popover: #ffffff;
-  --popover-foreground: #1c1917;
-  --primary: #b83a0e; /* paprika; white label 5.75 */
-  --primary-foreground: #ffffff;
-  --secondary: #f3eee7; /* quiet buttons, chips */
-  --secondary-foreground: #1c1917;
-  --muted: #efe9e1;
-  --muted-foreground: #57534e; /* 6.8 */
-  --accent: #f3eee7;
-  --accent-foreground: #1c1917;
-  --destructive: #b91c1c;
-  --border: #e7e0d6;
-  --input: #d3c9bc; /* input edges must read as a boundary */
-  --ring: #b83a0e;
-  --sidebar: #ffffff;
-  --brand-tint: #fbede5; /* active nav item, soft paprika wells */
-  --brand-text: #9a3412; /* paprika text on tints, 6.9 */
-  /* Order status by urgency, each always paired with a word or icon: new is blue (needs a
-     decision), preparing amber, ready green; red is kept for late. */
-  --status-new: #1d4ed8;
-  --status-new-fill: #2563eb;
-  --status-accepted: #57534e;
-  --status-accepted-fill: #a8a29e;
-  --status-preparing: #b45309;
-  --status-preparing-fill: #d97706;
-  --status-ready-fill: #15803d;
-  --status-late: #b91c1c;
-  --elev-sm: 0 1px 2px rgb(60 40 20 / 0.05);
-  --elev-md: 0 6px 16px -6px rgb(60 40 20 / 0.14);
-}
-
-/* Warm dark: the kitchen board, and staff who pick dark. Flat; borders carry elevation. */
-.dark {
-  color-scheme: dark;
-  --background: #14110f;
-  --foreground: #f5f0e8;
-  --card: #1e1a17;
-  --card-foreground: #f5f0e8;
-  --popover: #1e1a17;
-  --popover-foreground: #f5f0e8;
-  --primary: #ff7a3d; /* dark label on it, 7.3 */
-  --primary-foreground: #1c1917;
-  --secondary: #2a2420;
-  --secondary-foreground: #f5f0e8;
-  --muted: #1a1613;
-  --muted-foreground: #b9afa3;
-  --accent: #2a2420;
-  --accent-foreground: #f5f0e8;
-  --destructive: #f87171;
-  --border: #332c27;
-  --input: #4a413a;
-  --ring: #ff7a3d;
-  --sidebar: #1a1613;
-  --brand-tint: rgb(255 122 61 / 0.16);
-  --brand-text: #ff9a66;
-  --status-new: #8fb0f5;
-  --status-new-fill: #5b8def;
-  --status-accepted: #b9afa3;
-  --status-accepted-fill: #78716c;
-  --status-preparing: #f2a93b;
-  --status-preparing-fill: #f2a93b;
-  --status-ready: #3fb96b;
-  --status-ready-fill: #3fb96b;
-  --status-late: #f05252;
-  --elev-sm: 0 0 #0000;
-  --elev-md: 0 0 #0000;
-}
 
 @theme inline {
   --color-background: var(--background);
@@ -103,15 +28,16 @@
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
-  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-fraunces), Georgia, ui-serif, serif;
+  --font-sans: var(--typeface-sans);
+  --font-display: var(--typeface-display);
   --color-status-late: var(--status-late);
-  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+  --font-mono: var(--typeface-mono);
   --color-sidebar: var(--sidebar);
   --color-chart-1: var(--chart-1);
   --color-ink: var(--ink);
   --color-brand: var(--brand);
   --color-brand-glow: var(--brand-glow);
+  --color-brand-2: var(--brand-2);
   --color-brand-tint: var(--brand-tint);
   --color-brand-text: var(--brand-text);
   --color-status-new: var(--status-new);
@@ -137,63 +63,31 @@
 
 /* ==========================================================================
    Customer surface (the `.lux` scope, set on <html> by <LuxTheme/> while a customer page is
-   mounted and on the page wrapper for the server render): warm ivory canvas, white cards, big
-   food photos, one paprika accent for add / cart / pay, Plus Jakarta Sans with Fraunces for
-   large headlines. It only re-points the shadcn tokens, so every stock component follows.
+   mounted and on the page wrapper for the server render): cream canvas, big food photos, one
+   spice-red accent for add / cart / pay. Colours come from theme.css like everywhere else.
    ========================================================================== */
 
 @theme inline {
   --color-gold: var(--gold);
   --color-gold-hover: var(--gold-hover);
   --color-on-gold: var(--on-gold);
-  --color-food-veg: #14803a;
-  --color-food-nonveg: #7a3b12;
-  --color-food-egg: #a16207;
+  --color-food-veg: var(--food-veg);
+  --color-food-nonveg: var(--food-nonveg);
+  --color-food-egg: var(--food-egg);
   --color-status-ready: var(--status-ready);
   --color-tag: var(--tag);
+  --color-star: var(--star);
+  --color-price: var(--price-text);
 }
 
-:root {
-  --gold: #b83a0e;
-  --gold-hover: #9a3412;
-  --on-gold: #ffffff;
-  --status-ready: #15803d;
-  --tag: #8a6a1f; /* "Bestseller" and similar earned labels, 5.2 on white */
-}
-
+/* Customer pages share the theme with the dashboards; `.lux` only sets the type. */
 .lux {
-  color-scheme: light;
-  --background: #fbf8f3;
-  --foreground: #1c1917;
-  --card: #ffffff;
-  --card-foreground: #1c1917;
-  --popover: #ffffff;
-  --popover-foreground: #1c1917;
-  --primary: #b83a0e;
-  --primary-foreground: #ffffff;
-  --secondary: #f3eee7;
-  --secondary-foreground: #1c1917;
-  --muted: #f3eee7;
-  --muted-foreground: #57534e;
-  --accent: #f3eee7;
-  --accent-foreground: #1c1917;
-  --destructive: #b91c1c;
-  --border: #ece5db;
-  --input: #d9d0c4;
-  --ring: #b83a0e;
-  --status-ready: #15803d;
-  --lux-orange: #b83a0e;
-  --lux-orange-text: #b83a0e; /* 5.4 on ivory */
-  --lux-plate-glow: rgb(184 58 14 / 0.1);
-  --lux-plate-line: rgb(184 58 14 / 0.06);
-  --lux-hairline: #e2d8cb;
-  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
   font-family: var(--font-sans);
 }
 
 html.lux,
 html.lux body {
-  background-color: #fbf8f3;
+  background-color: var(--background);
 }
 
 @keyframes rise-in {
@@ -251,27 +145,27 @@ html.lux body {
 
 @layer utilities {
   .text-lux-orange {
-    color: var(--lux-orange-text);
+    color: var(--price-text);
   }
   /* Sticky bars over scrolling content: near-opaque, no blur (blur stutters on low-end Android). */
   .lux-glass {
     background-color: var(--card);
     border: 1px solid var(--border);
   }
-  /* The one forward action (cart bar, pay). Solid paprika: restraint reads as premium. */
+  /* The one forward action (cart bar, pay). Solid spice red: restraint reads as premium. */
   .lux-gradient {
     background-color: var(--primary);
     color: var(--primary-foreground);
-    box-shadow: 0 12px 24px -10px rgb(154 52 18 / 0.55);
+    box-shadow: 0 12px 24px -10px var(--primary-shadow);
   }
   .shadow-gold {
-    box-shadow: 0 4px 12px -4px rgb(154 52 18 / 0.4);
+    box-shadow: 0 4px 12px -4px var(--primary-shadow);
   }
   /* Flat white card with a hairline; depth is saved for things that float. */
   .lux-card {
     background: var(--card);
     border: 1px solid var(--border);
-    box-shadow: 0 1px 2px rgb(60 40 20 / 0.04);
+    box-shadow: var(--elev-sm);
   }
   /* Photos meet the white card edge cleanly; kept as a hook for cards that need a fade. */
   .lux-photo-fade {
@@ -280,17 +174,17 @@ html.lux body {
   /* The tile for a dish with no photograph yet: a designed state, not a failed image. */
   .lux-plate {
     background:
-      radial-gradient(60% 55% at 50% 42%, var(--lux-plate-glow, transparent), transparent 72%),
-      repeating-linear-gradient(45deg, var(--lux-plate-line, transparent) 0 1px, transparent 1px 10px),
-      repeating-linear-gradient(-45deg, var(--lux-plate-line, transparent) 0 1px, transparent 1px 10px),
-      linear-gradient(160deg, #f7f0e7, #efe5d8);
+      radial-gradient(60% 55% at 50% 42%, var(--plate-glow), transparent 72%),
+      repeating-linear-gradient(45deg, var(--plate-line) 0 1px, transparent 1px 10px),
+      repeating-linear-gradient(-45deg, var(--plate-line) 0 1px, transparent 1px 10px),
+      linear-gradient(160deg, var(--plate-from), var(--plate-to));
   }
   .lux-rule {
     height: 1px;
-    background: linear-gradient(to right, var(--lux-hairline, var(--border)), transparent);
+    background: linear-gradient(to right, var(--hairline), transparent);
   }
   .lux-canvas {
-    background: #fbf8f3;
+    background: var(--background);
   }
   .pb-safe {
     padding-bottom: max(1rem, env(safe-area-inset-bottom));
@@ -313,19 +207,6 @@ html.lux body {
 .num {
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums slashed-zero;
-}
-
-/* Data colour for dashboard charts (single series): dataviz reference blue, validated against the
-   card surface in both themes. Kept apart from the brand red, which means "act". */
-:root {
-  --chart-1: #257de0;
-  /* The sign-in brand panel stays dark in both themes. */
-  --ink: #1c1917;
-  --brand: #b83a0e;
-  --brand-glow: #ff7a3d;
-}
-.dark {
-  --chart-1: #338ced;
 }
 
 input[type="checkbox"],

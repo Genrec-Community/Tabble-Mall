@@ -2,9 +2,10 @@
 
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useParams } from "next/navigation";
-import { useEffect, useRef, useState, useSyncExternalStore, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { toast } from "sonner";
-import { AlertTriangle, Bell, BellOff, CalendarClock, Clock, Moon, Printer, ReceiptText, Sun } from "lucide-react";
+import { AlertTriangle, Bell, BellOff, CalendarClock, Clock, Printer, ReceiptText } from "lucide-react";
+import { ThemeSwitch } from "@/components/theme-switch";
 import { PageHeader, Pill } from "@/components/dash";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
@@ -51,34 +52,6 @@ export function ageLevel(minutes: number, status: string): "ok" | "warn" | "late
   return minutes >= AGE_LATE_MIN ? "late" : minutes >= AGE_WARN_MIN ? "warn" : "ok";
 }
 
-/** Kitchen mode: the board is dark by default (bright screens glare in a kitchen and text reads
- * from further away on dark), remembered per device. */
-const BOARD_KEY = "mallt-board-theme";
-const boardListeners = new Set<() => void>();
-let boardPicked: "dark" | "light" | null = null;
-function readBoardDark(): boolean {
-  let v: string | null = boardPicked;
-  try {
-    v = localStorage.getItem(BOARD_KEY) ?? v;
-  } catch {
-    /* storage blocked */
-  }
-  return v !== "light";
-}
-function subscribeBoard(cb: () => void) {
-  boardListeners.add(cb);
-  return () => void boardListeners.delete(cb);
-}
-function setBoardDark(dark: boolean) {
-  boardPicked = dark ? "dark" : "light";
-  try {
-    localStorage.setItem(BOARD_KEY, boardPicked);
-  } catch {
-    /* not remembered */
-  }
-  boardListeners.forEach((l) => l());
-}
-
 function minutesSince(iso: string, now: number) {
   return Math.max(0, Math.floor((now - new Date(iso).getTime()) / 60_000));
 }
@@ -101,7 +74,6 @@ export function OrdersBoard({ scope }: { scope: Scope }) {
   const queryClient = useQueryClient();
   const { can } = useStaffSession();
   const [sound, setSound] = useState(true);
-  const dark = useSyncExternalStore(subscribeBoard, readBoardDark, () => true);
   const soundRef = useRef(sound);
   useEffect(() => {
     soundRef.current = sound;
@@ -149,7 +121,7 @@ export function OrdersBoard({ scope }: { scope: Scope }) {
   const canPrint = can("store.order.print", scope);
 
   return (
-    <section className={`space-y-4 ${dark ? "dark bg-background text-foreground shadow-[0_0_0_100vmax_var(--background)]" : ""}`}>
+    <section className="space-y-4">
       <PageHeader
         title="Orders"
         description="New orders appear here the moment they are paid. Move each one along as you cook."
@@ -160,14 +132,7 @@ export function OrdersBoard({ scope }: { scope: Scope }) {
               {sound ? <Bell className="size-4" aria-hidden /> : <BellOff className="size-4 text-muted-foreground" aria-hidden />}
               Sound alert for new orders
             </label>
-            <button
-              type="button"
-              onClick={() => setBoardDark(!dark)}
-              className="flex h-11 items-center gap-2 rounded-lg border bg-card px-3 text-sm font-medium shadow-xs hover:bg-accent"
-            >
-              {dark ? <Sun className="size-4" aria-hidden /> : <Moon className="size-4" aria-hidden />}
-              {dark ? "Light board" : "Kitchen mode"}
-            </button>
+            <ThemeSwitch withLabel className="h-11 rounded-lg border bg-card shadow-xs" />
           </div>
         }
       />

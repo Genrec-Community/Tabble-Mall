@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
+import { THEME_COLOR } from "@/lib/theme";
 
-/** The installed app: black like the customer pages, opening at `startUrl`. */
+/** The installed app: cream like the customer pages, opening at `startUrl`. */
 export function appManifest(name: string, startUrl: string): MetadataRoute.Manifest {
   return {
     name,
@@ -9,8 +10,8 @@ export function appManifest(name: string, startUrl: string): MetadataRoute.Manif
     start_url: startUrl,
     scope: "/",
     display: "standalone",
-    background_color: "#000000",
-    theme_color: "#000000",
+    background_color: THEME_COLOR,
+    theme_color: THEME_COLOR,
     icons: [
       { src: "/icons/icon-192.png", sizes: "192x192", type: "image/png" },
       { src: "/icons/icon-512.png", sizes: "512x512", type: "image/png" },

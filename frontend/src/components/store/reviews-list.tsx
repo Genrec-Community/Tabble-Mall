@@ -12,7 +12,7 @@ import { useStaffSession } from "@/lib/auth/staff-session";
 
 export function Stars({ rating }: { rating: number }) {
   return (
-    <span aria-label={`${rating} out of 5 stars`} className="text-amber-500">
+    <span aria-label={`${rating} out of 5 stars`} className="text-star">
       {"★".repeat(rating)}
       <span className="text-muted-foreground/40">{"★".repeat(5 - rating)}</span>
     </span>

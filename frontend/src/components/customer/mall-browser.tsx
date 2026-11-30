@@ -442,7 +442,7 @@ function PopularRail({ mallSlug, items }: { mallSlug: string; items: PopularItem
               <span className="relative block aspect-[4/3] overflow-hidden">
                 <DishImage name={it.product.name} imageUrl={it.product.image_url} hint={it.store_name} className="size-full transition-transform duration-300 group-hover:scale-105" />
                 {i < 3 && it.orders > 0 && (
-                  <span className="absolute top-2 left-2 rounded-lg bg-white px-2 py-0.5 text-[0.6875rem] font-bold text-primary shadow-sm">
+                  <span className="absolute top-2 left-2 rounded-lg bg-card px-2 py-0.5 text-[0.6875rem] font-bold text-primary shadow-sm">
                     #{i + 1} here
                   </span>
                 )}

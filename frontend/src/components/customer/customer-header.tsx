@@ -3,6 +3,8 @@
 import { useQuery } from "@tanstack/react-query";
 import Link from "next/link";
 import { InstallButton } from "@/components/customer/pwa";
+import { BrandLockup } from "@/components/brand-logo";
+import { ThemeSwitch } from "@/components/theme-switch";
 import { usePathname, useRouter } from "next/navigation";
 import { ChevronLeft, ClipboardList, ShoppingBag } from "lucide-react";
 import { useEffect, useSyncExternalStore } from "react";
@@ -79,11 +81,13 @@ export function CustomerHeader({ mallSlug }: { mallSlug?: string }) {
         {up && <BackButton fallback={up} />}
         <Link
           href={home}
-          className="font-display me-auto text-lg font-bold tracking-tight"
+          aria-label="MallT home"
+          className="me-auto"
         >
-          Mall<span className="text-lux-orange">T</span>
+          <BrandLockup logoClassName="size-8" />
         </Link>
         <InstallButton />
+        <ThemeSwitch className="px-2.5" />
         {status === "authed" ? (
           <>
             <Link

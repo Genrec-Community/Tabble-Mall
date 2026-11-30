@@ -62,13 +62,13 @@ export function RestaurantCard({
           <span aria-hidden="true" className="lux-photo-fade pointer-events-none absolute inset-0" />
           {open ? (
             store.prep_minutes != null && (
-              <span className="absolute top-3 left-3 flex items-center gap-1.5 rounded-full bg-white/95 px-2.5 py-1 text-xs font-semibold text-foreground shadow-sm">
+              <span className="absolute top-3 left-3 flex items-center gap-1.5 rounded-full bg-card/95 px-2.5 py-1 text-xs font-semibold text-foreground shadow-sm">
                 <span aria-hidden="true" className="size-1.5 rounded-full bg-status-ready" />
                 Ready in ~{store.prep_minutes} min
               </span>
             )
           ) : (
-            <span className="absolute top-3 left-3 rounded-full bg-white/95 px-3 py-1 text-xs font-semibold text-muted-foreground shadow-sm">
+            <span className="absolute top-3 left-3 rounded-full bg-card/95 px-3 py-1 text-xs font-semibold text-muted-foreground shadow-sm">
               Not taking orders
             </span>
           )}
@@ -122,7 +122,7 @@ export function RestaurantCard({
         onClick={() => toggle(store.slug)}
         aria-pressed={fav}
         aria-label={fav ? `Remove ${store.name} from favourites` : `Add ${store.name} to favourites`}
-        className="absolute top-2 right-2 z-20 flex size-11 items-center justify-center rounded-full bg-white/95 shadow-sm transition active:scale-90"
+        className="absolute top-2 right-2 z-20 flex size-11 items-center justify-center rounded-full bg-card/95 shadow-sm transition active:scale-90"
       >
         <Heart className={cn("size-5 transition-colors", fav ? "fill-destructive text-destructive" : "text-foreground")} aria-hidden="true" />
       </button>
