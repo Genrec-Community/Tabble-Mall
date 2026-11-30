@@ -52,6 +52,8 @@
   --shadow-xs: var(--elev-sm);
   --shadow-sm: var(--elev-sm);
   --shadow-md: var(--elev-md);
+  --shadow-lg: var(--elev-lg);
+  --color-card-edge: var(--card-edge);
 }
 
 @layer base {
@@ -60,6 +62,12 @@
   }
   body {
     @apply bg-background text-foreground;
+    background-image: var(--page-glow);
+    background-repeat: no-repeat;
+  }
+  h1,
+  h2 {
+    text-wrap: balance;
   }
 }
 
@@ -152,7 +160,8 @@ html.lux body {
   /* Sticky bars over scrolling content: near-opaque, no blur (blur stutters on low-end Android). */
   .lux-glass {
     background-color: var(--card);
-    border: 1px solid var(--border);
+    border: 1px solid var(--card-edge);
+    box-shadow: var(--elev-sm);
   }
   /* The one forward action (cart bar, pay). Solid spice red: restraint reads as premium. */
   .lux-gradient {
@@ -183,8 +192,45 @@ html.lux body {
   /* Flat white card with a hairline; depth is saved for things that float. */
   .lux-card {
     background: var(--card);
-    border: 1px solid var(--border);
-    box-shadow: var(--elev-sm);
+    border: 1px solid var(--card-edge);
+    box-shadow: var(--elev-md);
+  }
+  /* Cards and tiles that can be opened rise a little under the pointer and settle when pressed. */
+  .lift {
+    transition:
+      transform 220ms var(--ease-soft),
+      box-shadow 220ms var(--ease-soft);
+  }
+  @media (hover: hover) {
+    .lift:hover {
+      transform: var(--lift);
+      box-shadow: var(--elev-lg);
+    }
+  }
+  .lift:active {
+    transform: scale(0.985);
+  }
+  /* The hero band: the brand gradient with soft waves (see <HeroWaves/>). */
+  .hero {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    background-image: var(--hero-gradient);
+    color: var(--hero-text);
+    box-shadow: var(--hero-shadow);
+  }
+  .hero-soft {
+    color: var(--hero-soft);
+  }
+  .hero-chip {
+    background-color: var(--hero-chip);
+    color: var(--hero-text);
+  }
+  /* Staff surfaces: the same soft depth as the customer cards. */
+  .surface {
+    background: var(--card);
+    border: 1px solid var(--card-edge);
+    box-shadow: var(--elev-md);
   }
   /* Photos meet the white card edge cleanly; kept as a hook for cards that need a fade. */
   .lux-photo-fade {

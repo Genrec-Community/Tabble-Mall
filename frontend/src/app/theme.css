@@ -28,7 +28,7 @@
     var(--font-jetbrains-mono), ui-monospace, monospace; /* order numbers, codes */
 
   /* ---- Shape ---- */
-  --radius: 0.875rem;
+  --radius: 1rem;
 
   /* ---- Brand ---- */
   --brand: #d6452f; /* Spice Red */
@@ -107,9 +107,47 @@
   --plate-line: rgb(91 46 31 / 0.06);
   --hairline: #ead5b8;
 
-  /* Shadows: soft and warm */
-  --elev-sm: 0 1px 2px rgb(91 46 31 / 0.06);
-  --elev-md: 0 6px 16px -6px rgb(91 46 31 / 0.16);
+  /* Depth: soft, layered, warm shadows (never a hard grey edge) */
+  --elev-sm:
+    0 1px 2px rgb(91 46 31 / 0.05), 0 2px 6px -2px rgb(91 46 31 / 0.06);
+  --elev-md:
+    0 2px 4px rgb(91 46 31 / 0.04), 0 12px 28px -12px rgb(91 46 31 / 0.2);
+  --elev-lg:
+    0 4px 8px rgb(91 46 31 / 0.05), 0 24px 48px -20px rgb(91 46 31 / 0.3);
+  --card-edge: rgb(
+    91 46 31 / 0.08
+  ); /* card outlines: a whisper, the shadow does the work */
+
+  /* The hero band (mall page, dashboard greeting): saffron into spice into plum, with waves */
+  --hero-gradient: linear-gradient(
+    125deg,
+    #f59e0b 0%,
+    #e2582a 42%,
+    #b8361f 72%,
+    #6b1e3d 100%
+  );
+  --hero-text: #ffffff;
+  --hero-soft: rgb(255 255 255 / 0.85);
+  --hero-chip: rgb(255 255 255 / 0.18);
+  --hero-wave: rgb(255 255 255 / 0.12);
+  --hero-shadow: 0 24px 48px -24px rgb(184 54 31 / 0.55);
+
+  /* A faint warm glow behind the top of every page */
+  --page-glow:
+    radial-gradient(
+      52rem 26rem at 88% -8%,
+      rgb(245 158 11 / 0.16),
+      transparent 62%
+    ),
+    radial-gradient(
+      40rem 22rem at -8% -4%,
+      rgb(214 69 47 / 0.09),
+      transparent 60%
+    );
+
+  /* Motion */
+  --ease-soft: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --lift: translateY(-3px);
 
   /* Browser chrome colour on phones (lib/theme.ts THEME_COLOR must equal this) */
   --theme-color: #fff7e6;
@@ -171,7 +209,28 @@
   --plate-glow: rgb(245 158 11 / 0.1);
   --plate-line: rgb(255 247 230 / 0.05);
   --hairline: #74402f;
-  --elev-sm: 0 0 #0000;
-  --elev-md: 0 8px 20px -8px rgb(20 6 4 / 0.5);
+  --elev-sm: 0 1px 2px rgb(20 6 4 / 0.25);
+  --elev-md: 0 2px 4px rgb(20 6 4 / 0.2), 0 14px 30px -14px rgb(20 6 4 / 0.6);
+  --elev-lg: 0 4px 8px rgb(20 6 4 / 0.25), 0 26px 50px -22px rgb(20 6 4 / 0.7);
+  --card-edge: rgb(255 247 230 / 0.09);
+  --hero-gradient: linear-gradient(
+    125deg,
+    #eb7a1f 0%,
+    #c23c27 38%,
+    #6b1e3d 78%,
+    #3d1726 100%
+  );
+  --hero-shadow: 0 24px 48px -24px rgb(10 3 2 / 0.7);
+  --page-glow:
+    radial-gradient(
+      52rem 26rem at 88% -8%,
+      rgb(245 158 11 / 0.14),
+      transparent 62%
+    ),
+    radial-gradient(
+      44rem 24rem at -8% -4%,
+      rgb(107 30 61 / 0.5),
+      transparent 62%
+    );
   --theme-color: #4e2219;
 }

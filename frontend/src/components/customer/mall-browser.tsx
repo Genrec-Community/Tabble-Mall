@@ -437,7 +437,7 @@ function PopularRail({ mallSlug, items }: { mallSlug: string; items: PopularItem
           <li key={it.product.id} className="w-40 shrink-0 snap-start sm:w-48">
             <Link
               href={`/m/${mallSlug}/s/${it.store_slug}`}
-              className="lux-card group block overflow-hidden rounded-2xl transition active:scale-[0.98]"
+              className="lux-card lift group block overflow-hidden rounded-2xl"
             >
               <span className="relative block aspect-[4/3] overflow-hidden">
                 <DishImage name={it.product.name} imageUrl={it.product.image_url} hint={it.store_name} className="size-full transition-transform duration-300 group-hover:scale-105" />

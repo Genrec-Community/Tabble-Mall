@@ -237,6 +237,10 @@ by the same targets (`uv run --no-project`); its releases are built per OS with 
 > - Logos are circles: the MallT mark (`BrandLogo`, an orange-to-red T with a fork stem, framed in a
 >   circle) and store logos (`StoreLogo`). Fonts: Sora for headings and the logo (`font-display`),
 >   Inter for body text.
+> - Premium feel (owner, 2026-11-30): depth comes from soft layered shadows, not hard borders
+>   (`lux-card`, `surface`); landing pages open with the gradient `hero` band and `<HeroWaves/>`
+>   (mall page, `PageHeader hero`); things you can open use `lift`; headings are bold Sora. Every
+>   value behind these (`--elev-*`, `--hero-*`, `--page-glow`, `--card-edge`) is in theme.css.
 > - Customer pages (`/m/...`, `/account/...`, scoped to `.lux`): big food photos, one red accent
 >   used only for add, cart and pay. Menus are dish rows (FSSAI mark, name, price, photo on the
 >   right with an ADD pill that becomes a "− n +" stepper). The cart bar shows items,

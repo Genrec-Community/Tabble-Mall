@@ -25,11 +25,12 @@ export function OrgOverview() {
   return (
     <section className="space-y-6">
       <PageHeader
+        hero
         eyebrow="Organization"
         title={o.name}
         description={
           <span className="flex items-center gap-2">
-            <Pill tone={o.status === "active" ? "good" : "bad"}>{o.status === "active" ? "Active" : "Suspended"}</Pill>
+            <Pill tone="hero">{o.status === "active" ? "Active" : "Suspended"}</Pill>
             {malls.data && `${malls.data.length} mall${malls.data.length === 1 ? "" : "s"}`}
           </span>
         }

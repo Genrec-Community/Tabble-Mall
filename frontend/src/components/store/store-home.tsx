@@ -79,18 +79,19 @@ export function StoreHome() {
   return (
     <section className="space-y-6">
       <PageHeader
+        hero
         eyebrow={`${greeting()} · here is today`}
         title={s.name}
         description={
           <span className="flex flex-wrap items-center gap-2">
-            <Pill tone={s.status === "active" ? "good" : "bad"}>{s.status === "active" ? "Taking orders" : "Suspended"}</Pill>
+            <Pill tone="hero">{s.status === "active" ? "Taking orders" : "Suspended"}</Pill>
           </span>
         }
         actions={
           canOrders && (
             <Link
               href={`${base}/orders`}
-              className="inline-flex h-10 items-center gap-2 rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground shadow-xs hover:bg-primary/90"
+              className="inline-flex h-11 items-center gap-2 rounded-full bg-card px-5 text-sm font-semibold text-foreground shadow-md transition-transform duration-200 hover:-translate-y-0.5 active:scale-[0.98]"
             >
               Go to the live board
               <ArrowRight className="size-4" aria-hidden />

@@ -1,3 +1,4 @@
+import { HeroWaves } from "@/components/hero";
 import type { MallRatingsOut, PopularItemOut, PublicMallOut, PublicOffersOut, PublicStoreCardOut } from "@/lib/api";
 import { OffersStrip } from "@/components/customer/offers-strip";
 import { bestOffer, offerHeadline } from "@/lib/offers";
@@ -52,18 +53,24 @@ export function MallView({
   const open = list.filter((s) => s.accepting_orders).length;
   return (
     <main className="mx-auto w-full max-w-6xl space-y-5 px-4 pt-5 pb-4">
-      <header>
-        <p className="text-[11px] font-semibold tracking-[0.12em] text-lux-orange uppercase sm:text-xs sm:tracking-[0.2em]">
+      <header className="hero rounded-3xl px-5 py-7 sm:px-9 sm:py-10">
+        <HeroWaves />
+        <p className="hero-soft text-[11px] font-semibold tracking-[0.14em] uppercase sm:text-xs sm:tracking-[0.2em]">
           Order from every restaurant · pay once
         </p>
-        <h1 className="font-display mt-1 text-3xl leading-tight font-semibold sm:text-4xl">
+        <h1 className="font-display mt-2 text-4xl leading-[1.05] font-bold tracking-tight sm:text-5xl">
           {mall.name}
         </h1>
-        <p className="text-muted-foreground">
+        <p className="hero-soft mt-2 text-[0.9375rem]">
           {mall.city ? `${mall.city} · ` : ""}
           {list.length} {list.length === 1 ? "restaurant" : "restaurants"}
           {list.length > 0 && `, ${open} taking orders now`}
         </p>
+        <ul className="mt-5 flex flex-wrap gap-2 text-xs font-semibold">
+          <li className="hero-chip rounded-full px-3 py-1.5">One cart</li>
+          <li className="hero-chip rounded-full px-3 py-1.5">One payment</li>
+          <li className="hero-chip rounded-full px-3 py-1.5">No extra charges</li>
+        </ul>
       </header>
       {list.length === 0 ? (
         <p className="text-muted-foreground">

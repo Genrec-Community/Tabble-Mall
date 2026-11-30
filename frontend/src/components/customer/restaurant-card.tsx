@@ -40,7 +40,7 @@ export function RestaurantCard({
     <div className="group relative h-full">
       <Link
         href={`/m/${mallSlug}/s/${store.slug}`}
-        className="lux-card flex h-full flex-col overflow-hidden rounded-3xl transition-[border-color,transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-[0_14px_30px_-12px_rgb(60_40_20/0.25)] active:scale-[0.99]"
+        className="lux-card lift flex h-full flex-col overflow-hidden rounded-3xl"
       >
         <span className="relative block aspect-[16/9] w-full overflow-hidden bg-secondary">
           {store.banner_url ? (
