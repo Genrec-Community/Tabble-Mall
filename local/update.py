@@ -7,16 +7,22 @@ on their own when start.bat runs the API (uv syncs them). The website is rebuilt
 its code changed (a few minutes the first time). If GitHub cannot be reached, MallT starts the
 version you already have.
 
+When an update is waiting it first lists what changed and asks "Update and run the new version?
+(Y/N)". N starts the version you already have, untouched. With no one at the keyboard (no
+console) it updates, as before.
+
 Run it with --check to only say whether an update is waiting. Uses the standard library only.
 """
 
 import hashlib
+import json
 import os
 import shutil
 import subprocess
 import sys
 import urllib.request
 import zipfile
+from collections.abc import Callable
 from pathlib import Path
 
 REPO = "Genrec-Community/Tabble-Mall"
@@ -65,6 +71,37 @@ def get(url: str, accept: str = "*/*", timeout: int = 20) -> bytes:
 def latest_commit() -> str:
     url = f"https://api.github.com/repos/{REPO}/commits/{BRANCH}"
     return get(url, "application/vnd.github.sha", timeout=10).decode().strip()
+
+
+def changes_since(current: str, latest: str, limit: int = 8) -> list[str]:
+    """The first line of each new commit, newest first (best effort: [] if GitHub won't say)."""
+    if not current:
+        return []
+    try:
+        url = f"https://api.github.com/repos/{REPO}/compare/{current}...{latest}"
+        data = json.loads(get(url, "application/vnd.github+json", timeout=10))
+        titles = [c["commit"]["message"].splitlines()[0] for c in data.get("commits", [])]
+    except Exception:  # noqa: BLE001 - only a nicety
+        return []
+    titles.reverse()
+    more = len(titles) - limit
+    return titles[:limit] + ([f"... and {more} more"] if more > 0 else [])
+
+
+def ask_yes_no(question: str, read: Callable[[str], str] = input) -> bool:
+    """Ask until the answer is Y or N. No console to ask on (closed stdin): yes."""
+    if not sys.stdin or not sys.stdin.isatty():
+        return True
+    while True:
+        try:
+            answer = read(f"{question} (Y/N): ").strip().lower()
+        except EOFError:
+            return True
+        if answer in ("y", "yes"):
+            return True
+        if answer in ("n", "no"):
+            return False
+        say("  Please type Y or N, then press Enter.")
 
 
 def file_hash(path: Path) -> str:
@@ -199,6 +236,16 @@ def main() -> int:
     if latest == current:
         say(f"MallT is up to date ({latest[:7]}).")
     else:
+        have = current[:7] or "an older one"
+        say(f"\nA new version of MallT is ready ({latest[:7]}; you have {have}).")
+        changes = changes_since(current, latest)
+        if changes:
+            say("What changed:")
+            for title in changes:
+                say(f"  - {title}")
+        if not ask_yes_no("Update and run the new version?"):
+            say(f"Keeping your current version ({have}). It will ask again next start.\n")
+            return 0
         say(f"Updating MallT to the latest version ({latest[:7]})...")
         try:
             shutil.rmtree(WORK, ignore_errors=True)
