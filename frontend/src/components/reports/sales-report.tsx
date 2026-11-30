@@ -138,7 +138,7 @@ function HourChart({ hours }: { hours: SalesReportOut["hours"] }) {
               aria-label={`${hourLabel(h.hour)}: ${h.orders} order${h.orders === 1 ? "" : "s"}`}
             >
               <span
-                className={`w-[70%] max-w-7 rounded-t-[4px] bg-chart-1 transition-opacity ${hover !== null && hover !== i ? "opacity-40" : ""} group-focus-visible:ring-2 group-focus-visible:ring-ring`}
+                className={`w-[70%] max-w-7 rounded-t-[4px] bg-chart-bar transition-opacity ${hover !== null && hover !== i ? "opacity-40" : ""} group-focus-visible:ring-2 group-focus-visible:ring-ring`}
                 style={{ height: `${(h.orders / nice) * 100}%`, minHeight: h.orders ? 3 : 0 }}
               />
             </button>

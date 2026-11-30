@@ -157,8 +157,25 @@ html.lux body {
   /* The one forward action (cart bar, pay). Solid spice red: restraint reads as premium. */
   .lux-gradient {
     background-color: var(--primary);
+    background-image: var(--primary-gradient);
     color: var(--primary-foreground);
     box-shadow: 0 12px 24px -10px var(--primary-shadow);
+  }
+  /* The action gradient on its own (stock buttons). */
+  .bg-action {
+    background-color: var(--primary);
+    background-image: var(--primary-gradient);
+  }
+  /* The active sidebar item. */
+  .bg-nav-pill {
+    background-color: var(--nav-active);
+    background-image: var(--nav-active-gradient);
+    color: var(--nav-active-text);
+  }
+  /* Bars in dashboard charts. */
+  .bg-chart-bar {
+    background-color: var(--chart-1);
+    background-image: var(--chart-gradient);
   }
   .shadow-gold {
     box-shadow: 0 4px 12px -4px var(--primary-shadow);

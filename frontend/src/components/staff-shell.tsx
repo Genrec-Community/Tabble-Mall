@@ -175,7 +175,7 @@ function NavLink({ item, onNavigate }: { item: NavItem; onNavigate: () => void }
       className={cn(
         "flex h-10 items-center gap-3 rounded-lg px-3 text-sm font-medium text-muted-foreground transition-colors",
         "hover:bg-accent hover:text-foreground",
-        active && "bg-nav-active text-nav-active-text hover:bg-nav-active hover:text-nav-active-text",
+        active && "bg-nav-pill font-semibold text-nav-active-text hover:text-nav-active-text",
       )}
     >
       {Icon && <Icon className="size-4 shrink-0" aria-hidden />}

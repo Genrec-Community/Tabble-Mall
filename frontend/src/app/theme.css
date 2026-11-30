@@ -1,19 +1,20 @@
 /* ==========================================================================
-   MallT theme: the ONE place for colours, fonts, corner radius, shadows and the logo colours.
-   Change a value here and the whole site follows (customer pages and every dashboard).
+   MallT theme: the ONE place for colours, gradients, fonts, corner radius, shadows and the logo
+   colours. Change a value here and the whole site follows (customer pages and every dashboard).
    Components never hold a raw colour; they use these tokens through Tailwind classes
-   (bg-primary, text-muted-foreground, border-border, ...), wired up in globals.css.
+   (bg-primary, bg-action, text-muted-foreground, ...), wired up in globals.css.
 
-   Brand: Tabble identity board v2 (2026-11-30).
-     Espresso #5B2E1F  primary brand, trust, depth
-     Spice Red #8B2E2A energy, appetite, action (buttons)
-     Saffron  #D2873C  warmth, highlight
-     Cream    #F9F3E9  primary surface
-     Dark Cream #EFE3D5 secondary surface
-     Mocha    #C9B3A3  neutral, UI elements
+   Brand: Tabble identity board v3 (2026-11-30).
+     Spice Red      #D6452F  action, appetite
+     Saffron Orange #F59E0B  warmth, highlight
+     Espresso Brown #5B2E1F  text, depth
+     Cream          #FFF7E6  primary surface
+     Dark Cream     #F3E5D4  secondary surface
+     Grape Plum     #6B1E3D  depth in the dark cream look
+   Orange-to-red gradients carry the action: buttons, the active sidebar item, chart bars.
    Two looks, switched by the sun/moon button (the `.theme-deep` class on <html>):
      - Light: cream, welcoming and appetising (default)
-     - Dark cream: rich espresso-brown surfaces, cream text, cream buttons
+     - Dark cream: espresso and plum surfaces, cream text, saffron buttons
    Numbers in comments are WCAG contrast ratios against the surface the colour sits on.
    ========================================================================== */
 
@@ -30,135 +31,147 @@
   --radius: 0.875rem;
 
   /* ---- Brand ---- */
-  --brand: #5b2e1f; /* Espresso */
-  --brand-2: #d2873c; /* Saffron */
-  --brand-glow: #d2873c;
+  --brand: #d6452f; /* Spice Red */
+  --brand-2: #f59e0b; /* Saffron Orange */
+  --brand-glow: #f59e0b;
   --ink: #5b2e1f;
-  --logo-bg: #5b2e1f; /* the round mark: espresso disc, cream bands and fork */
-  --logo-fg: #f9f3e9;
+  /* The logo: an orange-to-red T with a fork stem, on a round disc */
+  --logo-from: #f59e0b;
+  --logo-to: #d6452f;
+  --logo-disc: #fff7e6;
+  --logo-ring: #f3e5d4;
 
   /* ---- Light (cream) ---- */
   color-scheme: light;
-  --background: #f9f3e9; /* Cream */
-  --foreground: #2e1710; /* deep espresso text, 15.3 */
-  --card: #fffdf9;
-  --card-foreground: #2e1710;
-  --popover: #fffdf9;
-  --popover-foreground: #2e1710;
-  --sidebar: #efe3d5; /* Dark Cream: sidebar, secondary surfaces */
-  --primary: #8b2e2a; /* Spice Red buttons, white label 8.3 */
+  --background: #fff7e6; /* Cream */
+  --foreground: #3a1a10; /* espresso text, 14.8 */
+  --card: #fffcf6;
+  --card-foreground: #3a1a10;
+  --popover: #fffcf6;
+  --popover-foreground: #3a1a10;
+  --sidebar: #fffcf6;
+  --primary: #ce4424; /* solid fallback for the action gradient; white label 4.7 */
   --primary-foreground: #ffffff;
-  --primary-shadow: rgb(139 46 42 / 0.4);
-  --secondary: #efe3d5;
-  --secondary-foreground: #2e1710;
-  --muted: #efe3d5;
-  --muted-foreground: #6b5245; /* 6.5 */
-  --accent: #e9dac8;
-  --accent-foreground: #2e1710;
+  /* Action gradient (buttons, cart bar): saffron-red to spice red. White labels sit mid-button,
+     where the colour is ~#CE4424 (4.7). */
+  --primary-gradient: linear-gradient(120deg, #e0562a, #bf341e);
+  --primary-shadow: rgb(214 69 47 / 0.4);
+  --secondary: #f3e5d4; /* Dark Cream: quiet buttons, chips */
+  --secondary-foreground: #3a1a10;
+  --muted: #f3e5d4;
+  --muted-foreground: #6b4a3a; /* 7.4 */
+  --accent: #f6e6cf;
+  --accent-foreground: #3a1a10;
   --destructive: #b91c1c;
-  --border: #e6d7c6;
-  --input: #c9b3a3; /* Mocha: input edges read as a boundary */
-  --ring: #8b2e2a;
-  --nav-active: #8b2e2a; /* active sidebar item: a solid spice-red pill */
-  --nav-active-text: #ffffff;
-  --brand-tint: #f3e0d6; /* soft spice wells behind icons and badges */
-  --brand-text: #8b2e2a; /* spice text on cream, 7.5 */
-  --price-text: #8b2e2a;
-  --tag: #9a5418; /* saffron, darkened for text: "Bestseller" and earned labels, 5.2 */
-  --star: #d2873c; /* rating stars (always next to the number) */
+  --border: #eedcc3;
+  --input: #d9bfa0;
+  --ring: #d6452f;
+  /* Active sidebar item: a saffron-to-orange pill with dark text (8.1 / 5.2) */
+  --nav-active: #f59e0b;
+  --nav-active-gradient: linear-gradient(120deg, #f59e0b, #eb7a1f);
+  --nav-active-text: #2e1209;
+  --brand-tint: #fde6d2; /* soft wells behind icons and badges */
+  --brand-text: #c2361f; /* spice text on cream, 5.1 */
+  --price-text: #c2361f;
+  --tag: #b45309; /* saffron, darkened for text: "Bestseller" and earned labels, 4.9 */
+  --star: #f59e0b; /* rating stars (always next to the number) */
 
   /* Food marks (FSSAI): shape differs too, never colour alone */
   --food-veg: #3f7a2f;
-  --food-nonveg: #8b2e2a;
+  --food-nonveg: #8a2a12;
   --food-egg: #a16207;
 
   /* Order status by urgency, always with a word or icon: new blue, preparing saffron, ready
      green; red is kept for late. */
   --status-new: #1d4ed8;
   --status-new-fill: #2563eb;
-  --status-accepted: #6b5245;
+  --status-accepted: #6b4a3a;
   --status-accepted-fill: #c9b3a3;
-  --status-preparing: #9a5418;
-  --status-preparing-fill: #d2873c;
+  --status-preparing: #b45309;
+  --status-preparing-fill: #f59e0b;
   --status-ready: #3f6a2f;
   --status-ready-fill: #4d7c3a;
   --status-late: #b91c1c;
 
-  /* Dashboard charts: spice-red bars, as on the board */
-  --chart-1: #8b2e2a;
+  /* Dashboard chart bars: saffron to spice red, as on the board */
+  --chart-1: #e8642a;
+  --chart-gradient: linear-gradient(to top, #d6452f, #f59e0b);
 
   /* Customer extras */
   --gold: var(--primary); /* legacy name for the add / cart / pay colour */
-  --gold-hover: #73241f;
+  --gold-hover: #a82e1a;
   --on-gold: #ffffff;
-  --plate-from: #f6ecdf; /* the tile for a dish with no photo yet */
-  --plate-to: #eadbc8;
-  --plate-glow: rgb(139 46 42 / 0.1);
+  --plate-from: #fdf0dc; /* the tile for a dish with no photo yet */
+  --plate-to: #f3e1c8;
+  --plate-glow: rgb(214 69 47 / 0.1);
   --plate-line: rgb(91 46 31 / 0.06);
-  --hairline: #e0cfbc;
+  --hairline: #ead5b8;
 
   /* Shadows: soft and warm */
-  --elev-sm: 0 1px 2px rgb(60 25 15 / 0.06);
-  --elev-md: 0 6px 16px -6px rgb(60 25 15 / 0.16);
+  --elev-sm: 0 1px 2px rgb(91 46 31 / 0.06);
+  --elev-md: 0 6px 16px -6px rgb(91 46 31 / 0.16);
 
   /* Browser chrome colour on phones (lib/theme.ts THEME_COLOR must equal this) */
-  --theme-color: #f9f3e9;
+  --theme-color: #fff7e6;
 }
 
-/* ---- Dark cream: rich espresso-brown surfaces, cream text, cream buttons ---- */
+/* ---- Dark cream: espresso and plum surfaces, cream text, saffron buttons ---- */
 .theme-deep {
   color-scheme: dark;
-  --ink: #2e1510;
-  --logo-bg: #f9f3e9; /* cream disc, espresso bands */
-  --logo-fg: #5b2e1f;
-  --background: #4a2219; /* espresso-maroon */
-  --foreground: #f9f3e9; /* 12.4 */
-  --card: #5b2e1f; /* Espresso cards */
-  --card-foreground: #f9f3e9;
-  --popover: #5b2e1f;
-  --popover-foreground: #f9f3e9;
-  --sidebar: #3e1c14;
-  --primary: #efe3d5; /* cream buttons with espresso labels, 9.0 */
-  --primary-foreground: #5b2e1f;
-  --primary-shadow: rgb(20 8 4 / 0.45);
-  --secondary: #6a3829;
-  --secondary-foreground: #f9f3e9;
-  --muted: #552a1d;
-  --muted-foreground: #c9b3a3; /* Mocha, 6.8 */
-  --accent: #6a3829;
-  --accent-foreground: #f9f3e9;
+  --ink: #2e1209;
+  --logo-disc: #3a1520;
+  --logo-ring: #6b1e3d;
+  --background: #4e2219; /* espresso */
+  --foreground: #fff7e6; /* 12.6 */
+  --card: #5e2b20;
+  --card-foreground: #fff7e6;
+  --popover: #5e2b20;
+  --popover-foreground: #fff7e6;
+  --sidebar: #3d1726; /* plum-brown */
+  --primary: #f59e0b; /* saffron buttons with dark labels, 8.1 */
+  --primary-foreground: #2e1209;
+  --primary-gradient: linear-gradient(120deg, #f8ad2a, #eb7a1f);
+  --primary-shadow: rgb(20 6 4 / 0.5);
+  --secondary: #6b3424;
+  --secondary-foreground: #fff7e6;
+  --muted: #572719;
+  --muted-foreground: #dcc3ad; /* 8.0 */
+  --accent: #6b3424;
+  --accent-foreground: #fff7e6;
   --destructive: #ff8a80;
-  --border: #6e3d2d;
-  --input: #8a5a47;
-  --ring: #efe3d5;
-  --nav-active: #efe3d5; /* active sidebar item: a cream pill */
-  --nav-active-text: #5b2e1f;
-  --brand-tint: #6a3829;
-  --brand-text: #e8a765; /* saffron text, 6.6 */
-  --price-text: #f3c48f;
-  --tag: #e8a765;
-  --star: #e8a765;
+  --border: #74402f;
+  --input: #93604a;
+  --ring: #f59e0b;
+  --nav-active: #f59e0b;
+  --nav-active-gradient: linear-gradient(120deg, #f8ad2a, #eb7a1f);
+  --nav-active-text: #2e1209;
+  --brand-tint: #6b3424;
+  --brand-text: #fbbf5a; /* 8.1 */
+  --price-text: #fbbf5a;
+  --tag: #fbbf5a;
+  --star: #fbbf5a;
   --food-veg: #8fcf78;
   --food-nonveg: #ff9a85;
   --food-egg: #f2c14e;
   --status-new: #9cc3ff;
   --status-new-fill: #5b8def;
-  --status-accepted: #c9b3a3;
+  --status-accepted: #dcc3ad;
   --status-accepted-fill: #8a6f5e;
-  --status-preparing: #e8a765;
-  --status-preparing-fill: #d2873c;
+  --status-preparing: #fbbf5a;
+  --status-preparing-fill: #f59e0b;
   --status-ready: #8fcf78;
   --status-ready-fill: #5f9e4a;
   --status-late: #ff8a80;
-  --chart-1: #e9cfb3; /* cream bars, as on the board */
-  --gold-hover: #f9f3e9;
-  --on-gold: #5b2e1f;
-  --plate-from: #5e3021;
-  --plate-to: #4e251a;
-  --plate-glow: rgb(239 227 213 / 0.08);
-  --plate-line: rgb(239 227 213 / 0.05);
-  --hairline: #6e3d2d;
+  --chart-1: #f59e0b;
+  --chart-gradient: linear-gradient(to top, #eb7a1f, #fbbf5a);
+  --gold-hover: #fbbf5a;
+  --on-gold: #2e1209;
+  --plate-from: #5e2b20;
+  --plate-to: #4a1f22;
+  --plate-glow: rgb(245 158 11 / 0.1);
+  --plate-line: rgb(255 247 230 / 0.05);
+  --hairline: #74402f;
   --elev-sm: 0 0 #0000;
-  --elev-md: 0 8px 20px -8px rgb(20 8 4 / 0.5);
-  --theme-color: #4a2219;
+  --elev-md: 0 8px 20px -8px rgb(20 6 4 / 0.5);
+  --theme-color: #4e2219;
 }
