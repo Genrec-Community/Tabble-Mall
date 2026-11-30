@@ -81,7 +81,7 @@ export function GroupView({ mallSlug, token }: { mallSlug: string; token: string
   return (
     <main className="mx-auto w-full max-w-2xl space-y-4 px-4 pt-4 pb-28">
       <header className="space-y-1">
-        <p className="flex items-center gap-1.5 text-xs font-semibold tracking-wide text-lux-orange uppercase">
+        <p className="flex items-center gap-1.5 text-xs font-semibold text-lux-orange ">
           <Users className="size-4" aria-hidden="true" /> Group order
         </p>
         <h1 className="font-display text-3xl font-semibold">{g.name || "Ordering together"}</h1>

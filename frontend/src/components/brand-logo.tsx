@@ -51,7 +51,7 @@ export function BrandLockup({
   return (
     <span className={cn("flex items-center gap-2.5", className)}>
       <BrandLogo className={logoClassName} />
-      <span className="font-display text-lg font-bold tracking-tight">
+      <span className="font-display text-lg font-semibold tracking-tight">
         MallT
       </span>
     </span>

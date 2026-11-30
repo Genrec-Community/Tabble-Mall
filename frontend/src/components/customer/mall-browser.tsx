@@ -230,7 +230,7 @@ export function MallBrowser({
                     type="button"
                     onMouseDown={(e) => e.preventDefault()}
                     onClick={() => setText(r)}
-                    className="min-h-9 rounded-full border border-border bg-card px-3 text-sm hover:border-primary/50"
+                    className="min-h-11 rounded-full border border-border bg-card px-3 text-sm hover:border-primary/50"
                   >
                     {r}
                   </button>
@@ -298,7 +298,7 @@ export function MallBrowser({
 
       {nothing && (
         <div className="py-12 text-center">
-          <p className="text-lg font-bold">Nothing matches</p>
+          <p className="text-lg font-semibold">Nothing matches</p>
           <p className="mt-1 text-sm text-muted-foreground">Try another word, or clear the search and filters.</p>
           <button type="button" onClick={clearAll} className="mt-4 min-h-11 rounded-full border border-primary/40 px-5 text-sm font-semibold text-lux-orange">
             Clear all
@@ -360,7 +360,7 @@ export function MallBrowser({
               <select
                 value={sort}
                 onChange={(e) => setSort(e.target.value as SortKey)}
-                className="min-h-9 rounded-full border border-border bg-card px-2 text-xs font-semibold text-foreground"
+                className="min-h-11 rounded-full border border-border bg-card px-2 text-xs font-semibold text-foreground"
               >
                 <option value="recommended">Recommended</option>
                 <option value="fastest">Fastest first</option>
@@ -401,7 +401,7 @@ const NO_FEATURED: FeaturedPlacement = { rail: false, first: false };
 function FeaturedRail({ mallSlug, stores }: { mallSlug: string; stores: PublicStoreCardOut[] }) {
   return (
     <section aria-label="Featured restaurants" className="space-y-2">
-      <p className="text-[0.6875rem] font-medium tracking-[0.14em] text-muted-foreground uppercase">Featured</p>
+      <p className="text-[0.8125rem] font-medium text-muted-foreground ">Featured</p>
       <ul className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4">
         {stores.slice(0, 6).map((s) => (
           <li key={s.slug} className="shrink-0">
@@ -412,7 +412,7 @@ function FeaturedRail({ mallSlug, stores }: { mallSlug: string; stores: PublicSt
               <StoreLogo name={s.name} logoUrl={s.logo_url} size="size-8" />
               <span className="min-w-0">
                 <span className="block truncate text-[0.8125rem] leading-tight font-semibold">{s.name}</span>
-                {s.food_types.length > 0 && <span className="block truncate text-[0.6875rem] text-muted-foreground">{cuisines(s.food_types)}</span>}
+                {s.food_types.length > 0 && <span className="block truncate text-[0.8125rem] text-muted-foreground">{cuisines(s.food_types)}</span>}
               </span>
             </Link>
           </li>
@@ -442,7 +442,7 @@ function PopularRail({ mallSlug, items }: { mallSlug: string; items: PopularItem
               <span className="relative block aspect-[4/3] overflow-hidden">
                 <DishImage name={it.product.name} imageUrl={it.product.image_url} hint={it.store_name} className="size-full transition-transform duration-300 group-hover:scale-105" />
                 {i < 3 && it.orders > 0 && (
-                  <span className="absolute top-2 left-2 rounded-lg bg-card px-2 py-0.5 text-[0.6875rem] font-bold text-primary shadow-sm">
+                  <span className="absolute top-2 left-2 rounded-lg bg-card px-2 py-0.5 text-[0.8125rem] font-semibold text-primary shadow-sm">
                     #{i + 1} here
                   </span>
                 )}
@@ -471,7 +471,7 @@ function FilterChip({ on, onClick, icon, children }: { on: boolean; onClick: () 
       aria-pressed={on}
       onClick={onClick}
       className={cn(
-        "flex h-10 shrink-0 items-center gap-1.5 rounded-full border px-4 text-[0.8125rem] font-semibold transition-colors active:scale-95",
+        "flex h-11 shrink-0 items-center gap-1.5 rounded-full border px-4 text-[0.8125rem] font-semibold transition-colors active:scale-95",
         on ? "border-gold bg-gold text-on-gold" : "border-border bg-card text-muted-foreground hover:text-foreground",
       )}
     >

@@ -155,9 +155,9 @@ function Editor({ storeId, storeName, initial }: { storeId: string; storeName: s
         </div>
         <p className="text-xs text-muted-foreground">This is a close sketch, not the exact print. Use “Test print” on the Printers page for the real thing.</p>
         <h3 className="text-sm font-medium">Customer bill</h3>
-        <pre aria-label="Bill preview" className="overflow-x-auto rounded-md border bg-white p-3 font-mono text-[11px] leading-tight text-black">{previewBill(preview, paper, storeName)}</pre>
+        <pre aria-label="Bill preview" className="overflow-x-auto rounded-md border bg-white p-3 font-mono text-[0.8125rem] leading-tight text-black">{previewBill(preview, paper, storeName)}</pre>
         <h3 className="text-sm font-medium">Kitchen ticket</h3>
-        <pre aria-label="Kitchen ticket preview" className="overflow-x-auto rounded-md border bg-white p-3 font-mono text-[11px] leading-tight text-black">{previewTicket(preview, paper, storeName)}</pre>
+        <pre aria-label="Kitchen ticket preview" className="overflow-x-auto rounded-md border bg-white p-3 font-mono text-[0.8125rem] leading-tight text-black">{previewTicket(preview, paper, storeName)}</pre>
       </aside>
     </div>
   );

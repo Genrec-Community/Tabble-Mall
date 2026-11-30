@@ -160,7 +160,7 @@ export function QuickAdd({
       <button type="button" onClick={() => onChange(quantity - 1)} disabled={busy} aria-label={quantity === 1 ? `Remove ${name}` : `One fewer ${name}`} className={step}>
         <Minus className="size-4" strokeWidth={2.5} aria-hidden="true" />
       </button>
-      <span className="min-w-5 text-center text-sm font-bold tabular-nums" aria-live="polite">
+      <span className="min-w-5 text-center text-sm font-semibold tabular-nums" aria-live="polite">
         {quantity}
       </span>
       <button type="button" onClick={() => onChange(quantity + 1)} disabled={busy || disabled || quantity >= MAX_QUANTITY} aria-label={`One more ${name}`} className={step}>
@@ -185,7 +185,7 @@ export function AddPill({
   disabled?: boolean;
   onChange: (quantity: number) => void;
 }) {
-  const shell = "flex h-9 w-[6.25rem] items-center rounded-xl text-sm font-extrabold shadow-[0_6px_14px_-6px_rgb(60_40_20/0.45)]";
+  const shell = "flex h-11 w-28 items-center rounded-xl text-sm font-semibold shadow-md";
   if (quantity === 0) {
     return (
       <button
@@ -193,13 +193,13 @@ export function AddPill({
         onClick={() => onChange(1)}
         disabled={disabled || busy}
         aria-label={`Add ${name}`}
-        className={cn(shell, "cursor-pointer justify-center border border-border bg-card tracking-wide text-primary active:scale-95 disabled:cursor-not-allowed disabled:text-muted-foreground disabled:opacity-80 motion-safe:transition-transform")}
+        className={cn(shell, "cursor-pointer justify-center border border-border bg-card text-primary active:scale-95 disabled:cursor-not-allowed disabled:text-muted-foreground disabled:opacity-80 motion-safe:transition-transform")}
       >
-        ADD
+        Add
       </button>
     );
   }
-  const step = "flex h-full w-8 cursor-pointer items-center justify-center rounded-xl active:bg-black/10 disabled:cursor-not-allowed disabled:opacity-50";
+  const step = "flex h-full w-10 cursor-pointer items-center justify-center rounded-xl active:bg-black/10 disabled:cursor-not-allowed disabled:opacity-50";
   return (
     <div role="group" aria-label={`${name} quantity`} className={cn(shell, "justify-between bg-primary text-primary-foreground")}>
       <button type="button" onClick={() => onChange(quantity - 1)} disabled={busy} aria-label={quantity === 1 ? `Remove ${name}` : `One fewer ${name}`} className={step}>

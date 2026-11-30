@@ -31,7 +31,7 @@ export function GoesWellWith({ mallSlug, cart }: { mallSlug: string; cart: CartO
   if (list.length === 0) return null;
   return (
     <section aria-label="Goes well with" className="space-y-3">
-      <h2 className="flex items-center gap-2 text-lg font-bold">
+      <h2 className="flex items-center gap-2 text-lg font-semibold">
         <Sparkles className="size-4 text-gold" aria-hidden="true" /> Goes well with your order
       </h2>
       <ul className="no-scrollbar -mx-4 flex snap-x gap-3 overflow-x-auto px-4 pb-1">

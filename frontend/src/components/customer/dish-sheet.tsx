@@ -267,7 +267,7 @@ export function DishSheet({
             >
               −
             </button>
-            <span aria-live="polite" className="w-6 text-center font-bold">
+            <span aria-live="polite" className="w-6 text-center font-semibold">
               {quantity}
             </span>
             <button

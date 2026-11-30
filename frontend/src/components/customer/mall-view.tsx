@@ -55,10 +55,10 @@ export function MallView({
     <main className="mx-auto w-full max-w-6xl space-y-5 px-4 pt-5 pb-4">
       <header className="hero rounded-3xl px-5 py-7 sm:px-9 sm:py-10">
         <HeroWaves />
-        <p className="hero-soft text-[11px] font-semibold tracking-[0.14em] uppercase sm:text-xs sm:tracking-[0.2em]">
+        <p className="hero-soft text-sm font-medium">
           Order from every restaurant · pay once
         </p>
-        <h1 className="font-display mt-2 text-4xl leading-[1.05] font-bold tracking-tight sm:text-5xl">
+        <h1 className="font-display mt-2 text-4xl leading-[1.05] font-semibold tracking-tight sm:text-5xl">
           {mall.name}
         </h1>
         <p className="hero-soft mt-2 text-[0.9375rem]">

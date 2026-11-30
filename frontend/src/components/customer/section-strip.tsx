@@ -76,7 +76,7 @@ export function SectionStrip({ sections, label }: { sections: StripSection[]; la
             <span
               className={cn(
                 "flex h-9 items-center rounded-full border px-4 text-[0.8125rem] font-semibold tracking-wide transition-colors",
-                active === s.id ? "border-gold bg-gold font-bold text-on-gold" : "border-border bg-card text-muted-foreground group-hover:text-foreground",
+                active === s.id ? "border-gold bg-gold font-semibold text-on-gold" : "border-border bg-card text-muted-foreground group-hover:text-foreground",
               )}
             >
               {s.label}

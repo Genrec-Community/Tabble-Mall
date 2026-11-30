@@ -120,7 +120,7 @@ function HourChart({ hours }: { hours: SalesReportOut["hours"] }) {
         <div className="absolute top-2 right-0 bottom-7 left-0" aria-hidden>
           {ticks.map((t) => (
             <div key={t} className="absolute inset-x-0 flex translate-y-1/2 items-center gap-2" style={{ bottom: `${(t / nice) * 100}%` }}>
-              <span className="num w-6 text-right text-[11px] text-muted-foreground">{t}</span>
+              <span className="num w-6 text-right text-[0.8125rem] text-muted-foreground">{t}</span>
               <span className={`h-px flex-1 ${t === 0 ? "bg-input" : "bg-border"}`} />
             </div>
           ))}
@@ -146,7 +146,7 @@ function HourChart({ hours }: { hours: SalesReportOut["hours"] }) {
         </div>
         <div className="absolute right-0 bottom-0 left-8 flex" aria-hidden>
           {hours.map((h, i) => (
-            <span key={h.hour} className="num text-center text-[10px] text-muted-foreground" style={{ width: `${W}%` }}>
+            <span key={h.hour} className="num text-center text-[0.8125rem] text-muted-foreground" style={{ width: `${W}%` }}>
               {i % 2 === 0 ? hourLabel(h.hour).replace(" ", "").toLowerCase() : ""}
             </span>
           ))}

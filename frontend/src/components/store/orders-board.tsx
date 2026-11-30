@@ -147,8 +147,8 @@ export function OrdersBoard({ scope }: { scope: Scope }) {
             <div key={col.title} className="overflow-hidden rounded-2xl border bg-muted/50" aria-label={col.title}>
               <div className={`h-1 ${col.bar}`} aria-hidden />
               <div className="flex items-center justify-between px-4 pt-3 pb-2">
-                <h2 className="text-sm font-extrabold tracking-wider uppercase">{col.title}</h2>
-                <span className="num flex h-7 min-w-7 items-center justify-center rounded-lg border bg-card px-2 text-sm font-bold">
+                <h2 className="text-sm font-semibold r ">{col.title}</h2>
+                <span className="num flex h-7 min-w-7 items-center justify-center rounded-lg border bg-card px-2 text-sm font-semibold">
                   {inColumn.length}
                 </span>
               </div>
@@ -207,7 +207,7 @@ function OrderCard(props: {
     >
       <div className="flex items-start justify-between gap-2">
         <div>
-          <h3 className="num text-[2rem] leading-none font-bold">#{o.order_no}</h3>
+          <h3 className="num text-[2rem] leading-none font-semibold">#{o.order_no}</h3>
           <p className="mt-1.5 text-xs text-muted-foreground">
             {o.customer_name ?? "Customer"}
             {o.customer_phone ? ` · ${o.customer_phone}` : ""}
@@ -216,7 +216,7 @@ function OrderCard(props: {
         <div className="flex flex-col items-end gap-1">
           <Pill tone={tone}>{STORE_STATUS[o.status]}</Pill>
           <span
-            className={`num flex items-center gap-1 rounded-md px-1.5 py-0.5 text-sm font-bold ${
+            className={`num flex items-center gap-1 rounded-md px-1.5 py-0.5 text-sm font-semibold ${
               age === "late" ? "bg-status-late text-white" : age === "warn" ? "bg-status-preparing-fill text-ink" : "text-muted-foreground"
             }`}
             title={new Date(o.created_at).toLocaleTimeString()}
@@ -235,7 +235,7 @@ function OrderCard(props: {
       <ul className="space-y-2 border-y py-3 text-base">
         {o.lines.map((l, i) => (
           <li key={i} className="flex gap-2.5">
-            <span className="num flex h-6 min-w-7 shrink-0 items-center justify-center rounded bg-secondary px-1 text-sm font-bold text-primary">
+            <span className="num flex h-6 min-w-7 shrink-0 items-center justify-center rounded bg-secondary px-1 text-sm font-semibold text-primary">
               {l.quantity}×
             </span>
             <span className="min-w-0">
@@ -259,13 +259,13 @@ function OrderCard(props: {
       <div className="flex flex-wrap gap-2">
         {o.status === "paid" && (
           <>
-            <Button className="h-14 flex-1 text-base font-bold" disabled={busy} onClick={() => props.onStep("accept")}>Accept</Button>
+            <Button className="h-14 flex-1 text-base font-semibold" disabled={busy} onClick={() => props.onStep("accept")}>Accept</Button>
             <Button className="h-14" variant="outline" onClick={props.onReject}>Reject</Button>
           </>
         )}
-        {o.status === "accepted" && <Button className="h-14 flex-1 text-base font-bold" disabled={busy} onClick={() => props.onStep("preparing")}>Start preparing</Button>}
-        {o.status === "preparing" && <Button className="h-14 flex-1 text-base font-bold" disabled={busy} onClick={() => props.onStep("ready")}>Mark ready</Button>}
-        {o.status === "ready" && <Button className="h-14 flex-1 bg-status-ready-fill text-base font-bold text-white hover:bg-status-ready-fill/90" onClick={props.onCollect}>Customer collecting…</Button>}
+        {o.status === "accepted" && <Button className="h-14 flex-1 text-base font-semibold" disabled={busy} onClick={() => props.onStep("preparing")}>Start preparing</Button>}
+        {o.status === "preparing" && <Button className="h-14 flex-1 text-base font-semibold" disabled={busy} onClick={() => props.onStep("ready")}>Mark ready</Button>}
+        {o.status === "ready" && <Button className="h-14 flex-1 bg-status-ready-fill text-base font-semibold text-white hover:bg-status-ready-fill/90" onClick={props.onCollect}>Customer collecting…</Button>}
       </div>
       {(props.canPrint || (props.canCancel && o.status !== "paid")) && (
         <div className="flex flex-wrap gap-1 border-t pt-2">

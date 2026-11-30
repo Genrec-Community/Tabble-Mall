@@ -180,7 +180,7 @@ export function CartView({ mallSlug }: { mallSlug: string }) {
               className="lux-card space-y-2 rounded-3xl p-4"
             >
               <div className="flex items-baseline justify-between gap-2">
-                <h2 className="text-lg font-bold">
+                <h2 className="text-lg font-semibold">
                   <Link
                     href={`/m/${mallSlug}/s/${store.store_slug}`}
                     className="hover:text-lux-orange"
@@ -333,7 +333,7 @@ export function CartView({ mallSlug }: { mallSlug: string }) {
                 ? "Placing your order…"
                 : `Place order and pay · ${formatPaise(data.total_paise)}`}
             </Button>
-            <p className="mt-1.5 flex items-center justify-center gap-1 text-[0.6875rem] text-muted-foreground">
+            <p className="mt-1.5 flex items-center justify-center gap-1 text-[0.8125rem] text-muted-foreground">
               <Lock className="size-3" aria-hidden="true" /> Secure payment. Your codes appear as soon as it&apos;s paid.
             </p>
           </div>

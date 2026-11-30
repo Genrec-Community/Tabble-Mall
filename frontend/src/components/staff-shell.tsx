@@ -208,7 +208,7 @@ function Sidebar({
       <Link href="/" onClick={onNavigate} className="flex h-16 shrink-0 items-center gap-3 border-b px-5">
         <BrandLogo />
         <span className="flex flex-col leading-tight">
-          <span className="font-display text-base font-bold tracking-tight">MallT</span>
+          <span className="font-display text-base font-semibold tracking-tight">MallT</span>
           <span className="text-xs font-medium text-muted-foreground">{label}</span>
         </span>
       </Link>
@@ -233,7 +233,7 @@ function Sidebar({
             {section.groups.map((g, i) => (
               <div key={g.label ?? i} className="mt-3 first:mt-1">
                 {g.label && (
-                  <p className="px-3 pb-1 text-[11px] font-semibold tracking-wider text-muted-foreground uppercase">
+                  <p className="px-3 pb-1 text-[0.8125rem] font-semibold r text-muted-foreground ">
                     {g.label}
                   </p>
                 )}

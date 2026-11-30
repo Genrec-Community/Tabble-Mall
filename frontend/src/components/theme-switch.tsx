@@ -75,7 +75,7 @@ export function ThemeSwitch({
       aria-label={withLabel ? undefined : `Switch to ${label.toLowerCase()}`}
       title={`Switch to ${label.toLowerCase()}`}
       className={cn(
-        "flex min-h-11 items-center gap-2 rounded-full px-3 text-sm font-medium hover:bg-accent",
+        "flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-full px-3 text-sm font-medium hover:bg-accent",
         className,
       )}
     >

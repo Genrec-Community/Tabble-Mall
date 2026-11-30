@@ -120,34 +120,36 @@
 
   /* The hero band (mall page, dashboard greeting): saffron into spice into plum, with waves */
   --hero-gradient: linear-gradient(
-    125deg,
-    #f59e0b 0%,
-    #e2582a 42%,
-    #b8361f 72%,
-    #6b1e3d 100%
-  );
+    120deg,
+    #7a2238 0%,
+    #a52f20 52%,
+    #c2391f 100%
+  ); /* plum into spice: white words are 5.3 or better everywhere on the band */
   --hero-text: #ffffff;
-  --hero-soft: rgb(255 255 255 / 0.85);
-  --hero-chip: rgb(255 255 255 / 0.18);
-  --hero-wave: rgb(255 255 255 / 0.12);
+  --hero-soft: rgb(255 255 255 / 0.9);
+  --hero-chip: rgb(255 255 255 / 0.16);
+  --hero-wave: rgb(245 158 11 / 0.12); /* the saffron lives in the waves, behind the words */
   --hero-shadow: 0 24px 48px -24px rgb(184 54 31 / 0.55);
 
-  /* A faint warm glow behind the top of every page */
-  --page-glow:
-    radial-gradient(
-      52rem 26rem at 88% -8%,
-      rgb(245 158 11 / 0.16),
-      transparent 62%
-    ),
-    radial-gradient(
-      40rem 22rem at -8% -4%,
-      rgb(214 69 47 / 0.09),
-      transparent 60%
-    );
+  /* The page ground is flat cream: colour comes from the food photos and the one brand band */
+  --page-glow: none;
 
   /* Motion */
+  /* Motion: quick in, quicker out; things answer the pointer, nothing moves on scroll */
   --ease-soft: cubic-bezier(0.2, 0.7, 0.2, 1);
-  --lift: translateY(-3px);
+  --m-in: 150ms; /* hover in */
+  --m-out: 120ms; /* hover out */
+  --m-press: 90ms;
+  --m-image: 600ms; /* a photo easing up inside its frame */
+  --lift: translateY(-2px); /* a card you can open */
+  --photo-zoom: 1.03;
+  --button-hover: brightness(0.93); /* a button steps toward the ink, and up 1px */
+  --button-shadow: none; /* buttons are flat; the gradient is the emphasis */
+
+  /* Type: size and tight tracking carry headings, not heavy weight */
+  --heading-weight: 600;
+  --heading-tracking: -0.022em;
+  --label-size: 0.8125rem; /* 13px: the smallest text anywhere */
 
   /* Browser chrome colour on phones (lib/theme.ts THEME_COLOR must equal this) */
   --theme-color: #fff7e6;
@@ -214,23 +216,11 @@
   --elev-lg: 0 4px 8px rgb(20 6 4 / 0.25), 0 26px 50px -22px rgb(20 6 4 / 0.7);
   --card-edge: rgb(255 247 230 / 0.09);
   --hero-gradient: linear-gradient(
-    125deg,
-    #eb7a1f 0%,
-    #c23c27 38%,
-    #6b1e3d 78%,
-    #3d1726 100%
+    120deg,
+    #3d1726 0%,
+    #6b1e3d 45%,
+    #a52f20 100%
   );
   --hero-shadow: 0 24px 48px -24px rgb(10 3 2 / 0.7);
-  --page-glow:
-    radial-gradient(
-      52rem 26rem at 88% -8%,
-      rgb(245 158 11 / 0.14),
-      transparent 62%
-    ),
-    radial-gradient(
-      44rem 24rem at -8% -4%,
-      rgb(107 30 61 / 0.5),
-      transparent 62%
-    );
   --theme-color: #4e2219;
 }

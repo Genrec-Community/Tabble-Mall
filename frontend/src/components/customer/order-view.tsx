@@ -176,7 +176,7 @@ function StoreOrderCard({
       aria-label={order.store_name}
     >
       <div className="flex flex-col items-start gap-2">
-        <h2 className="text-lg leading-tight font-bold">
+        <h2 className="text-lg leading-tight font-semibold">
           {order.store_name}
           <span className="block text-sm font-normal text-muted-foreground">
             Order #{order.order_no}
@@ -203,7 +203,7 @@ function StoreOrderCard({
               />
               <span
                 className={cn(
-                  "text-[0.625rem]",
+                  "text-[0.8125rem]",
                   i <= at ? "text-foreground" : "text-muted-foreground",
                 )}
               >
@@ -301,9 +301,9 @@ function OrderCode({ order }: { order: CustomerOrderOut }) {
           : "border-primary/25 bg-brand-tint",
       )}
     >
-      <p className="text-xs font-bold tracking-[0.18em] text-muted-foreground uppercase">Your pickup code</p>
+      <p className="text-xs font-semibold text-muted-foreground ">Your pickup code</p>
       <p
-        className={cn("my-1 text-6xl font-extrabold tracking-[0.2em] tabular-nums", ready.length > 0 ? "text-white" : "text-foreground")}
+        className={cn("my-1 text-6xl font-semibold tracking-[0.2em] tabular-nums", ready.length > 0 ? "text-white" : "text-foreground")}
         aria-label={`Pickup code ${code.split("").join(" ")}`}
       >
         {code}

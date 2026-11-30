@@ -82,7 +82,7 @@ export function CustomerHeader({ mallSlug }: { mallSlug?: string }) {
         <Link
           href={home}
           aria-label="MallT home"
-          className="me-auto"
+          className="me-auto flex min-h-11 items-center"
         >
           <BrandLockup logoClassName="size-8" />
         </Link>
@@ -105,7 +105,7 @@ export function CustomerHeader({ mallSlug }: { mallSlug?: string }) {
                 <ShoppingBag className="size-4" aria-hidden="true" />
                 Cart
                 {count > 0 && (
-                  <span className="rounded-full bg-gold px-1.5 text-xs font-bold text-on-gold">
+                  <span className="rounded-full bg-gold px-1.5 text-xs font-semibold text-on-gold">
                     {count}
                   </span>
                 )}

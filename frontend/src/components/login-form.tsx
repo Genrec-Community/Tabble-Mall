@@ -39,7 +39,7 @@ export function LoginForm() {
   return (
     <Card className="w-full gap-5 border-0 bg-transparent py-0 shadow-none">
       <CardHeader className="px-0">
-        <CardTitle className="text-2xl font-bold tracking-tight">Staff sign in</CardTitle>
+        <CardTitle className="text-2xl font-semibold tracking-tight">Staff sign in</CardTitle>
         <CardDescription>For platform, organization and store teams.</CardDescription>
       </CardHeader>
       <CardContent className="px-0">

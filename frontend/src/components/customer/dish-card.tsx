@@ -69,18 +69,18 @@ export const DishCard = memo(function DishCard({
         >
           <span className="flex items-center gap-2">
             <FoodMark diet={product.diet} size={14} />
-            {bestseller && <span className="text-[0.6875rem] font-extrabold tracking-wide text-tag uppercase">★ Bestseller</span>}
+            {bestseller && <span className="text-[0.8125rem] font-semibold text-tag ">★ Bestseller</span>}
           </span>
-          <span className="line-clamp-2 text-base leading-snug font-bold">{product.name}</span>
+          <span className="line-clamp-2 text-base leading-snug font-semibold">{product.name}</span>
           {storeName && <span className="truncate text-xs font-semibold text-lux-orange">{storeName}</span>}
-          <span className={cn("text-[0.9375rem] font-bold tabular-nums", blocked && "opacity-60")}>
+          <span className={cn("text-[0.9375rem] font-semibold tabular-nums", blocked && "opacity-60")}>
             {product.variants.length > 1 ? "From " : ""}
             {formatPrice(from)}
           </span>
           {product.description && (
             <span className="mt-1 line-clamp-2 text-[0.8125rem] leading-snug text-muted-foreground">{product.description}</span>
           )}
-          {veil && <span className="mt-1 text-xs font-bold text-destructive">{veil}</span>}
+          {veil && <span className="mt-1 text-xs font-semibold text-destructive">{veil}</span>}
         </button>
         <div className="relative w-[7.5rem] shrink-0 pb-4">
           <button type="button" onClick={() => onOpen(product)} tabIndex={-1} aria-hidden="true" className="block w-full cursor-pointer">
@@ -89,7 +89,7 @@ export const DishCard = memo(function DishCard({
           <div className="absolute inset-x-0 bottom-0 flex justify-center">
             <AddPill name={addName} quantity={choice ? 0 : quantity} busy={busy} disabled={blocked} onChange={onAdd} />
           </div>
-          {choice && <span className="absolute inset-x-0 -bottom-5 text-center text-[0.6875rem] text-muted-foreground">Customisable</span>}
+          {choice && <span className="absolute inset-x-0 -bottom-5 text-center text-[0.8125rem] text-muted-foreground">Customisable</span>}
         </div>
       </div>
     );
@@ -110,14 +110,14 @@ export const DishCard = memo(function DishCard({
           />
           {veil && (
             <span className="absolute inset-0 flex items-center justify-center bg-card/80">
-              <span className="rounded-full border border-primary/45 px-3 py-1 text-center text-[0.6875rem] font-semibold tracking-[0.12em] text-muted-foreground uppercase">
+              <span className="rounded-full border border-primary/45 px-3 py-1 text-center text-[0.8125rem] font-semibold text-muted-foreground ">
                 {veil}
               </span>
             </span>
           )}
         </span>
         <span className="-mt-3 flex flex-col gap-1 px-3.5">
-          <span className="relative line-clamp-3 text-base leading-snug font-bold">
+          <span className="relative line-clamp-3 text-base leading-snug font-semibold">
             <span className="me-1.5 inline-flex align-[-0.1em]">
               <FoodMark diet={product.diet} size={13} />
             </span>
@@ -145,7 +145,7 @@ export const DishCard = memo(function DishCard({
           {product.variants.length > 1 ? "From " : ""}
           {formatPrice(from)}
           {choice && (
-            <span className="block text-[0.6875rem] font-normal text-muted-foreground">
+            <span className="block text-[0.8125rem] font-normal text-muted-foreground">
               Customisable
             </span>
           )}

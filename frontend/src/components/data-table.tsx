@@ -27,7 +27,7 @@ export function DataTable<T>({
       <TableHeader>
         <TableRow className="bg-muted/50 hover:bg-muted/50">
           {columns.map((c) => (
-            <TableHead key={c.header} className={`h-10 px-4 text-xs font-semibold tracking-wide text-muted-foreground uppercase ${c.className ?? ""}`}>
+            <TableHead key={c.header} className={`h-10 px-4 text-xs font-semibold text-muted-foreground ${c.className ?? ""}`}>
               {c.header}
             </TableHead>
           ))}

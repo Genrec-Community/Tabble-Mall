@@ -52,7 +52,7 @@ export function RestaurantCard({
               fetchPriority={priority ? "high" : "auto"}
               decoding="async"
               className={cn(
-                "size-full object-cover transition-transform duration-500 group-hover:scale-[1.04]",
+                "zoom size-full object-cover",
                 !open && "grayscale",
               )}
             />
@@ -76,8 +76,8 @@ export function RestaurantCard({
         <span className="relative z-10 -mt-8 flex items-end gap-3 px-4">
           <StoreLogo name={store.name} logoUrl={store.logo_url} size="size-14" />
           <span className="min-w-0 pb-1">
-            <span className="block text-lg leading-tight font-bold">{store.name}</span>
-            {featuredTag && <span className="block text-[0.625rem] font-medium tracking-[0.14em] text-muted-foreground uppercase">Featured</span>}
+            <span className="block text-lg leading-tight font-semibold">{store.name}</span>
+            {featuredTag && <span className="block text-[0.8125rem] font-medium text-muted-foreground ">Featured</span>}
           </span>
         </span>
         <span className="flex flex-1 flex-col gap-1 px-4 pt-2 pb-4">

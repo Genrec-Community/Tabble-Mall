@@ -68,7 +68,7 @@ function LiveOrderPill() {
           <span className={cn("block h-full rounded-full transition-[width] duration-700", ready ? "bg-status-ready" : "bg-gold")} style={{ width: `${progressOf(store.status) * 100}%` }} />
         </span>
       </span>
-      <span className={cn("shrink-0 text-xs font-bold", ready ? "text-status-ready" : "text-lux-orange")}>
+      <span className={cn("shrink-0 text-xs font-semibold", ready ? "text-status-ready" : "text-lux-orange")}>
         {ready ? `Code ${store.pickup_code}` : at ? `~${at.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })}` : "Track"}
       </span>
     </Link>
@@ -101,14 +101,14 @@ function BottomNav({ mall }: { mall: string }) {
               href={href}
               aria-current={on ? "page" : undefined}
               className={cn(
-                "flex min-h-14 flex-col items-center justify-center gap-0.5 text-[0.6875rem] font-semibold transition-colors",
+                "flex min-h-14 flex-col items-center justify-center gap-0.5 text-[0.8125rem] font-semibold transition-colors",
                 on ? "text-gold" : "text-muted-foreground hover:text-foreground",
               )}
             >
               <span className="relative">
                 <Icon className="size-5" aria-hidden="true" />
                 {!!badge && (
-                  <span key={badge} className="absolute -top-1.5 -right-2.5 min-w-4 rounded-full bg-gold px-1 text-center text-[0.625rem] leading-4 font-bold text-on-gold motion-safe:animate-[pop_350ms_ease-out]">
+                  <span key={badge} className="absolute -top-1.5 -right-2.5 min-w-4 rounded-full bg-gold px-1 text-center text-[0.8125rem] leading-4 font-semibold text-on-gold motion-safe:animate-[pop_350ms_ease-out]">
                     {badge}
                   </span>
                 )}

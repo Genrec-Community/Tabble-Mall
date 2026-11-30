@@ -58,7 +58,7 @@ export function OrdersList() {
           <li key={o.id} className="lux-card rounded-3xl p-4">
             <Link href={`/account/orders/${o.id}`} className="block space-y-1">
               <div className="flex items-center justify-between">
-                <span className="font-bold">
+                <span className="font-semibold">
                   {o.stores.map((s) => s.store_name).join(", ")}
                 </span>
                 <span className="text-lux-orange">

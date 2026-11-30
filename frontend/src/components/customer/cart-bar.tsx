@@ -31,12 +31,12 @@ export function CartBar({ mallSlug }: { mallSlug: string }) {
             {count} {count === 1 ? "item" : "items"}
             {stores > 1 ? ` · ${stores} restaurants` : ""}
           </span>
-          <span className="text-base font-extrabold tabular-nums">
+          <span className="text-base font-semibold tabular-nums">
             {formatPrice(data.total_paise)}
             <span className="ms-1.5 text-xs font-semibold opacity-90">· no extra charges</span>
           </span>
         </span>
-        <span className="flex shrink-0 items-center gap-1.5 text-[0.9375rem] font-extrabold">
+        <span className="flex shrink-0 items-center gap-1.5 text-[0.9375rem] font-semibold">
           <ShoppingBag className="size-4" aria-hidden="true" /> View cart
         </span>
       </Link>

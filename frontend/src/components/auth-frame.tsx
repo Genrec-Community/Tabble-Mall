@@ -14,7 +14,7 @@ export function AuthFrame({ children }: { children: ReactNode }) {
         />
         <div className="relative flex items-center gap-3">
           <BrandLogo className="size-11" />
-          <span className="font-display text-xl font-bold tracking-tight">MallT</span>
+          <span className="font-display text-xl font-semibold tracking-tight">MallT</span>
         </div>
         <div className="relative mt-auto max-w-md space-y-6">
           <h2 className="font-display text-[2.75rem] leading-[1.1] font-semibold tracking-tight">
@@ -41,7 +41,7 @@ export function AuthFrame({ children }: { children: ReactNode }) {
         <div className="w-full max-w-sm">
           <div className="mb-8 flex items-center gap-3 lg:hidden">
             <BrandLogo />
-            <span className="font-display text-lg font-bold tracking-tight">MallT</span>
+            <span className="font-display text-lg font-semibold tracking-tight">MallT</span>
           </div>
           {children}
         </div>

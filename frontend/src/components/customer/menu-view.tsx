@@ -269,7 +269,7 @@ export function MenuView({
       )}
       {filtering && shown.length === 0 && (
         <div className="py-12 text-center">
-          <p className="text-lg font-bold">
+          <p className="text-lg font-semibold">
             {deferred ? <>Nothing matches &ldquo;{deferred}&rdquo;</> : "No veg dishes here"}
           </p>
           <p className="mt-1 text-sm text-muted-foreground">
@@ -325,7 +325,7 @@ export function MenuView({
           type="button"
           onClick={() => setSectionsOpen(true)}
           aria-haspopup="dialog"
-          className="fixed right-4 bottom-[calc(9.5rem+env(safe-area-inset-bottom))] z-40 flex h-12 items-center gap-2 rounded-full bg-foreground px-5 text-sm font-bold text-background shadow-[0_10px_24px_-8px_rgb(28_25_23/0.5)] ring-1 ring-gold/40 transition active:scale-95 lg:bottom-28"
+          className="fixed right-4 bottom-[calc(9.5rem+env(safe-area-inset-bottom))] z-40 flex h-12 items-center gap-2 rounded-full bg-foreground px-5 text-sm font-semibold text-background shadow-[0_10px_24px_-8px_rgb(28_25_23/0.5)] ring-1 ring-gold/40 transition active:scale-95 lg:bottom-28"
         >
           <List className="size-4" aria-hidden="true" /> Menu
         </button>
@@ -352,7 +352,7 @@ export function MenuView({
 function Stat({ icon, label, children }: { icon: React.ReactNode; label: string; children: React.ReactNode }) {
   return (
     <div className="min-w-0 px-2 py-3">
-      <dt className="flex items-center justify-center gap-1 text-[0.6875rem] font-semibold tracking-wide text-muted-foreground uppercase">
+      <dt className="flex items-center justify-center gap-1 text-[0.8125rem] font-semibold text-muted-foreground ">
         <span aria-hidden="true" className="text-lux-orange">{icon}</span>
         {label}
       </dt>

@@ -238,12 +238,19 @@ by the same targets (`uv run --no-project`); its releases are built per OS with 
 >   circle) and store logos (`StoreLogo`). Fonts: Sora for headings and the logo (`font-display`),
 >   Inter for body text.
 > - Premium feel (owner, 2026-11-30): depth comes from soft layered shadows, not hard borders
->   (`lux-card`, `surface`); landing pages open with the gradient `hero` band and `<HeroWaves/>`
->   (mall page, `PageHeader hero`); things you can open use `lift`; headings are bold Sora. Every
->   value behind these (`--elev-*`, `--hero-*`, `--page-glow`, `--card-edge`) is in theme.css.
+>   (`lux-card`, `surface`); landing pages open with the one brand band `hero` and `<HeroWaves/>`
+>   (mall page, `PageHeader hero`); things you can open use `lift`. Every value behind these
+>   (`--elev-*`, `--hero-*`, `--card-edge`) is in theme.css.
+> - Taste rules (owner, 2026-11-30, from the taste-skill guidance): the page ground is flat cream
+>   and colour comes from the food photos and the one brand band, where white words must stay
+>   4.5:1 or better. Headings are Sora 600 with tight tracking (`--heading-*`), never 700+.
+>   Sentence case everywhere: no tracked capitals. Nothing under 13px (`text-xs` is 13px,
+>   `--label-size`). Buttons are flat (no shadow), step up 1px on hover and sink on press
+>   (`btn-motion`); a linked card lifts 2px and its photo (`zoom`) eases to 1.03; hover moves only
+>   for a fine pointer and nothing animates on scroll. Customer tap targets are 44px or taller.
 > - Customer pages (`/m/...`, `/account/...`, scoped to `.lux`): big food photos, one red accent
 >   used only for add, cart and pay. Menus are dish rows (FSSAI mark, name, price, photo on the
->   right with an ADD pill that becomes a "− n +" stepper). The cart bar shows items,
+>   right with an Add pill that becomes a "− n +" stepper). The cart bar shows items,
 >   restaurants, total and "no extra charges". No blur on anything that scrolls.
 > - Staff dashboards: every dashboard sits in `StaffShell` (sidebar; a store or organization adds
 >   its sections with `useShellSection`), and pages are built from `components/dash.tsx`

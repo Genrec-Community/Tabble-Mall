@@ -14,7 +14,7 @@ export function OffersStrip({ mallSlug, data }: { mallSlug: string; data: Public
   if (combos.length === 0 && offers.length === 0) return null;
   return (
     <section aria-labelledby="offers-heading" className="space-y-2">
-      <h2 id="offers-heading" className="text-xs font-semibold tracking-[0.14em] text-muted-foreground uppercase">
+      <h2 id="offers-heading" className="text-xs font-semibold text-muted-foreground ">
         Offers today
       </h2>
       <ul className="-mx-4 flex snap-x gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none]">

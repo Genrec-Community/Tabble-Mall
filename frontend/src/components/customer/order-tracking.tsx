@@ -78,8 +78,8 @@ export function CountdownRing({ order }: { order: CustomerStoreOrderOut }) {
             <Check className="size-10 text-status-ready motion-safe:animate-[pop_400ms_ease-out]" aria-hidden="true" />
           ) : left != null ? (
             <>
-              <span className="text-3xl leading-none font-bold tabular-nums">{left}</span>
-              <span className="text-[0.6875rem] text-muted-foreground">{left === 1 ? "min left" : "mins left"}</span>
+              <span className="text-3xl leading-none font-semibold tabular-nums">{left}</span>
+              <span className="text-[0.8125rem] text-muted-foreground">{left === 1 ? "min left" : "mins left"}</span>
             </>
           ) : (
             <span className="size-3 rounded-full bg-gold motion-safe:animate-pulse" />
@@ -87,7 +87,7 @@ export function CountdownRing({ order }: { order: CustomerStoreOrderOut }) {
         </span>
       </div>
       <div className="min-w-0 space-y-1">
-        <p className={cn("text-lg leading-snug font-bold", ready && "text-status-ready")}>
+        <p className={cn("text-lg leading-snug font-semibold", ready && "text-status-ready")}>
           {FRIENDLY[order.status] ?? ""}
         </p>
         {cooking && at && (
@@ -140,15 +140,15 @@ export function PickupCodeScreen({
       >
         <X className="size-5" aria-hidden="true" />
       </button>
-      <p className="text-sm tracking-[0.3em] text-muted-foreground uppercase">Show this at the counter</p>
+      <p className="text-sm text-muted-foreground ">Show this at the counter</p>
       <ul className="space-y-1">
         {stores.map((s) => (
-          <li key={s.id} className="text-xl font-bold">
+          <li key={s.id} className="text-xl font-semibold">
             {s.store_name} <span className="text-sm font-normal text-muted-foreground">· #{s.order_no}</span>
           </li>
         ))}
       </ul>
-      <p className="rounded-3xl bg-foreground px-8 py-6 text-[clamp(4rem,22vw,9rem)] leading-none font-extrabold tracking-[0.15em] text-background tabular-nums">
+      <p className="rounded-3xl bg-foreground px-8 py-6 text-[clamp(4rem,22vw,9rem)] leading-none font-semibold tracking-[0.15em] text-background tabular-nums">
         {code}
       </p>
       <p className="max-w-xs text-sm text-muted-foreground">

@@ -78,7 +78,7 @@ export function OrderAgain({ mallSlug }: { mallSlug: string }) {
                   type="button"
                   onClick={() => reorder.mutate(o.id)}
                   disabled={reorder.isPending}
-                  className="flex min-h-10 items-center gap-1.5 rounded-full bg-gold px-3.5 text-xs font-bold text-on-gold transition active:scale-95 disabled:opacity-60"
+                  className="flex min-h-10 items-center gap-1.5 rounded-full bg-gold px-3.5 text-xs font-semibold text-on-gold transition active:scale-95 disabled:opacity-60"
                 >
                   <RotateCcw className="size-3.5" aria-hidden="true" /> Reorder
                 </button>
