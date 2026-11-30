@@ -6,6 +6,12 @@ export function formatPaise(paise: number): string {
   return `${sign}₹${rupees}.${String(abs % 100).padStart(2, "0")}`;
 }
 
+/** For prices people read on the customer pages: "₹120", or "₹120.50" when there are paise.
+ * Bills, reports and payouts keep formatPaise's fixed two decimals. */
+export function formatPrice(paise: number): string {
+  return Math.abs(paise) % 100 === 0 ? formatPaise(paise).slice(0, -3) : formatPaise(paise);
+}
+
 /** "120" / "120.5" / "₹120.50" → paise, or null if it is not a valid amount. */
 export function parseRupees(input: string): number | null {
   const cleaned = input.replace(/[₹,\s]/g, "");
