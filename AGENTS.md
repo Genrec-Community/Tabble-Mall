@@ -237,17 +237,19 @@ by the same targets (`uv run --no-project`); its releases are built per OS with 
 > - Logos are circles: the MallT mark (`BrandLogo`, an orange-to-red T with a fork stem, framed in a
 >   circle) and store logos (`StoreLogo`). Fonts: Sora for headings and the logo (`font-display`),
 >   Inter for body text.
-> - Premium feel (owner, 2026-11-30): depth comes from soft layered shadows, not hard borders
->   (`lux-card`, `surface`); landing pages open with the one brand band `hero` and `<HeroWaves/>`
->   (mall page, `PageHeader hero`); things you can open use `lift`. Every value behind these
->   (`--elev-*`, `--hero-*`, `--card-edge`) is in theme.css.
-> - Taste rules (owner, 2026-11-30, from the taste-skill guidance): the page ground is flat cream
->   and colour comes from the food photos and the one brand band, where white words must stay
->   4.5:1 or better. Headings are Sora 600 with tight tracking (`--heading-*`), never 700+.
->   Sentence case everywhere: no tracked capitals. Nothing under 13px (`text-xs` is 13px,
->   `--label-size`). Buttons are flat (no shadow), step up 1px on hover and sink on press
->   (`btn-motion`); a linked card lifts 2px and its photo (`zoom`) eases to 1.03; hover moves only
->   for a fine pointer and nothing animates on scroll. Customer tap targets are 44px or taller.
+> - Match the board (owner, 2026-11-30, after rejecting a darker, outlined pass): bright cream
+>   ground with the saffron and spice wash in the top corner (`--page-glow`); white-ish cards with
+>   soft layered shadows (`lux-card`, `surface`), never outlines. Chips, search boxes and filters
+>   are filled (`chip`), and every real button is the gradient (`bg-action`), never outlined. The
+>   hero (`hero` + `<HeroWaves/>`: mall page, `PageHeader hero`) is a cream card with dark Sora
+>   words, a round dish photo (`photo-ring`) and the saffron, spice and plum waves in its corners;
+>   plum appears only in those waves. Dark cream is clear steps of plum-espresso (page, card,
+>   sidebar), not one brown. Light is the default look. Sideways rows fade at the right
+>   (`fade-right`).
+> - Kept from the taste-skill pass: sentence case (no tracked capitals), nothing under 13px
+>   (`text-xs` is 13px), buttons step up on hover and sink on press (`btn-motion`), a linked card
+>   lifts 2px and its photo (`zoom`) eases to 1.03, hover moves only for a fine pointer, and
+>   customer tap targets are 44px or taller.
 > - Customer pages (`/m/...`, `/account/...`, scoped to `.lux`): big food photos, one red accent
 >   used only for add, cart and pay. Menus are dish rows (FSSAI mark, name, price, photo on the
 >   right with an Add pill that becomes a "− n +" stepper). The cart bar shows items,

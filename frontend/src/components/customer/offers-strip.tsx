@@ -14,13 +14,13 @@ export function OffersStrip({ mallSlug, data }: { mallSlug: string; data: Public
   if (combos.length === 0 && offers.length === 0) return null;
   return (
     <section aria-labelledby="offers-heading" className="space-y-2">
-      <h2 id="offers-heading" className="text-xs font-semibold text-muted-foreground ">
+      <h2 id="offers-heading" className="font-display text-lg font-semibold">
         Offers today
       </h2>
-      <ul className="-mx-4 flex snap-x gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none]">
+      <ul className="fade-right -mx-4 flex snap-x gap-3 overflow-x-auto px-4 pt-1 pb-4 pe-14 [scrollbar-width:none]">
         {combos.map((c) => (
           <li key={c.id} className="snap-start">
-            <div className="lux-card flex h-full w-64 flex-col gap-0.5 rounded-2xl px-3 py-2.5">
+            <div className="chip flex h-full w-64 flex-col gap-0.5 rounded-2xl px-4 py-3">
               <span className="flex items-center gap-1.5 text-sm font-semibold">
                 <Layers className="size-4 text-gold" aria-hidden="true" /> {c.name}
               </span>
@@ -37,7 +37,7 @@ export function OffersStrip({ mallSlug, data }: { mallSlug: string; data: Public
           <li key={o.id} className="snap-start">
             <Link
               href={`/m/${mallSlug}/s/${o.store_slug}`}
-              className="lux-card flex h-full w-60 flex-col gap-0.5 rounded-2xl px-3 py-2.5 hover:border-primary/40"
+              className="chip lift flex h-full w-60 flex-col gap-0.5 rounded-2xl px-4 py-3"
             >
               <span className="flex items-center gap-1.5 text-sm font-semibold">
                 <BadgePercent className="size-4 text-lux-orange" aria-hidden="true" /> {o.title}

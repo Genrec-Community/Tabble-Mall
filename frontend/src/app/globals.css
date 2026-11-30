@@ -260,8 +260,9 @@ html.lux body {
     position: relative;
     overflow: hidden;
     isolation: isolate;
-    background-image: var(--hero-gradient);
+    background-image: var(--hero-surface);
     color: var(--hero-text);
+    border: 1px solid var(--card-edge);
     box-shadow: var(--hero-shadow);
   }
   .hero-soft {
@@ -269,7 +270,24 @@ html.lux body {
   }
   .hero-chip {
     background-color: var(--hero-chip);
-    color: var(--hero-text);
+    color: var(--hero-chip-text);
+    box-shadow: var(--chip-shadow);
+  }
+  /* Chips, search boxes and filters: a filled surface with a soft shadow, never an outline. */
+  .chip {
+    background-color: var(--chip);
+    border: 1px solid transparent;
+    box-shadow: var(--chip-shadow);
+  }
+  /* The rim round the hero's dish photo. */
+  .photo-ring {
+    box-shadow:
+      0 0 0 6px var(--photo-ring),
+      var(--elev-lg);
+  }
+  /* A row that scrolls sideways fades out at its right edge, so it reads as "more this way". */
+  .fade-right {
+    mask-image: linear-gradient(to right, #000 calc(100% - 3.5rem), transparent);
   }
   /* Staff surfaces: the same soft depth as the customer cards. */
   .surface {

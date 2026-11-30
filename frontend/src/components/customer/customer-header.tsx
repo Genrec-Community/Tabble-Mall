@@ -84,7 +84,7 @@ export function CustomerHeader({ mallSlug }: { mallSlug?: string }) {
           aria-label="MallT home"
           className="me-auto flex min-h-11 items-center"
         >
-          <BrandLockup logoClassName="size-8" />
+          <BrandLockup logoClassName="size-10" />
         </Link>
         <InstallButton />
         <ThemeSwitch className="px-2.5" />
@@ -116,7 +116,7 @@ export function CustomerHeader({ mallSlug }: { mallSlug?: string }) {
           status === "anon" && (
             <Link
               href={`/account/login?next=${encodeURIComponent(pathname === "/account/login" ? home : pathname)}`}
-              className="flex min-h-11 items-center rounded-full border border-primary/40 px-4 font-semibold text-lux-orange"
+              className="bg-action btn-motion shadow-gold flex min-h-11 items-center rounded-full px-5 font-semibold text-primary-foreground"
             >
               Sign in
             </Link>

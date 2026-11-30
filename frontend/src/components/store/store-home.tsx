@@ -91,7 +91,7 @@ export function StoreHome() {
           canOrders && (
             <Link
               href={`${base}/orders`}
-              className="inline-flex h-11 items-center gap-2 rounded-full bg-card px-5 text-sm font-semibold text-foreground shadow-md transition-transform duration-200 hover:-translate-y-0.5 active:scale-[0.98]"
+              className="bg-action btn-motion shadow-gold inline-flex h-11 items-center gap-2 rounded-full px-5 text-sm font-semibold text-primary-foreground"
             >
               Go to the live board
               <ArrowRight className="size-4" aria-hidden />

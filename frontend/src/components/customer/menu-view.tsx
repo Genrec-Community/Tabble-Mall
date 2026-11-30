@@ -227,7 +227,7 @@ export function MenuView({
               onChange={(e) => setQuery(e.target.value)}
               enterKeyHint="search"
               autoComplete="off"
-              className="min-h-12 w-full rounded-full border border-border bg-card ps-11 pe-11 text-base text-foreground transition placeholder:text-muted-foreground focus:border-primary focus:shadow-[0_0_0_4px_rgb(184_58_14/0.15)] focus:outline-none [&::-webkit-search-cancel-button]:appearance-none"
+              className="min-h-12 w-full chip rounded-full ps-11 pe-11 text-base text-foreground transition placeholder:text-muted-foreground focus:border-primary focus:shadow-[0_0_0_4px_rgb(184_58_14/0.15)] focus:outline-none [&::-webkit-search-cancel-button]:appearance-none"
             />
             {query !== "" && (
               <button
@@ -247,7 +247,7 @@ export function MenuView({
               onClick={() => setVegOnly(!vegOnly)}
               className={cn(
                 "flex h-12 shrink-0 items-center gap-1.5 rounded-full border px-4 text-sm font-semibold transition active:scale-95",
-                vegOnly ? "border-food-veg bg-status-ready/10 text-food-veg" : "border-border bg-card text-muted-foreground",
+                vegOnly ? "border-food-veg bg-status-ready/10 text-food-veg" : "chip text-foreground",
               )}
             >
               <Leaf className="size-4" aria-hidden="true" /> Veg

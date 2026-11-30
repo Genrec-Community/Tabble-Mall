@@ -203,7 +203,7 @@ export function MallBrowser({
             onBlur={() => setTimeout(() => setFocused(false), 150)}
             enterKeyHint="search"
             autoComplete="off"
-            className="min-h-12 w-full rounded-full border border-border bg-card ps-11 pe-11 text-base text-foreground shadow-[0_6px_20px_-10px_rgb(60_40_20/0.25)] transition placeholder:text-muted-foreground focus:border-primary focus:shadow-[0_0_0_4px_rgb(184_58_14/0.15)] focus:outline-none [&::-webkit-search-cancel-button]:appearance-none"
+            className="chip min-h-12 w-full rounded-full ps-11 pe-11 text-base text-foreground transition placeholder:text-muted-foreground focus:border-primary focus:shadow-[0_0_0_4px_rgb(184_58_14/0.15)] focus:outline-none [&::-webkit-search-cancel-button]:appearance-none"
           />
           {text !== "" && (
             <button
@@ -230,7 +230,7 @@ export function MallBrowser({
                     type="button"
                     onMouseDown={(e) => e.preventDefault()}
                     onClick={() => setText(r)}
-                    className="min-h-11 rounded-full border border-border bg-card px-3 text-sm hover:border-primary/50"
+                    className="chip min-h-11 rounded-full px-3 text-sm"
                   >
                     {r}
                   </button>
@@ -273,7 +273,7 @@ export function MallBrowser({
                     <span
                       className={cn(
                         "block size-[4.5rem] overflow-hidden rounded-full border-2 transition",
-                        on ? "border-gold shadow-[0_0_0_4px_rgb(184_58_14/0.18)]" : "border-primary/25 group-hover:border-primary/60",
+                        on ? "border-gold" : "border-card shadow-md",
                       )}
                     >
                       {c.image ? (
@@ -300,7 +300,7 @@ export function MallBrowser({
         <div className="py-12 text-center">
           <p className="text-lg font-semibold">Nothing matches</p>
           <p className="mt-1 text-sm text-muted-foreground">Try another word, or clear the search and filters.</p>
-          <button type="button" onClick={clearAll} className="mt-4 min-h-11 rounded-full border border-primary/40 px-5 text-sm font-semibold text-lux-orange">
+          <button type="button" onClick={clearAll} className="mt-4 min-h-11 bg-action btn-motion rounded-full px-5 text-sm font-semibold text-primary-foreground">
             Clear all
           </button>
         </div>
@@ -311,7 +311,7 @@ export function MallBrowser({
           <button
             type="button"
             onClick={() => void dishes.refetch()}
-            className="mt-2 min-h-11 rounded-full border border-primary/40 px-5 font-semibold text-lux-orange"
+            className="mt-2 min-h-11 bg-action btn-motion rounded-full px-5 font-semibold text-primary-foreground"
           >
             Try again
           </button>
@@ -351,7 +351,7 @@ export function MallBrowser({
       {!filtered && featured.rail && featuredStores.length > 0 && <FeaturedRail mallSlug={mallSlug} stores={featuredStores} />}
 
       {restaurants.length > 0 && (
-        <section aria-label="Restaurants" className="space-y-4">
+        <section id="restaurants" aria-label="Restaurants" className="scroll-mt-20 space-y-4">
           <div className="flex items-center justify-between gap-3">
             <SectionHeading>{filtered ? `Restaurants (${restaurants.length})` : `All ${restaurants.length} restaurants`}</SectionHeading>
             <label className="flex shrink-0 items-center gap-1.5 text-xs font-semibold text-lux-orange">
@@ -360,7 +360,7 @@ export function MallBrowser({
               <select
                 value={sort}
                 onChange={(e) => setSort(e.target.value as SortKey)}
-                className="min-h-11 rounded-full border border-border bg-card px-2 text-xs font-semibold text-foreground"
+                className="chip min-h-11 rounded-full px-3 text-xs font-semibold text-foreground"
               >
                 <option value="recommended">Recommended</option>
                 <option value="fastest">Fastest first</option>
@@ -381,7 +381,7 @@ export function MallBrowser({
       {!searching && filtered && restaurants.length === 0 && (
         <div className="py-8 text-center">
           <p className="text-muted-foreground">No restaurant matches these filters right now.</p>
-          <button type="button" onClick={clearAll} className="mt-3 min-h-11 rounded-full border border-primary/40 px-5 text-sm font-semibold text-lux-orange">
+          <button type="button" onClick={clearAll} className="mt-3 min-h-11 bg-action btn-motion rounded-full px-5 text-sm font-semibold text-primary-foreground">
             Clear filters
           </button>
         </div>
@@ -407,7 +407,7 @@ function FeaturedRail({ mallSlug, stores }: { mallSlug: string; stores: PublicSt
           <li key={s.slug} className="shrink-0">
             <Link
               href={`/m/${mallSlug}/s/${s.slug}`}
-              className="flex max-w-56 items-center gap-2 rounded-full border border-border bg-card py-1 pr-3.5 pl-1 transition active:scale-[0.98]"
+              className="chip flex max-w-56 items-center gap-2 rounded-full py-1 pr-3.5 pl-1 transition active:scale-[0.98]"
             >
               <StoreLogo name={s.name} logoUrl={s.logo_url} size="size-8" />
               <span className="min-w-0">
@@ -471,8 +471,8 @@ function FilterChip({ on, onClick, icon, children }: { on: boolean; onClick: () 
       aria-pressed={on}
       onClick={onClick}
       className={cn(
-        "flex h-11 shrink-0 items-center gap-1.5 rounded-full border px-4 text-[0.8125rem] font-semibold transition-colors active:scale-95",
-        on ? "border-gold bg-gold text-on-gold" : "border-border bg-card text-muted-foreground hover:text-foreground",
+        "flex h-11 shrink-0 items-center gap-1.5 rounded-full px-4 text-[0.8125rem] font-semibold transition-colors active:scale-95",
+        on ? "bg-action shadow-gold text-primary-foreground" : "chip text-foreground",
       )}
     >
       {icon && <span aria-hidden="true">{icon}</span>}

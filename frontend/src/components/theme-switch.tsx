@@ -7,7 +7,8 @@ import { cn } from "@/lib/utils";
 /** Light cream or dark cream (see app/theme.css), one choice per device for the whole site,
  * customer pages and dashboards alike. A tiny external store, so every switch on the page stays in
  * step and the choice is read without a setState-in-effect. */
-const KEY = "mallt-theme";
+/* "-2": the looks were redone on 2026-11-30, so every device starts again on light cream. */
+const KEY = "mallt-theme-2";
 const DEEP_CLASS = "theme-deep";
 const listeners = new Set<() => void>();
 /** The choice made on this page load, for when storage is blocked and cannot remember it. */

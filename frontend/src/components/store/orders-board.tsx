@@ -147,7 +147,7 @@ export function OrdersBoard({ scope }: { scope: Scope }) {
             <div key={col.title} className="overflow-hidden rounded-2xl border bg-muted/50" aria-label={col.title}>
               <div className={`h-1 ${col.bar}`} aria-hidden />
               <div className="flex items-center justify-between px-4 pt-3 pb-2">
-                <h2 className="text-sm font-semibold r ">{col.title}</h2>
+                <h2 className="text-sm font-semibold ">{col.title}</h2>
                 <span className="num flex h-7 min-w-7 items-center justify-center rounded-lg border bg-card px-2 text-sm font-semibold">
                   {inColumn.length}
                 </span>

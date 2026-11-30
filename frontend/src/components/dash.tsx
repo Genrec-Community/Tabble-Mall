@@ -28,7 +28,7 @@ export function PageHeader({
       <div className="hero flex flex-wrap items-end justify-between gap-x-6 gap-y-4 rounded-3xl px-6 py-7 sm:px-8 sm:py-8">
         <HeroWaves />
         <div className="min-w-0 space-y-1.5">
-          {eyebrow && <p className="hero-soft text-xs font-semibold r ">{eyebrow}</p>}
+          {eyebrow && <p className="hero-soft text-xs font-semibold ">{eyebrow}</p>}
           <h1 className="font-display text-[2rem] leading-tight font-semibold tracking-tight sm:text-[2.25rem]">{title}</h1>
           {description && <div className="hero-soft max-w-2xl text-sm">{description}</div>}
         </div>
@@ -39,7 +39,7 @@ export function PageHeader({
   return (
     <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
       <div className="min-w-0 space-y-1">
-        {eyebrow && <p className="text-xs font-semibold r text-muted-foreground ">{eyebrow}</p>}
+        {eyebrow && <p className="text-xs font-semibold text-muted-foreground ">{eyebrow}</p>}
         <h1 className="font-display text-[1.875rem] leading-tight font-semibold tracking-tight">{title}</h1>
         {description && <p className="max-w-2xl text-sm text-muted-foreground">{description}</p>}
       </div>

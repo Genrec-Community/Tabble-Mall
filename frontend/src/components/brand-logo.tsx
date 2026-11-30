@@ -11,31 +11,34 @@ export function BrandLogo({ className }: { className?: string }) {
     <svg
       viewBox="0 0 48 48"
       aria-hidden
-      className={cn("size-9 shrink-0", className)}
+      className={cn("size-11 shrink-0", className)}
     >
       <defs>
-        <linearGradient id={`g${id}`} x1="0" y1="0" x2="1" y2="1">
+        <linearGradient id={`g${id}`} x1="0" y1="0" x2="1" y2="0">
           <stop offset="0" stopColor="var(--logo-from)" />
           <stop offset="1" stopColor="var(--logo-to)" />
         </linearGradient>
+        <linearGradient id={`s${id}`} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="var(--logo-to)" />
+          <stop offset="1" stopColor="var(--logo-from)" />
+        </linearGradient>
       </defs>
-      <circle
-        cx="24"
-        cy="24"
-        r="23"
-        fill="var(--logo-disc)"
-        stroke="var(--logo-ring)"
-        strokeWidth="2"
+      <circle cx="24" cy="24" r="23" fill="var(--logo-disc)" stroke="var(--logo-ring)" strokeWidth="1.5" />
+      {/* the T's bar: a thick sweep that tapers down to the left, saffron into spice red */}
+      <path
+        fill={`url(#g${id})`}
+        d="M21 10.5h15a2.8 2.8 0 0 1 2.800 2.800v1.200a5 5 0 0 1-5 5H20.500c-4.300 0-7 1.200-10 4.700-.500.600-1.400.200-1.300-.600C10.100 15.700 14.500 10.500 21 10.500Z"
       />
-      <g fill={`url(#g${id})`}>
-        {/* the T's bar: a wide sweep, rising to the left like a flame */}
-        <path d="M9 19.5c0-4.6 3.2-8.2 8-8.6l18.5-1.4c2.3-.2 3.7 1.6 3.1 3.8l-.8 3c-.5 1.8-2 2.9-3.9 2.9H14.6c-2.6 0-4 1.2-5.6 3.7V19.5Z" />
-        {/* the fork: three tines, then the handle */}
-        <rect x="19.6" y="20.8" width="2.4" height="7.6" rx="1.2" />
-        <rect x="23.4" y="20.8" width="2.4" height="7.6" rx="1.2" />
-        <rect x="27.2" y="20.8" width="2.4" height="7.6" rx="1.2" />
-        <path d="M19.6 27.4h10v1c0 2.6-1.6 4.7-3.6 5.3v6.1c0 1.3-.9 2.3-1.4 2.3s-1.4-1-1.4-2.3v-6.1c-2-.6-3.6-2.7-3.6-5.3v-1Z" />
-      </g>
+      {/* the stem, cut on a slant at the foot */}
+      <path
+        fill={`url(#s${id})`}
+        d="M18.800 21.300h9.900v12.200c0 1.100-.500 2.100-1.300 2.800l-5.700 4.600c-1.200.900-2.900.100-2.900-1.400Z"
+      />
+      {/* the fork, cut out of the stem */}
+      <path
+        fill="var(--logo-disc)"
+        d="M21 23.600c0-.300.300-.500.500-.500s.500.200.500.500v3.100h1.200v-3.100c0-.300.300-.500.550-.500s.550.200.550.500v3.100h1.200v-3.100c0-.300.200-.500.500-.500s.500.200.500.500v4c0 1.400-.800 2.500-2 2.900v4.300c0 .450-.350.800-.750.800s-.750-.350-.750-.800v-4.300c-1.200-.400-2-1.500-2-2.900Z"
+      />
     </svg>
   );
 }
@@ -51,7 +54,7 @@ export function BrandLockup({
   return (
     <span className={cn("flex items-center gap-2.5", className)}>
       <BrandLogo className={logoClassName} />
-      <span className="font-display text-lg font-semibold tracking-tight">
+      <span className="font-display text-xl font-bold">
         MallT
       </span>
     </span>

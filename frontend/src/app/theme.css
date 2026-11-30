@@ -45,9 +45,9 @@
   color-scheme: light;
   --background: #fff7e6; /* Cream */
   --foreground: #3a1a10; /* espresso text, 14.8 */
-  --card: #fffcf6;
+  --card: #fffdf9;
   --card-foreground: #3a1a10;
-  --popover: #fffcf6;
+  --popover: #fffdf9;
   --popover-foreground: #3a1a10;
   --sidebar: #fffcf6;
   --primary: #ce4424; /* solid fallback for the action gradient; white label 4.7 */
@@ -63,7 +63,7 @@
   --accent: #f6e6cf;
   --accent-foreground: #3a1a10;
   --destructive: #b91c1c;
-  --border: #eedcc3;
+  --border: #f2e4cd;
   --input: #d9bfa0;
   --ring: #d6452f;
   /* Active sidebar item: a saffron-to-orange pill with dark text (8.1 / 5.2) */
@@ -114,25 +114,30 @@
     0 2px 4px rgb(91 46 31 / 0.04), 0 12px 28px -12px rgb(91 46 31 / 0.2);
   --elev-lg:
     0 4px 8px rgb(91 46 31 / 0.05), 0 24px 48px -20px rgb(91 46 31 / 0.3);
-  --card-edge: rgb(
-    91 46 31 / 0.08
-  ); /* card outlines: a whisper, the shadow does the work */
+  --card-edge: rgb(91 46 31 / 0.05); /* card outlines: a whisper, the shadow does the work */
 
-  /* The hero band (mall page, dashboard greeting): saffron into spice into plum, with waves */
-  --hero-gradient: linear-gradient(
-    120deg,
-    #7a2238 0%,
-    #a52f20 52%,
-    #c2391f 100%
-  ); /* plum into spice: white words are 5.3 or better everywhere on the band */
-  --hero-text: #ffffff;
-  --hero-soft: rgb(255 255 255 / 0.9);
-  --hero-chip: rgb(255 255 255 / 0.16);
-  --hero-wave: rgb(245 158 11 / 0.12); /* the saffron lives in the waves, behind the words */
-  --hero-shadow: 0 24px 48px -24px rgb(184 54 31 / 0.55);
+  /* The hero (mall page, dashboard greeting), as on the board: a bright cream card, dark Sora
+     words, and saffron-to-spice waves flowing in from the corner as the accent. */
+  --hero-surface: linear-gradient(160deg, #fffdf8 0%, #fff1d6 100%);
+  --hero-text: #3a1a10;
+  --hero-soft: #6b4a3a;
+  --hero-chip: #ffffff;
+  --hero-chip-text: #5b2e1f;
+  --wave-1: #f59e0b; /* saffron */
+  --wave-2: #e2582a; /* between saffron and spice */
+  --wave-3: #d6452f; /* spice red */
+  --wave-4: #6b1e3d; /* grape plum */
+  --hero-shadow: 0 2px 4px rgb(91 46 31 / 0.04), 0 24px 48px -24px rgb(214 69 47 / 0.28);
+  --photo-ring: #ffffff; /* the rim round the hero's dish photo */
 
-  /* The page ground is flat cream: colour comes from the food photos and the one brand band */
-  --page-glow: none;
+  /* Chips, search and filters: filled, with a soft shadow instead of an outline */
+  --chip: #ffffff;
+  --chip-shadow: 0 1px 2px rgb(91 46 31 / 0.06), 0 6px 14px -8px rgb(91 46 31 / 0.22);
+
+  /* The board's flowing corner: a soft saffron and spice wash at the top right of every page */
+  --page-glow:
+    radial-gradient(46rem 22rem at 100% -6%, rgb(245 158 11 / 0.2), transparent 64%),
+    radial-gradient(30rem 16rem at 108% 4%, rgb(214 69 47 / 0.14), transparent 62%);
 
   /* Motion */
   /* Motion: quick in, quicker out; things answer the pointer, nothing moves on scroll */
@@ -144,7 +149,7 @@
   --lift: translateY(-2px); /* a card you can open */
   --photo-zoom: 1.03;
   --button-hover: brightness(0.93); /* a button steps toward the ink, and up 1px */
-  --button-shadow: none; /* buttons are flat; the gradient is the emphasis */
+  --button-shadow: 0 8px 18px -8px var(--primary-shadow); /* the soft glow under a gradient button */
 
   /* Type: size and tight tracking carry headings, not heavy weight */
   --heading-weight: 600;
@@ -159,33 +164,33 @@
 .theme-deep {
   color-scheme: dark;
   --ink: #2e1209;
-  --logo-disc: #3a1520;
+  --logo-disc: #2a0f16;
   --logo-ring: #6b1e3d;
-  --background: #4e2219; /* espresso */
+  --background: #32141a; /* espresso */
   --foreground: #fff7e6; /* 12.6 */
-  --card: #5e2b20;
+  --card: #48212a;
   --card-foreground: #fff7e6;
-  --popover: #5e2b20;
+  --popover: #48212a;
   --popover-foreground: #fff7e6;
-  --sidebar: #3d1726; /* plum-brown */
+  --sidebar: #290e15; /* plum-brown */
   --primary: #f59e0b; /* saffron buttons with dark labels, 8.1 */
   --primary-foreground: #2e1209;
   --primary-gradient: linear-gradient(120deg, #f8ad2a, #eb7a1f);
   --primary-shadow: rgb(20 6 4 / 0.5);
-  --secondary: #6b3424;
+  --secondary: #5a2b33;
   --secondary-foreground: #fff7e6;
-  --muted: #572719;
-  --muted-foreground: #dcc3ad; /* 8.0 */
-  --accent: #6b3424;
+  --muted: #3d1a21;
+  --muted-foreground: #e3cbb6; /* 8.0 */
+  --accent: #5a2b33;
   --accent-foreground: #fff7e6;
   --destructive: #ff8a80;
-  --border: #74402f;
-  --input: #93604a;
+  --border: #5c2d35;
+  --input: #8a5560;
   --ring: #f59e0b;
   --nav-active: #f59e0b;
   --nav-active-gradient: linear-gradient(120deg, #f8ad2a, #eb7a1f);
   --nav-active-text: #2e1209;
-  --brand-tint: #6b3424;
+  --brand-tint: #5a2b33;
   --brand-text: #fbbf5a; /* 8.1 */
   --price-text: #fbbf5a;
   --tag: #fbbf5a;
@@ -206,21 +211,30 @@
   --chart-gradient: linear-gradient(to top, #eb7a1f, #fbbf5a);
   --gold-hover: #fbbf5a;
   --on-gold: #2e1209;
-  --plate-from: #5e2b20;
-  --plate-to: #4a1f22;
+  --plate-from: #48212a;
+  --plate-to: #3a1520;
   --plate-glow: rgb(245 158 11 / 0.1);
   --plate-line: rgb(255 247 230 / 0.05);
-  --hairline: #74402f;
+  --hairline: #5c2d35;
   --elev-sm: 0 1px 2px rgb(20 6 4 / 0.25);
   --elev-md: 0 2px 4px rgb(20 6 4 / 0.2), 0 14px 30px -14px rgb(20 6 4 / 0.6);
   --elev-lg: 0 4px 8px rgb(20 6 4 / 0.25), 0 26px 50px -22px rgb(20 6 4 / 0.7);
-  --card-edge: rgb(255 247 230 / 0.09);
-  --hero-gradient: linear-gradient(
-    120deg,
-    #3d1726 0%,
-    #6b1e3d 45%,
-    #a52f20 100%
-  );
-  --hero-shadow: 0 24px 48px -24px rgb(10 3 2 / 0.7);
-  --theme-color: #4e2219;
+  --card-edge: rgb(255 247 230 / 0.07);
+  --hero-surface: linear-gradient(150deg, #4e2230 0%, #3a1520 100%);
+  --hero-text: #fff7e6;
+  --hero-soft: #e3cbb6;
+  --hero-chip: rgb(255 247 230 / 0.1);
+  --hero-chip-text: #fff7e6;
+  --wave-1: #f59e0b;
+  --wave-2: #d6452f;
+  --wave-3: #8f2a3a;
+  --wave-4: #6b1e3d;
+  --photo-ring: #5a2b33;
+  --chip: #48212a;
+  --chip-shadow: 0 1px 2px rgb(10 3 5 / 0.3), 0 8px 16px -10px rgb(10 3 5 / 0.6);
+  --page-glow:
+    radial-gradient(46rem 24rem at 100% -8%, rgb(214 69 47 / 0.3), transparent 64%),
+    radial-gradient(40rem 22rem at -6% -6%, rgb(107 30 61 / 0.55), transparent 62%);
+  --hero-shadow: 0 2px 4px rgb(10 3 5 / 0.3), 0 26px 50px -24px rgb(10 3 5 / 0.8);
+  --theme-color: #32141a;
 }

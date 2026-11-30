@@ -193,7 +193,7 @@ export function AddPill({
         onClick={() => onChange(1)}
         disabled={disabled || busy}
         aria-label={`Add ${name}`}
-        className={cn(shell, "cursor-pointer justify-center border border-border bg-card text-primary active:scale-95 disabled:cursor-not-allowed disabled:text-muted-foreground disabled:opacity-80 motion-safe:transition-transform")}
+        className={cn(shell, "cursor-pointer justify-center bg-card text-primary active:scale-95 disabled:cursor-not-allowed disabled:text-muted-foreground disabled:opacity-80 motion-safe:transition-transform")}
       >
         Add
       </button>

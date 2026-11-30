@@ -233,7 +233,7 @@ function Sidebar({
             {section.groups.map((g, i) => (
               <div key={g.label ?? i} className="mt-3 first:mt-1">
                 {g.label && (
-                  <p className="px-3 pb-1 text-[0.8125rem] font-semibold r text-muted-foreground ">
+                  <p className="px-3 pb-1 text-[0.8125rem] font-semibold text-muted-foreground ">
                     {g.label}
                   </p>
                 )}
