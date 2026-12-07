@@ -87,7 +87,10 @@ export function MallBrowser({
   popular = [],
   featured = NO_FEATURED,
   badges = {},
+  offers,
 }: {
+  /** Today's offers, shown under the restaurant list (each restaurant's row already names its best one). */
+  offers?: React.ReactNode;
   mallSlug: string;
   stores: PublicStoreCardOut[];
   popular?: PopularItemOut[];
@@ -185,7 +188,7 @@ export function MallBrowser({
   const shownPopular = popular.filter((p) => !vegOnly || p.product.diet === "veg");
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-5 sm:space-y-6">
       <div className="space-y-3">
         <div className="relative sm:max-w-xl">
           <Search className="pointer-events-none absolute top-1/2 left-4 size-4 -translate-y-1/2 text-lux-orange" aria-hidden="true" />
@@ -193,7 +196,7 @@ export function MallBrowser({
             ref={input}
             type="search"
             aria-label="Search restaurants and dishes"
-            placeholder="Search “biryani”, “dosa” or a restaurant"
+            placeholder="Search a dish or a restaurant"
             value={text}
             onChange={(e) => setText(e.target.value)}
             onFocus={() => {
@@ -337,7 +340,6 @@ export function MallBrowser({
                     storeName={it.store_name}
                     canOrder={it.accepting_orders}
                     quantity={quick.quantities[it.product.id] ?? 0}
-                    busy={quick.busy}
                     onOpen={onOpen}
                     onQuantity={setQuantity}
                   />
@@ -353,7 +355,7 @@ export function MallBrowser({
       {restaurants.length > 0 && (
         <section id="restaurants" aria-label="Restaurants" className="scroll-mt-20 space-y-4">
           <div className="flex items-center justify-between gap-3">
-            <SectionHeading>{filtered ? `Restaurants (${restaurants.length})` : `All ${restaurants.length} restaurants`}</SectionHeading>
+            <SectionHeading>{filtered ? `Restaurants (${restaurants.length})` : "Restaurants"}</SectionHeading>
             <label className="flex shrink-0 items-center gap-1.5 text-xs font-semibold text-lux-orange">
               <ArrowDownUp className="size-3.5" aria-hidden="true" />
               <span className="sr-only">Sort restaurants</span>
@@ -368,7 +370,7 @@ export function MallBrowser({
               </select>
             </label>
           </div>
-          <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="grid gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
             {restaurants.map((s, i) => (
               <li key={s.slug} className="motion-safe:animate-[rise-in_300ms_cubic-bezier(0.2,0,0.3,1)_both]" style={{ animationDelay: `${Math.min(i, 8) * 40}ms` }}>
                 <RestaurantCard mallSlug={mallSlug} store={s} priority={i < 2} featuredTag={featured.first && !!s.featured} badge={badges[s.slug]} />
@@ -377,6 +379,7 @@ export function MallBrowser({
           </ul>
         </section>
       )}
+      {!filtered && offers}
       {!filtered && shownPopular.length > 0 && <PopularRail mallSlug={mallSlug} items={shownPopular} />}
       {!searching && filtered && restaurants.length === 0 && (
         <div className="py-8 text-center">

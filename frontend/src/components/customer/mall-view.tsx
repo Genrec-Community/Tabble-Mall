@@ -53,40 +53,24 @@ export function MallView({
   const open = list.filter((s) => s.accepting_orders).length;
   const photo = list.find((s) => s.banner_url)?.banner_url;
   return (
-    <main className="mx-auto w-full max-w-6xl space-y-5 px-4 pt-5 pb-4">
+    <main className="mx-auto w-full max-w-6xl space-y-4 px-4 pt-3 pb-4 sm:space-y-5 sm:pt-5">
+      {/* A short welcome, so the search and the restaurants are on the first screen of a phone. */}
       <header className="hero rounded-3xl">
         <HeroWaves />
-        <div className="grid items-center gap-6 px-5 py-7 sm:grid-cols-[1fr_auto] sm:gap-10 sm:px-10 sm:py-10">
-          {photo && (
-            // eslint-disable-next-line @next/next/no-img-element -- a store's own banner from the CDN
-            <img
-              src={photo}
-              alt=""
-              className="photo-ring order-first mx-auto size-40 rounded-full object-cover sm:order-last sm:me-6 sm:size-56"
-            />
-          )}
-          <div className="text-center sm:text-left">
-            <p className="text-sm font-semibold text-brand-text">Order from every restaurant · pay once</p>
-            <h1 className="font-display mt-2 text-4xl leading-[1.05] font-bold sm:text-[3.25rem]">{mall.name}</h1>
-            <p className="hero-soft mt-3 text-base">
+        <div className="flex items-center gap-4 px-5 py-5 sm:gap-10 sm:px-10 sm:py-9">
+          <div className="min-w-0 flex-1">
+            <p className="text-[0.8125rem] font-semibold text-brand-text sm:text-sm">One cart · one payment</p>
+            <h1 className="font-display mt-1 text-[1.75rem] leading-[1.1] font-bold sm:mt-2 sm:text-[3.25rem] sm:leading-[1.05]">{mall.name}</h1>
+            <p className="hero-soft mt-1.5 text-sm sm:mt-3 sm:text-base">
               {mall.city ? `${mall.city} · ` : ""}
               {list.length} {list.length === 1 ? "restaurant" : "restaurants"}
               {list.length > 0 && `, ${open} taking orders now`}
             </p>
-            <ul className="mt-5 flex flex-wrap justify-center gap-2 text-xs font-semibold sm:justify-start">
-              <li className="hero-chip rounded-full px-3 py-1.5">One cart</li>
-              <li className="hero-chip rounded-full px-3 py-1.5">One payment</li>
-              <li className="hero-chip rounded-full px-3 py-1.5">No extra charges</li>
-            </ul>
-            {list.length > 0 && (
-              <a
-                href="#restaurants"
-                className="bg-action btn-motion shadow-gold mt-6 inline-flex min-h-12 items-center gap-2 rounded-full px-7 text-base font-semibold text-primary-foreground"
-              >
-                View restaurants <span aria-hidden="true">→</span>
-              </a>
-            )}
           </div>
+          {photo && (
+            // eslint-disable-next-line @next/next/no-img-element -- a store's own banner from the CDN
+            <img src={photo} alt="" className="photo-ring me-1 size-20 shrink-0 rounded-full object-cover sm:me-6 sm:size-52" />
+          )}
         </div>
       </header>
       {list.length === 0 ? (
@@ -95,8 +79,14 @@ export function MallView({
         </p>
       ) : (
         <>
-          {offers && <OffersStrip mallSlug={mall.slug} data={offers} />}
-          <MallBrowser mallSlug={mall.slug} stores={list} popular={popular} featured={featured} badges={badges} />
+          <MallBrowser
+            mallSlug={mall.slug}
+            stores={list}
+            popular={popular}
+            featured={featured}
+            badges={badges}
+            offers={offers && <OffersStrip mallSlug={mall.slug} data={offers} />}
+          />
         </>
       )}
     </main>

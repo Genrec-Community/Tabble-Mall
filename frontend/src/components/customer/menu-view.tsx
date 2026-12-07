@@ -130,7 +130,6 @@ export function MenuView({
       canOrder={store.accepting_orders}
       closedLabel="Closed for orders"
       quantity={quick.quantities[p.id] ?? 0}
-      busy={quick.busy}
       onOpen={onOpen}
       onQuantity={setQuantity}
     />

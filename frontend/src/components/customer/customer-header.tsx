@@ -1,17 +1,15 @@
 "use client";
 
-import { useQuery } from "@tanstack/react-query";
 import Link from "next/link";
 import { InstallButton } from "@/components/customer/pwa";
 import { BrandLockup } from "@/components/brand-logo";
 import { ThemeSwitch } from "@/components/theme-switch";
 import { usePathname, useRouter } from "next/navigation";
-import { ChevronLeft, ClipboardList, ShoppingBag } from "lucide-react";
+import { ChevronLeft, ClipboardList, ShoppingBag, UserRound } from "lucide-react";
+import { useCartSummary } from "@/components/customer/use-quick-add";
 import { useEffect, useSyncExternalStore } from "react";
 
 const noSubscribe = () => () => {};
-import { cartGetCart } from "@/lib/api";
-import { unwrap } from "@/lib/api-error";
 import { useCustomerSession } from "@/lib/auth/customer-session";
 import {
   canGoBack,
@@ -21,20 +19,7 @@ import {
   rememberMall,
 } from "@/lib/customer/nav";
 
-export function cartQueryKey(mallSlug: string) {
-  return ["cart", mallSlug] as const;
-}
-
-/** Cart for the signed-in customer; nothing is fetched for visitors who are not signed in. */
-export function useCart(mallSlug: string) {
-  const { status } = useCustomerSession();
-  return useQuery({
-    queryKey: cartQueryKey(mallSlug),
-    queryFn: async () =>
-      unwrap(await cartGetCart({ path: { mall_slug: mallSlug } })),
-    enabled: status === "authed" && mallSlug !== "",
-  });
-}
+export { cartQueryKey, useCart } from "@/lib/customer/use-cart";
 
 /**
  * Back: the browser's own back when the previous page was ours (so scroll position and the
@@ -54,7 +39,8 @@ export function BackButton({ fallback }: { fallback: string }) {
   );
 }
 
-/** The sticky glass bar over every customer page: back, home, my orders, cart and sign-in. */
+/** The sticky bar over every customer page: back, home and the look switch. On a wide screen it
+ * also carries my orders, account and cart; a phone has the tab bar at the bottom for those. */
 export function CustomerHeader({ mallSlug }: { mallSlug?: string }) {
   const pathname = usePathname();
   const { status } = useCustomerSession();
@@ -66,12 +52,7 @@ export function CustomerHeader({ mallSlug }: { mallSlug?: string }) {
   useEffect(() => notePageView(), [pathname]);
 
   const mall = mallSlug ?? remembered ?? "";
-  const cart = useCart(mall);
-  const count =
-    cart.data?.stores.reduce(
-      (n, s) => n + s.lines.reduce((m, l) => m + l.quantity, 0),
-      0,
-    ) ?? 0;
+  const { count } = useCartSummary(mall);
   const home = mall ? `/m/${mall}` : "/account/orders";
   const up = parentOf(pathname, mall || null);
 
@@ -89,29 +70,24 @@ export function CustomerHeader({ mallSlug }: { mallSlug?: string }) {
         <InstallButton />
         <ThemeSwitch className="px-2.5" />
         {status === "authed" ? (
-          <>
-            <Link
-              href="/account/orders"
-              className="flex min-h-11 items-center gap-1.5 rounded-full px-3 hover:bg-secondary"
-            >
+          // A phone has the tab bar for these; the header keeps them only on a wide screen.
+          <nav aria-label="Your account" className="hidden items-center lg:flex">
+            <Link href="/account/orders" className="flex min-h-11 items-center gap-1.5 rounded-full px-3 hover:bg-secondary">
               <ClipboardList className="size-4" aria-hidden="true" />
-              <span className="max-sm:sr-only">My orders</span>
+              My orders
+            </Link>
+            <Link href="/account" className="flex min-h-11 items-center gap-1.5 rounded-full px-3 hover:bg-secondary">
+              <UserRound className="size-4" aria-hidden="true" />
+              Account
             </Link>
             {mall && (
-              <Link
-                href={`/m/${mall}/cart`}
-                className="flex min-h-11 items-center gap-1.5 rounded-full px-3 hover:bg-secondary"
-              >
+              <Link href={`/m/${mall}/cart`} className="flex min-h-11 items-center gap-1.5 rounded-full px-3 hover:bg-secondary">
                 <ShoppingBag className="size-4" aria-hidden="true" />
                 Cart
-                {count > 0 && (
-                  <span className="rounded-full bg-gold px-1.5 text-xs font-semibold text-on-gold">
-                    {count}
-                  </span>
-                )}
+                {count > 0 && <span className="rounded-full bg-gold px-1.5 text-xs font-semibold text-on-gold">{count}</span>}
               </Link>
             )}
-          </>
+          </nav>
         ) : (
           status === "anon" && (
             <Link

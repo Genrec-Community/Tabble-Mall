@@ -30,7 +30,7 @@ import {
 } from "@/lib/api";
 import { ApiError, ensureOk, unwrap } from "@/lib/api-error";
 import { useCustomerSession } from "@/lib/auth/customer-session";
-import { formatPaise } from "@/lib/money";
+import { formatPrice } from "@/lib/money";
 import { usePayOrder } from "@/lib/payments/use-pay-order";
 
 const PROBLEMS = {
@@ -65,22 +65,38 @@ export function CartView({ mallSlug }: { mallSlug: string }) {
   const setCart = (next: CartOut) =>
     queryClient.setQueryData(cartQueryKey(mallSlug), next);
 
-  const update = useMutation({
-    mutationFn: async (v: { id: string; quantity?: number }) =>
-      unwrap(
-        await cartUpdateLine({
-          path: { mall_slug: mallSlug, line_id: v.id },
-          body: { quantity: v.quantity },
-        }),
-      ),
-    onSuccess: setCart,
-    onError: (err) =>
-      toast.error(
-        err instanceof ApiError
-          ? (err.detail ?? err.title)
-          : "Could not update the cart.",
-      ),
-  });
+  // A line's − / + moves at once; the last number tapped is saved a moment later, one request at
+  // a time, so fast taps are never dropped and answers cannot land out of order.
+  const [draft, setDraft] = useState<Record<string, number>>({});
+  const timers = useRef(new Map<string, ReturnType<typeof setTimeout>>());
+  const queue = useRef<Promise<unknown>>(Promise.resolve());
+  const forget = (id: string, sent: number) =>
+    setDraft((d) => {
+      if (d[id] !== sent) return d; // tapped again meanwhile: that number is still on its way
+      const rest = { ...d };
+      delete rest[id];
+      return rest;
+    });
+  const setLineQuantity = (id: string, quantity: number) => {
+    setDraft((d) => ({ ...d, [id]: quantity }));
+    clearTimeout(timers.current.get(id));
+    timers.current.set(
+      id,
+      setTimeout(() => {
+        timers.current.delete(id);
+        queue.current = queue.current.then(async () => {
+          try {
+            setCart(unwrap(await cartUpdateLine({ path: { mall_slug: mallSlug, line_id: id }, body: { quantity } })));
+          } catch (err) {
+            toast.error(err instanceof ApiError ? (err.detail ?? err.title) : "Could not update the cart.");
+            void queryClient.invalidateQueries({ queryKey: cartQueryKey(mallSlug) });
+          }
+          forget(id, quantity);
+        });
+      }, 300),
+    );
+  };
+  const saving = Object.keys(draft).length > 0;
 
   const clear = useMutation({
     mutationFn: async () =>
@@ -139,8 +155,9 @@ export function CartView({ mallSlug }: { mallSlug: string }) {
     );
   }
   const needsPhone = !!me && !me.has_phone;
+  const shown = (l: CartLineOut) => draft[l.id] ?? l.quantity;
   const count = data.stores.reduce(
-    (n, s) => n + s.lines.reduce((m, l) => m + l.quantity, 0),
+    (n, s) => n + s.lines.reduce((m, l) => m + shown(l), 0),
     0,
   );
 
@@ -166,9 +183,8 @@ export function CartView({ mallSlug }: { mallSlug: string }) {
         <h1 className="font-display text-3xl font-semibold">Your cart</h1>
         <p className="text-sm text-muted-foreground">
           {count} {count === 1 ? "item" : "items"} from {data.stores.length}{" "}
-          {data.stores.length === 1 ? "store" : "stores"}. You pay once, then
-          collect each store&apos;s part at its counter with its own 4-digit
-          code.
+          {data.stores.length === 1 ? "restaurant" : "restaurants"}. You pay once, then
+          collect at each counter with one 4-digit code.
         </p>
       </header>
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-start">
@@ -202,27 +218,27 @@ export function CartView({ mallSlug }: { mallSlug: string }) {
                 </p>
               )}
               <ul className="divide-y divide-border">
-                {store.lines.map((line) => (
-                  <LineRow
-                    key={line.id}
-                    line={line}
-                    busy={update.isPending}
-                    onQuantity={(quantity) =>
-                      update.mutate({ id: line.id, quantity })
-                    }
-                  />
-                ))}
+                {store.lines
+                  .filter((line) => shown(line) > 0)
+                  .map((line) => (
+                    <LineRow
+                      key={line.id}
+                      line={line}
+                      quantity={shown(line)}
+                      onQuantity={(quantity) => setLineQuantity(line.id, quantity)}
+                    />
+                  ))}
               </ul>
               <p className="flex justify-between border-t border-border pt-2 text-sm">
                 <span className="text-muted-foreground">Subtotal</span>
                 <span className="font-semibold">
-                  {formatPaise(store.subtotal_paise)}
+                  {formatPrice(store.subtotal_paise)}
                 </span>
               </p>
               {(store.discounts ?? []).map((d) => (
                 <p key={`${d.kind}-${d.name}`} className="flex justify-between text-sm text-status-ready">
                   <span>{d.kind === "combo" ? "Combo" : "Offer"}: {d.name}</span>
-                  <span>−{formatPaise(d.amount_paise)}</span>
+                  <span>−{formatPrice(d.amount_paise)}</span>
                 </p>
               ))}
             </section>
@@ -256,17 +272,17 @@ export function CartView({ mallSlug }: { mallSlug: string }) {
                   className="flex justify-between text-muted-foreground"
                 >
                   <span>{s.store_name}</span>
-                  <span>{formatPaise(s.subtotal_paise)}</span>
+                  <span>{formatPrice(s.subtotal_paise)}</span>
                 </p>
               ))}
             <p className="flex justify-between text-muted-foreground">
               <span>Item total</span>
-              <span>{formatPaise(data.items_total_paise ?? data.total_paise)}</span>
+              <span>{formatPrice(data.items_total_paise ?? data.total_paise)}</span>
             </p>
             {!!data.discount_paise && (
               <p className="flex justify-between font-semibold text-status-ready">
                 <span>Offers and combos</span>
-                <span>−{formatPaise(data.discount_paise)}</span>
+                <span>−{formatPrice(data.discount_paise)}</span>
               </p>
             )}
             <p className="flex justify-between text-muted-foreground">
@@ -278,7 +294,7 @@ export function CartView({ mallSlug }: { mallSlug: string }) {
             <p className="flex justify-between border-t border-border pt-2 text-lg font-semibold">
               <span>To pay</span>
               <span className="text-lux-orange">
-                {formatPaise(data.total_paise)}
+                {formatPrice(data.total_paise)}
               </span>
             </p>
             <p className="text-xs text-muted-foreground">
@@ -321,6 +337,7 @@ export function CartView({ mallSlug }: { mallSlug: string }) {
               disabled={
                 !data.can_checkout ||
                 needsPhone ||
+                saving ||
                 checkout.isPending ||
                 pay.isPending
               }
@@ -331,10 +348,12 @@ export function CartView({ mallSlug }: { mallSlug: string }) {
             >
               {checkout.isPending || pay.isPending
                 ? "Placing your order…"
-                : `Place order and pay · ${formatPaise(data.total_paise)}`}
+                : saving
+                  ? "Updating your cart…"
+                  : `Place order and pay · ${formatPrice(data.total_paise)}`}
             </Button>
             <p className="mt-1.5 flex items-center justify-center gap-1 text-[0.8125rem] text-muted-foreground">
-              <Lock className="size-3" aria-hidden="true" /> Secure payment. Your codes appear as soon as it&apos;s paid.
+              <Lock className="size-3" aria-hidden="true" /> Secure payment. Your pickup code appears as soon as it&apos;s paid.
             </p>
           </div>
         </aside>
@@ -345,11 +364,12 @@ export function CartView({ mallSlug }: { mallSlug: string }) {
 
 function LineRow({
   line,
-  busy,
+  quantity,
   onQuantity,
 }: {
   line: CartLineOut;
-  busy: boolean;
+  /** What to show: the saved quantity, or the one just tapped and on its way. */
+  quantity: number;
   onQuantity: (q: number) => void;
 }) {
   return (
@@ -371,13 +391,12 @@ function LineRow({
           <p className="text-xs text-destructive">{PROBLEMS[line.problem]}</p>
         )}
         <p className="text-xs text-lux-orange">
-          {formatPaise(line.line_total_paise)}
+          {formatPrice(quantity === line.quantity ? line.line_total_paise : line.unit_price_paise * quantity)}
         </p>
       </div>
       <QuickAdd
         name={line.product_name}
-        quantity={line.quantity}
-        busy={busy}
+        quantity={quantity}
         disabled={!!line.problem}
         onChange={onQuantity}
       />

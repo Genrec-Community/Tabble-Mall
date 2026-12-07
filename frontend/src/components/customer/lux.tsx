@@ -9,6 +9,7 @@
 import { CakeSlice, CupSoda, Drumstick, Leaf, Minus, Plus, Sandwich, Soup, UtensilsCrossed } from "lucide-react";
 import { useEffect } from "react";
 import { useApplyThemeMode } from "@/components/theme-switch";
+import { MAX_QUANTITY } from "@/lib/customer/quick-cart";
 import { cn } from "@/lib/utils";
 
 /** Puts the lux tokens on <html> while a customer page is mounted, so dialogs and toasts (which
@@ -27,8 +28,7 @@ export function LuxTheme() {
 /** The brand pill for the forward action. Layered onto the stock Button at the call site. */
 export const LUX_PRIMARY = "lux-gradient rounded-full font-semibold hover:brightness-110 active:scale-[0.98]";
 
-/** The most a customer can order of one line (the server enforces it too). */
-export const MAX_QUANTITY = 20;
+export { MAX_QUANTITY };
 
 export type Diet = "veg" | "nonveg" | "egg";
 

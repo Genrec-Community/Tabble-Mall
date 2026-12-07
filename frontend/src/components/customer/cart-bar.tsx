@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ShoppingBag } from "lucide-react";
-import { useCart } from "@/components/customer/customer-header";
+import { useCartSummary } from "@/components/customer/use-quick-add";
 import { formatPrice } from "@/lib/money";
 
 /**
@@ -14,16 +14,13 @@ import { formatPrice } from "@/lib/money";
  */
 export function CartBar({ mallSlug }: { mallSlug: string }) {
   const pathname = usePathname();
-  const cart = useCart(mallSlug);
-  const data = cart.data;
-  const count = data?.stores.reduce((n, s) => n + s.lines.reduce((m, l) => m + l.quantity, 0), 0) ?? 0;
-  if (count === 0 || !data || pathname.endsWith("/cart")) return null;
-  const stores = data.stores.length;
+  const { count, totalPaise, stores } = useCartSummary(mallSlug);
+  if (count === 0 || pathname.endsWith("/cart")) return null;
   return (
     <div key={count} className="pointer-events-none motion-safe:animate-[pop_350ms_ease-out]">
       <Link
         href={`/m/${mallSlug}/cart`}
-        aria-label={`View cart, ${count} ${count === 1 ? "item" : "items"}, ${formatPrice(data.total_paise)}`}
+        aria-label={`View cart, ${count} ${count === 1 ? "item" : "items"}, ${formatPrice(totalPaise)}`}
         className="lux-gradient pointer-events-auto mx-auto flex min-h-[3.75rem] max-w-md items-center justify-between gap-3 rounded-2xl px-4 transition hover:brightness-110 active:scale-[0.98]"
       >
         <span className="flex min-w-0 flex-col leading-tight">
@@ -32,7 +29,7 @@ export function CartBar({ mallSlug }: { mallSlug: string }) {
             {stores > 1 ? ` · ${stores} restaurants` : ""}
           </span>
           <span className="text-base font-semibold tabular-nums">
-            {formatPrice(data.total_paise)}
+            {formatPrice(totalPaise)}
             <span className="ms-1.5 text-xs font-semibold opacity-90">· no extra charges</span>
           </span>
         </span>

@@ -44,7 +44,6 @@ export function GoesWellWith({ mallSlug, cart }: { mallSlug: string; cart: CartO
               storeName={it.store_name}
               canOrder={it.accepting_orders}
               quantity={quick.quantities[it.product.id] ?? 0}
-              busy={quick.busy}
               onOpen={() => setOpen(it)}
               onQuantity={quick.setQuantity}
             />

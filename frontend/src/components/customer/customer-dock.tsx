@@ -2,10 +2,10 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ChefHat, Home, ReceiptText, Search, ShoppingBag } from "lucide-react";
+import { ChefHat, Home, ReceiptText, ShoppingBag, UserRound } from "lucide-react";
 import { useSyncExternalStore } from "react";
 import { CartBar } from "@/components/customer/cart-bar";
-import { useCart } from "@/components/customer/customer-header";
+import { useCartSummary } from "@/components/customer/use-quick-add";
 import { useCustomerSession } from "@/lib/auth/customer-session";
 import { lastMall } from "@/lib/customer/nav";
 import { activeStoreOrders, progressOf, readyAt, STATUS_WORDS, useMyOrders } from "@/lib/customer/use-my-orders";
@@ -30,8 +30,11 @@ export function CustomerDock({ mallSlug }: { mallSlug?: string }) {
           <LiveOrderPill />
           {mall && <CartBar mallSlug={mall} />}
         </div>
-        <BottomNav mall={mall} />
-        <div className="pb-inset pointer-events-auto bg-card lg:hidden" />
+        {/* One block, so the stack's gap can't open a see-through strip under the tab bar. */}
+        <div>
+          <BottomNav mall={mall} />
+          <div className="pb-inset pointer-events-auto bg-card lg:hidden" />
+        </div>
       </div>
     </>
   );
@@ -78,12 +81,10 @@ function LiveOrderPill() {
 function BottomNav({ mall }: { mall: string }) {
   const pathname = usePathname();
   const { status } = useCustomerSession();
-  const cart = useCart(mall);
-  const count = cart.data?.stores.reduce((n, s) => n + s.lines.reduce((m, l) => m + l.quantity, 0), 0) ?? 0;
+  const { count } = useCartSummary(mall);
   const home = mall ? `/m/${mall}` : "/account/orders";
   const tabs = [
     { href: home, label: "Home", icon: Home, on: pathname === home || pathname.startsWith(`${home}/s/`) },
-    { href: mall ? `/m/${mall}?search=1` : home, label: "Search", icon: Search, on: false },
     {
       href: status === "authed" ? "/account/orders" : `/account/login?next=${encodeURIComponent("/account/orders")}`,
       label: "Orders",
@@ -91,6 +92,9 @@ function BottomNav({ mall }: { mall: string }) {
       on: pathname.startsWith("/account/orders"),
     },
     { href: mall ? `/m/${mall}/cart` : home, label: "Cart", icon: ShoppingBag, on: pathname.endsWith("/cart"), badge: count },
+    status === "authed"
+      ? { href: "/account", label: "Account", icon: UserRound, on: pathname === "/account" }
+      : { href: `/account/login?next=${encodeURIComponent(pathname.startsWith("/account") ? home : pathname)}`, label: "Sign in", icon: UserRound, on: pathname === "/account/login" },
   ];
   return (
     <nav aria-label="Main" className="pointer-events-auto border-t border-border bg-card lg:hidden">

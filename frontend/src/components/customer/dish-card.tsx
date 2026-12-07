@@ -23,7 +23,6 @@ export const DishCard = memo(function DishCard({
   closedLabel = "Store not taking orders",
   storeName,
   quantity,
-  busy,
   onOpen,
   onQuantity,
   layout = "row",
@@ -42,7 +41,6 @@ export const DishCard = memo(function DishCard({
    * button's label ("Add Cheese Burger from Burger Hub"). */
   storeName?: string;
   quantity: number;
-  busy: boolean;
   onOpen: (product: PublicProductOut) => void;
   onQuantity: (product: PublicProductOut, next: number) => void;
 }) {
@@ -57,7 +55,8 @@ export const DishCard = memo(function DishCard({
         : null;
   const choice = needsChoice(product);
   const addName = storeName ? `${product.name} from ${storeName}` : product.name;
-  const onAdd = (next: number) => (choice ? onOpen(product) : onQuantity(product, next));
+  // A dish with choices asks for them on every add; taking one off needs no sheet.
+  const onAdd = (next: number) => (choice && next > quantity ? onOpen(product) : onQuantity(product, next));
   if (layout === "row") {
     return (
       <div className="relative flex w-full gap-4 py-5">
@@ -82,14 +81,14 @@ export const DishCard = memo(function DishCard({
           )}
           {veil && <span className="mt-1 text-xs font-semibold text-destructive">{veil}</span>}
         </button>
-        <div className="relative w-[7.5rem] shrink-0 pb-4">
+        <div className={cn("relative w-[7.5rem] shrink-0", choice ? "pb-10" : "pb-4")}>
           <button type="button" onClick={() => onOpen(product)} tabIndex={-1} aria-hidden="true" className="block w-full cursor-pointer">
             <DishImage name={product.name} imageUrl={product.image_url} hint={hint} className={cn("rounded-2xl", blocked && "grayscale-[60%]")} />
           </button>
-          <div className="absolute inset-x-0 bottom-0 flex justify-center">
-            <AddPill name={addName} quantity={choice ? 0 : quantity} busy={busy} disabled={blocked} onChange={onAdd} />
+          <div className={cn("absolute inset-x-0 flex justify-center", choice ? "bottom-6" : "bottom-0")}>
+            <AddPill name={addName} quantity={quantity} disabled={blocked} onChange={onAdd} />
           </div>
-          {choice && <span className="absolute inset-x-0 -bottom-5 text-center text-[0.8125rem] text-muted-foreground">Customisable</span>}
+          {choice && <span className="absolute inset-x-0 bottom-0 text-center text-[0.8125rem] text-muted-foreground">Customisable</span>}
         </div>
       </div>
     );
@@ -150,7 +149,7 @@ export const DishCard = memo(function DishCard({
             </span>
           )}
         </span>
-        <QuickAdd name={addName} quantity={choice ? 0 : quantity} busy={busy} disabled={blocked} onChange={onAdd} />
+        <QuickAdd name={addName} quantity={quantity} disabled={blocked} onChange={onAdd} />
       </div>
     </div>
   );
