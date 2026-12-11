@@ -57,14 +57,14 @@ function Form({ storeId, initial, scope, purge }: { storeId: string; initial: Se
     <form onSubmit={submit} className="max-w-3xl space-y-5">
       <PageHeader title="Store settings" description="How and when your store takes orders, what prints, and how your menu page looks." />
 
-      <fieldset className="relative rounded-xl border bg-card p-5 pt-14 shadow-sm space-y-2" disabled={!canOperate}>
+      <fieldset className="relative surface rounded-2xl p-5 pt-14 space-y-2" disabled={!canOperate}>
         <legend className="absolute top-5 left-5 font-semibold">Taking orders</legend>
         <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={s.is_open} onChange={(e) => setS({ ...s, is_open: e.target.checked })} /> Store is open</label>
         <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={s.is_paused} onChange={(e) => setS({ ...s, is_paused: e.target.checked })} /> Pause new orders (we&apos;re too busy right now)</label>
         <p className="text-sm text-muted-foreground">Right now customers {s.accepting_orders ? "can" : "cannot"} place orders.</p>
       </fieldset>
 
-      <fieldset className="relative rounded-xl border bg-card p-5 pt-14 shadow-sm space-y-3" disabled={!canProfile}>
+      <fieldset className="relative surface rounded-2xl p-5 pt-14 space-y-3" disabled={!canProfile}>
         <legend className="absolute top-5 left-5 font-semibold">Opening hours</legend>
         <p className="text-xs text-muted-foreground">Leave empty to be open whenever the switch above is on. A window like 18:00–02:00 runs past midnight.</p>
         {s.hours.map((h, i) => (
@@ -82,7 +82,7 @@ function Form({ storeId, initial, scope, purge }: { storeId: string; initial: Se
         <Button type="button" size="sm" variant="outline" onClick={() => setS({ ...s, hours: [...s.hours, { days: [0, 1, 2, 3, 4, 5, 6], open: "09:00", close: "22:00" }] })}>Add hours</Button>
       </fieldset>
 
-      <fieldset className="relative rounded-xl border bg-card p-5 pt-14 shadow-sm space-y-2" disabled={!canProfile}>
+      <fieldset className="relative surface rounded-2xl p-5 pt-14 space-y-2" disabled={!canProfile}>
         <legend className="absolute top-5 left-5 font-semibold">What you serve (up to 5)</legend>
         <div className="flex flex-wrap gap-3">
           {Object.entries(FOOD_TYPE_LABELS).map(([key, label]) => (
@@ -91,13 +91,13 @@ function Form({ storeId, initial, scope, purge }: { storeId: string; initial: Se
         </div>
       </fieldset>
 
-      <fieldset className="relative rounded-xl border bg-card p-5 pt-14 shadow-sm grid gap-4 sm:grid-cols-2" disabled={!canProfile}>
+      <fieldset className="relative surface rounded-2xl p-5 pt-14 grid gap-4 sm:grid-cols-2" disabled={!canProfile}>
         <legend className="absolute top-5 left-5 font-semibold">Tax details (printed on bills)</legend>
         <div className="space-y-2"><Label htmlFor="gstin">GSTIN</Label><Input id="gstin" maxLength={15} value={s.gstin ?? ""} onChange={(e) => setS({ ...s, gstin: e.target.value.toUpperCase() })} /></div>
         <div className="space-y-2"><Label htmlFor="fssai">FSSAI licence no.</Label><Input id="fssai" maxLength={20} value={s.fssai ?? ""} onChange={(e) => setS({ ...s, fssai: e.target.value })} /></div>
       </fieldset>
 
-      <fieldset className="relative rounded-xl border bg-card p-5 pt-14 shadow-sm grid gap-4 sm:grid-cols-2" disabled={!canTheme}>
+      <fieldset className="relative surface rounded-2xl p-5 pt-14 grid gap-4 sm:grid-cols-2" disabled={!canTheme}>
         <legend className="absolute top-5 left-5 font-semibold">Look of your menu page</legend>
         <div className="space-y-2"><Label htmlFor="primary">Main colour</Label><Input id="primary" type="color" value={s.theme.primary} onChange={(e) => setS({ ...s, theme: { ...s.theme, primary: e.target.value } })} /></div>
         <div className="space-y-2"><Label htmlFor="accent">Accent colour</Label><Input id="accent" type="color" value={s.theme.accent} onChange={(e) => setS({ ...s, theme: { ...s.theme, accent: e.target.value } })} /></div>
@@ -111,7 +111,7 @@ function Form({ storeId, initial, scope, purge }: { storeId: string; initial: Se
           </NativeSelect></div>
       </fieldset>
 
-      <fieldset className="relative rounded-xl border bg-card p-5 pt-14 shadow-sm space-y-3" disabled={!canProfile}>
+      <fieldset className="relative surface rounded-2xl p-5 pt-14 space-y-3" disabled={!canProfile}>
         <legend className="absolute top-5 left-5 font-semibold">Automatic printing</legend>
         <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={s.auto_print} onChange={(e) => setS({ ...s, auto_print: e.target.checked })} /> Print automatically</label>
         <div className="grid gap-4 sm:grid-cols-2">
@@ -127,8 +127,8 @@ function Form({ storeId, initial, scope, purge }: { storeId: string; initial: Se
       </fieldset>
 
       {(canOperate || canProfile || canTheme) && (
-        <div className="sticky bottom-0 -mx-1 flex justify-end border-t bg-background/90 px-1 py-3 backdrop-blur">
-          <Button type="submit" size="lg" disabled={save.isPending}>Save settings</Button>
+        <div className="pointer-events-none sticky bottom-4 z-10 flex justify-end">
+          <Button type="submit" size="lg" className="pointer-events-auto h-11 rounded-full px-6 shadow-lg" disabled={save.isPending}>Save settings</Button>
         </div>
       )}
     </form>

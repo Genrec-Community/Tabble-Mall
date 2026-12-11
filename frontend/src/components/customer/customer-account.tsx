@@ -1,6 +1,8 @@
 "use client";
 
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { ChevronRight, LogOut, ReceiptText, UserRound } from "lucide-react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState, type FormEvent } from "react";
 import { toast } from "sonner";
@@ -25,11 +27,19 @@ export function CustomerAccount() {
   if (status !== "authed" || !me) return <p className="p-6 text-muted-foreground">Loading…</p>;
 
   return (
-    <main className="mx-auto max-w-md space-y-6 p-4">
-      <h1 className="text-xl font-semibold">Your account</h1>
+    <main className="mx-auto w-full max-w-md space-y-4 px-4 pt-4 pb-16">
+      <h1 className="font-display text-3xl font-semibold">Your account</h1>
 
       {me.has_phone ? (
-        <p className="text-sm">Mobile number: <span className="font-mono">{me.phone_masked}</span></p>
+        <div className="lux-card flex items-center gap-4 rounded-3xl p-4">
+          <span className="bg-action font-display flex size-14 shrink-0 items-center justify-center rounded-full text-xl font-semibold text-primary-foreground shadow-gold" aria-hidden>
+            {(me.name?.trim()?.[0] ?? "").toUpperCase() || <UserRound className="size-6" />}
+          </span>
+          <div className="min-w-0">
+            <p className="truncate font-semibold">{me.name?.trim() || "Welcome"}</p>
+            <p className="text-sm text-muted-foreground">Mobile number: <span className="num">{me.phone_masked}</span></p>
+          </div>
+        </div>
       ) : (
         <Card>
           <CardHeader>
@@ -46,13 +56,21 @@ export function CustomerAccount() {
 
       {me.has_phone && <WhatsAppToggle />}
 
+      <Link href="/account/orders" className="lux-card lift flex min-h-14 items-center gap-3 rounded-3xl px-4 py-3 font-semibold">
+        <span className="flex size-10 items-center justify-center rounded-full bg-brand-tint text-brand-text"><ReceiptText className="size-5" aria-hidden /></span>
+        <span className="flex-1">What you ordered and pickup codes</span>
+        <ChevronRight className="size-5 text-muted-foreground" aria-hidden />
+      </Link>
+
       <Button
         variant="outline"
+        className="h-11 w-full rounded-full"
         onClick={async () => {
           await logout();
           router.push("/account/login");
         }}
       >
+        <LogOut aria-hidden />
         Sign out
       </Button>
     </main>
@@ -83,16 +101,17 @@ function ProfileForm({ me }: { me: CustomerMe }) {
   }
 
   return (
-    <form onSubmit={submit} className="space-y-4">
+    <form onSubmit={submit} className="lux-card space-y-4 rounded-3xl p-5">
+      <h2 className="font-display text-lg font-semibold">Your details</h2>
       <div className="space-y-2">
         <Label htmlFor="profile-name">Name</Label>
-        <Input id="profile-name" value={name} onChange={(e) => setName(e.target.value)} />
+        <Input id="profile-name" className="h-11" value={name} onChange={(e) => setName(e.target.value)} />
       </div>
       <div className="space-y-2">
         <Label htmlFor="profile-email">Email</Label>
-        <Input id="profile-email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} />
+        <Input id="profile-email" type="email" className="h-11" value={email} onChange={(e) => setEmail(e.target.value)} />
       </div>
-      <Button type="submit" disabled={busy}>Save</Button>
+      <Button type="submit" className="h-11 w-full rounded-full" disabled={busy}>Save</Button>
     </form>
   );
 }
@@ -113,7 +132,7 @@ function WhatsAppToggle() {
   });
   if (!config.data?.whatsapp_available || !prefs.data) return null;
   return (
-    <label className="flex items-center justify-between gap-4 rounded-lg border p-4">
+    <label className="lux-card flex items-center justify-between gap-4 rounded-3xl p-4">
       <span>
         <span className="block font-medium">WhatsApp updates</span>
         <span className="block text-sm text-muted-foreground">Order confirmed, ready to collect and your receipt, on WhatsApp.</span>

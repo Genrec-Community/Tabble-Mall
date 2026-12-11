@@ -132,7 +132,7 @@ function Frame({ label, nav, children }: { label: string; nav: NavItem[]; childr
             <div className="fixed inset-0 z-40 lg:hidden" role="dialog" aria-modal="true" aria-label="Menu">
               <button
                 type="button"
-                className="absolute inset-0 bg-black/45 animate-[fade-in_150ms_ease-out]"
+                className="absolute inset-0 bg-scrim animate-[fade-in_150ms_ease-out]"
                 aria-label="Close menu"
                 onClick={() => setOpen(false)}
               />

@@ -199,7 +199,7 @@ export function AddPill({
       </button>
     );
   }
-  const step = "flex h-full w-10 cursor-pointer items-center justify-center rounded-xl active:bg-black/10 disabled:cursor-not-allowed disabled:opacity-50";
+  const step = "flex h-full w-10 cursor-pointer items-center justify-center rounded-xl active:bg-foreground/10 disabled:cursor-not-allowed disabled:opacity-50";
   return (
     <div role="group" aria-label={`${name} quantity`} className={cn(shell, "justify-between bg-primary text-primary-foreground")}>
       <button type="button" onClick={() => onChange(quantity - 1)} disabled={busy} aria-label={quantity === 1 ? `Remove ${name}` : `One fewer ${name}`} className={step}>

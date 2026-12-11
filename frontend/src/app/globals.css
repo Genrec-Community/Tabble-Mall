@@ -279,6 +279,28 @@ html.lux body {
     border: 1px solid transparent;
     box-shadow: var(--chip-shadow);
   }
+  /* Quiet buttons: a filled step off the card with the chip's soft shadow, never an outline. */
+  .btn-quiet {
+    background-color: var(--quiet);
+    box-shadow: var(--chip-shadow);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .btn-quiet:hover:not(:disabled) {
+      background-color: var(--quiet-hover);
+    }
+  }
+  .shadow-float {
+    box-shadow: var(--float-shadow);
+  }
+  .shadow-bar {
+    box-shadow: var(--bar-shadow);
+  }
+  .focus-halo:focus {
+    box-shadow: var(--focus-halo);
+  }
+  .bg-scrim {
+    background-color: var(--scrim);
+  }
   /* The rim round the hero's dish photo. */
   .photo-ring {
     box-shadow:

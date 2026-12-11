@@ -3,19 +3,26 @@
 import { useQuery } from "@tanstack/react-query";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect } from "react";
-import { Skeleton } from "@/components/customer/lux";
+import { ReceiptText } from "lucide-react";
+import { useEffect, useSyncExternalStore } from "react";
+import { LUX_PRIMARY, Skeleton } from "@/components/customer/lux";
 import { Badge } from "@/components/ui/badge";
 import { ordersListMyOrders } from "@/lib/api";
 import { unwrap } from "@/lib/api-error";
 import { useCustomerSession } from "@/lib/auth/customer-session";
 import { useLiveOrders } from "@/lib/live";
+import { lastMall } from "@/lib/customer/nav";
 import { formatPaise } from "@/lib/money";
 import { CUSTOMER_STATUS } from "@/lib/order-status";
+import { cn } from "@/lib/utils";
+
+const noSubscribe = () => () => {};
 
 export function OrdersList() {
   const router = useRouter();
   const { status } = useCustomerSession();
+  const mall = useSyncExternalStore(noSubscribe, lastMall, () => null);
+  const home = mall ? `/m/${mall}` : null;
   useEffect(() => {
     if (status === "anon")
       router.replace("/account/login?next=/account/orders");
@@ -49,9 +56,20 @@ export function OrdersList() {
     <main className="mx-auto w-full max-w-2xl space-y-4 px-4 pt-4 pb-16">
       <h1 className="font-display text-3xl font-semibold">My orders</h1>
       {items.length === 0 && (
-        <p className="text-muted-foreground">
-          You haven&apos;t ordered anything yet.
-        </p>
+        <div className="lux-card flex flex-col items-center gap-3 rounded-3xl px-6 py-12 text-center">
+          <span className="flex size-14 items-center justify-center rounded-full bg-brand-tint text-brand-text">
+            <ReceiptText className="size-7" aria-hidden />
+          </span>
+          <p className="font-display text-xl font-semibold">No orders yet</p>
+          <p className="max-w-xs text-sm text-muted-foreground">
+            When you order, your pickup code and live progress show up here.
+          </p>
+          {home && (
+            <Link href={home} className={cn(LUX_PRIMARY, "mt-1 inline-flex min-h-12 items-center px-6 text-sm")}>
+              See the restaurants
+            </Link>
+          )}
+        </div>
       )}
       <ul className="space-y-3">
         {items.map((o) => (

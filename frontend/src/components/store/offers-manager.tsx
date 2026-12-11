@@ -104,16 +104,16 @@ export function OffersManager() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="font-display text-[1.75rem] leading-tight font-semibold tracking-tight">Offers and coupons</h1>
+        <h1 className="font-display text-[1.875rem] leading-tight font-semibold tracking-tight">Offers and coupons</h1>
         <p className="text-sm text-muted-foreground">
           A discount comes out of your share of the order. Without a code it applies by itself; with a code it is a coupon customers type in. Only the best one applies per order.
         </p>
       </div>
 
       <ul className="space-y-2" aria-label="Your offers">
-        {offers.data?.length === 0 && <li className="rounded-xl border border-dashed px-4 py-8 text-center text-sm text-muted-foreground">No offers yet. Create your first one below.</li>}
+        {offers.data?.length === 0 && <li className="rounded-2xl bg-muted/50 px-4 py-8 text-center text-sm text-muted-foreground">No offers yet. Create your first one below.</li>}
         {offers.data?.map((o: OfferOut) => (
-          <li key={o.id} className="flex flex-wrap items-center gap-3 rounded-xl border bg-card p-4 shadow-sm">
+          <li key={o.id} className="flex flex-wrap items-center gap-3 surface rounded-2xl p-4">
             <span className="flex size-10 items-center justify-center rounded-lg bg-brand-tint text-brand-text" aria-hidden><TicketPercent className="size-5" /></span>
             <div className="min-w-0 flex-1">
               <p className="font-medium">{o.title}</p>
@@ -135,7 +135,7 @@ export function OffersManager() {
       </ul>
 
       {canWrite && (
-        <form onSubmit={submit} className="grid max-w-2xl gap-4 rounded-xl border bg-card p-5 shadow-sm sm:grid-cols-2" aria-label="New offer">
+        <form onSubmit={submit} className="grid max-w-2xl gap-4 surface rounded-2xl p-5 sm:grid-cols-2" aria-label="New offer">
           <h2 className="font-semibold sm:col-span-2">New offer</h2>
           <div className="space-y-1 sm:col-span-2">
             <Label htmlFor="offer-title">Name customers see</Label>

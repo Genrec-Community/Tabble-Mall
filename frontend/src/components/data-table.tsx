@@ -22,7 +22,7 @@ export function DataTable<T>({
   bare?: boolean;
 }) {
   return (
-    <div className={bare ? undefined : "overflow-hidden rounded-xl border bg-card shadow-sm"}>
+    <div className={bare ? undefined : "surface overflow-hidden rounded-2xl"}>
     <Table>
       <TableHeader>
         <TableRow className="bg-muted/50 hover:bg-muted/50">

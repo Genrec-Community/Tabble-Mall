@@ -109,7 +109,7 @@ export function MenuManager() {
         const rows = byCategory(g.id);
         if (rows.length === 0 && g.id === null) return null;
         return (
-          <div key={g.id ?? "none"} className="overflow-hidden rounded-xl border bg-card shadow-sm">
+          <div key={g.id ?? "none"} className="overflow-hidden surface rounded-2xl">
             <div className="flex items-center gap-2 border-b bg-muted/40 px-4 py-3">
               <h2 className="font-semibold">{g.name}</h2>
               <span className="num text-xs text-muted-foreground">{rows.length}</span>
