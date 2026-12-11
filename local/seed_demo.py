@@ -38,7 +38,7 @@ OWNER_ADMIN = "jaisamyukth@gmail.com"
 ORG_OWNER = "demo.owner"
 ORG_SLUG = "demo-foods"
 MALL_SLUG = "demo-mall"
-DEMO_VERSION = 4  # bump whenever demo_menu.py, the photos or the demo offers change
+DEMO_VERSION = 5  # bump whenever demo_menu.py, the photos, offers or sample orders change
 
 LOCAL = Path(__file__).resolve().parent
 ROOT = LOCAL.parent
@@ -386,6 +386,7 @@ def write_logins(secret: str | None, uri: str | None) -> None:
         "  the other restaurants' kitchens run on their own so you can watch an order go live.",
         "  Offers are running at four restaurants (try the coupon CHAI30 at Chai Kadai), and two",
         "  combos apply in the cart by themselves. Rate an order after pickup to see reviews.",
+        "  Sales reports, payouts and reviews already hold two weeks of sample orders.",
         "",
         "Staff sign-in:      http://localhost:8080/login",
         f"  {ORG_OWNER:<16} organization owner (all restaurants, malls and staff)",
@@ -439,6 +440,13 @@ def ensure_owner_admin() -> None:
     print(text)
 
 
+def seed_history() -> Any:
+    """The sample orders module. It imports this one, so it is loaded only when needed."""
+    import seed_history as module
+
+    return module
+
+
 def main() -> int:
     ensure_owner_admin()
     try:
@@ -446,6 +454,7 @@ def main() -> int:
     except Conflict:
         if installed_version() >= DEMO_VERSION:
             print("  the demo is already set up; logins are in demo-logins.txt")
+            seed_history().arrange()
             return 0
         print("  updating the demo restaurants, menus and photos...")
         try:
@@ -462,6 +471,7 @@ def main() -> int:
         except ApiFailed as exc:  # the old demo still works; try again on the next start
             print(f"  the update stopped part way ({exc}); it will be tried again next start.")
             return 0
+        seed_history().ensure(owner, mall_id)
         VERSION_FILE.write_text(f"{DEMO_VERSION}\n", encoding="utf-8")
         write_logins(None, None)
         return 0
@@ -489,6 +499,7 @@ def main() -> int:
         sync_demo(owner, mall["id"])
     except ApiFailed as exc:
         raise SystemExit(f"setting up the demo failed: {exc}") from exc
+    seed_history().ensure(login(ORG_OWNER, PASSWORD), mall["id"])
     VERSION_FILE.parent.mkdir(parents=True, exist_ok=True)
     VERSION_FILE.write_text(f"{DEMO_VERSION}\n", encoding="utf-8")
     write_logins(secret, uri)
