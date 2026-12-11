@@ -37,12 +37,12 @@ export function LoginForm() {
   }
 
   return (
-    <Card className="mx-auto mt-16 w-full max-w-sm">
-      <CardHeader>
-        <CardTitle>Staff sign in</CardTitle>
+    <Card className="w-full gap-5 border-0 bg-transparent py-0 shadow-none">
+      <CardHeader className="px-0">
+        <CardTitle className="text-2xl font-semibold tracking-tight">Staff sign in</CardTitle>
         <CardDescription>For platform, organization and store teams.</CardDescription>
       </CardHeader>
-      <CardContent>
+      <CardContent className="px-0">
         <form onSubmit={submit} className="space-y-4">
           <div className="space-y-2">
             <Label htmlFor="username">Username</Label>
@@ -58,7 +58,7 @@ export function LoginForm() {
               <Input id="totp" inputMode="numeric" autoComplete="one-time-code" maxLength={6} value={totp} onChange={(e) => setTotp(e.target.value)} autoFocus required />
             </div>
           )}
-          <Button type="submit" className="w-full" disabled={busy}>
+          <Button type="submit" size="lg" className="h-11 w-full" disabled={busy}>
             {busy ? "Signing in…" : "Sign in"}
           </Button>
         </form>

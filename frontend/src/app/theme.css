@@ -1,0 +1,240 @@
+/* ==========================================================================
+   MallT theme: the ONE place for colours, gradients, fonts, corner radius, shadows and the logo
+   colours. Change a value here and the whole site follows (customer pages and every dashboard).
+   Components never hold a raw colour; they use these tokens through Tailwind classes
+   (bg-primary, bg-action, text-muted-foreground, ...), wired up in globals.css.
+
+   Brand: Tabble identity board v3 (2026-11-30).
+     Spice Red      #D6452F  action, appetite
+     Saffron Orange #F59E0B  warmth, highlight
+     Espresso Brown #5B2E1F  text, depth
+     Cream          #FFF7E6  primary surface
+     Dark Cream     #F3E5D4  secondary surface
+     Grape Plum     #6B1E3D  depth in the dark cream look
+   Orange-to-red gradients carry the action: buttons, the active sidebar item, chart bars.
+   Two looks, switched by the sun/moon button (the `.theme-deep` class on <html>):
+     - Light: cream, welcoming and appetising (default)
+     - Dark cream: espresso and plum surfaces, cream text, saffron buttons
+   Numbers in comments are WCAG contrast ratios against the surface the colour sits on.
+   ========================================================================== */
+
+:root {
+  /* ---- Fonts (loaded in app/layout.tsx) ---- */
+  --typeface-sans:
+    var(--font-inter), ui-sans-serif, system-ui, sans-serif; /* body, interface */
+  --typeface-display:
+    var(--font-sora), var(--font-inter), ui-sans-serif, sans-serif; /* headings, logo */
+  --typeface-mono:
+    var(--font-jetbrains-mono), ui-monospace, monospace; /* order numbers, codes */
+
+  /* ---- Shape ---- */
+  --radius: 1rem;
+
+  /* ---- Brand ---- */
+  --brand: #d6452f; /* Spice Red */
+  --brand-2: #f59e0b; /* Saffron Orange */
+  --brand-glow: #f59e0b;
+  --ink: #5b2e1f;
+  /* The logo: an orange-to-red T with a fork stem, on a round disc */
+  --logo-from: #f59e0b;
+  --logo-to: #d6452f;
+  --logo-disc: #fff7e6;
+  --logo-ring: #f3e5d4;
+
+  /* ---- Light (cream) ---- */
+  color-scheme: light;
+  --background: #fff7e6; /* Cream */
+  --foreground: #3a1a10; /* espresso text, 14.8 */
+  --card: #fffdf9;
+  --card-foreground: #3a1a10;
+  --popover: #fffdf9;
+  --popover-foreground: #3a1a10;
+  --sidebar: #fffcf6;
+  --primary: #ce4424; /* solid fallback for the action gradient; white label 4.7 */
+  --primary-foreground: #ffffff;
+  /* Action gradient (buttons, cart bar): saffron-red to spice red. White labels sit mid-button,
+     where the colour is ~#CE4424 (4.7). */
+  --primary-gradient: linear-gradient(120deg, #e0562a, #bf341e);
+  --primary-shadow: rgb(214 69 47 / 0.4);
+  --secondary: #f3e5d4; /* Dark Cream: quiet buttons, chips */
+  --secondary-foreground: #3a1a10;
+  --muted: #f3e5d4;
+  --muted-foreground: #6b4a3a; /* 7.4 */
+  --accent: #f6e6cf;
+  --accent-foreground: #3a1a10;
+  --destructive: #b91c1c;
+  --border: #f2e4cd;
+  --input: #d9bfa0;
+  --ring: #d6452f;
+  /* Active sidebar item: a saffron-to-orange pill with dark text (8.1 / 5.2) */
+  --nav-active: #f59e0b;
+  --nav-active-gradient: linear-gradient(120deg, #f59e0b, #eb7a1f);
+  --nav-active-text: #2e1209;
+  --brand-tint: #fde6d2; /* soft wells behind icons and badges */
+  --brand-text: #c2361f; /* spice text on cream, 5.1 */
+  --price-text: #c2361f;
+  --tag: #b45309; /* saffron, darkened for text: "Bestseller" and earned labels, 4.9 */
+  --star: #f59e0b; /* rating stars (always next to the number) */
+
+  /* Food marks (FSSAI): shape differs too, never colour alone */
+  --food-veg: #3f7a2f;
+  --food-nonveg: #8a2a12;
+  --food-egg: #a16207;
+
+  /* Order status by urgency, always with a word or icon: new blue, preparing saffron, ready
+     green; red is kept for late. */
+  --status-new: #1d4ed8;
+  --status-new-fill: #2563eb;
+  --status-accepted: #6b4a3a;
+  --status-accepted-fill: #c9b3a3;
+  --status-preparing: #b45309;
+  --status-preparing-fill: #f59e0b;
+  --status-ready: #3f6a2f;
+  --status-ready-fill: #4d7c3a;
+  --status-late: #b91c1c;
+
+  /* Dashboard chart bars: saffron to spice red, as on the board */
+  --chart-1: #e8642a;
+  --chart-gradient: linear-gradient(to top, #d6452f, #f59e0b);
+
+  /* Customer extras */
+  --gold: var(--primary); /* legacy name for the add / cart / pay colour */
+  --gold-hover: #a82e1a;
+  --on-gold: #ffffff;
+  --plate-from: #fdf0dc; /* the tile for a dish with no photo yet */
+  --plate-to: #f3e1c8;
+  --plate-glow: rgb(214 69 47 / 0.1);
+  --plate-line: rgb(91 46 31 / 0.06);
+  --hairline: #ead5b8;
+
+  /* Depth: soft, layered, warm shadows (never a hard grey edge) */
+  --elev-sm:
+    0 1px 2px rgb(91 46 31 / 0.05), 0 2px 6px -2px rgb(91 46 31 / 0.06);
+  --elev-md:
+    0 2px 4px rgb(91 46 31 / 0.04), 0 12px 28px -12px rgb(91 46 31 / 0.2);
+  --elev-lg:
+    0 4px 8px rgb(91 46 31 / 0.05), 0 24px 48px -20px rgb(91 46 31 / 0.3);
+  --card-edge: rgb(91 46 31 / 0.05); /* card outlines: a whisper, the shadow does the work */
+
+  /* The hero (mall page, dashboard greeting), as on the board: a bright cream card, dark Sora
+     words, and saffron-to-spice waves flowing in from the corner as the accent. */
+  --hero-surface: linear-gradient(160deg, #fffdf8 0%, #fff1d6 100%);
+  --hero-text: #3a1a10;
+  --hero-soft: #6b4a3a;
+  --hero-chip: #ffffff;
+  --hero-chip-text: #5b2e1f;
+  --wave-1: #f59e0b; /* saffron */
+  --wave-2: #e2582a; /* between saffron and spice */
+  --wave-3: #d6452f; /* spice red */
+  --wave-4: #6b1e3d; /* grape plum */
+  --hero-shadow: 0 2px 4px rgb(91 46 31 / 0.04), 0 24px 48px -24px rgb(214 69 47 / 0.28);
+  --photo-ring: #ffffff; /* the rim round the hero's dish photo */
+
+  /* Chips, search and filters: filled, with a soft shadow instead of an outline */
+  --chip: #ffffff;
+  --chip-shadow: 0 1px 2px rgb(91 46 31 / 0.06), 0 6px 14px -8px rgb(91 46 31 / 0.22);
+
+  /* The board's flowing corner: a soft saffron and spice wash at the top right of every page */
+  --page-glow:
+    radial-gradient(46rem 22rem at 100% -6%, rgb(245 158 11 / 0.2), transparent 64%),
+    radial-gradient(30rem 16rem at 108% 4%, rgb(214 69 47 / 0.14), transparent 62%);
+
+  /* Motion */
+  /* Motion: quick in, quicker out; things answer the pointer, nothing moves on scroll */
+  --ease-soft: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --m-in: 150ms; /* hover in */
+  --m-out: 120ms; /* hover out */
+  --m-press: 90ms;
+  --m-image: 600ms; /* a photo easing up inside its frame */
+  --lift: translateY(-2px); /* a card you can open */
+  --photo-zoom: 1.03;
+  --button-hover: brightness(0.93); /* a button steps toward the ink, and up 1px */
+  --button-shadow: 0 8px 18px -8px var(--primary-shadow); /* the soft glow under a gradient button */
+
+  /* Type: size and tight tracking carry headings, not heavy weight */
+  --heading-weight: 600;
+  --heading-tracking: -0.022em;
+  --label-size: 0.8125rem; /* 13px: the smallest text anywhere */
+
+  /* Browser chrome colour on phones (lib/theme.ts THEME_COLOR must equal this) */
+  --theme-color: #fff7e6;
+}
+
+/* ---- Dark cream: espresso and plum surfaces, cream text, saffron buttons ---- */
+.theme-deep {
+  color-scheme: dark;
+  --ink: #2e1209;
+  --logo-disc: #2a0f16;
+  --logo-ring: #6b1e3d;
+  --background: #32141a; /* espresso */
+  --foreground: #fff7e6; /* 12.6 */
+  --card: #48212a;
+  --card-foreground: #fff7e6;
+  --popover: #48212a;
+  --popover-foreground: #fff7e6;
+  --sidebar: #290e15; /* plum-brown */
+  --primary: #f59e0b; /* saffron buttons with dark labels, 8.1 */
+  --primary-foreground: #2e1209;
+  --primary-gradient: linear-gradient(120deg, #f8ad2a, #eb7a1f);
+  --primary-shadow: rgb(20 6 4 / 0.5);
+  --secondary: #5a2b33;
+  --secondary-foreground: #fff7e6;
+  --muted: #3d1a21;
+  --muted-foreground: #e3cbb6; /* 8.0 */
+  --accent: #5a2b33;
+  --accent-foreground: #fff7e6;
+  --destructive: #ff8a80;
+  --border: #5c2d35;
+  --input: #8a5560;
+  --ring: #f59e0b;
+  --nav-active: #f59e0b;
+  --nav-active-gradient: linear-gradient(120deg, #f8ad2a, #eb7a1f);
+  --nav-active-text: #2e1209;
+  --brand-tint: #5a2b33;
+  --brand-text: #fbbf5a; /* 8.1 */
+  --price-text: #fbbf5a;
+  --tag: #fbbf5a;
+  --star: #fbbf5a;
+  --food-veg: #8fcf78;
+  --food-nonveg: #ff9a85;
+  --food-egg: #f2c14e;
+  --status-new: #9cc3ff;
+  --status-new-fill: #5b8def;
+  --status-accepted: #dcc3ad;
+  --status-accepted-fill: #8a6f5e;
+  --status-preparing: #fbbf5a;
+  --status-preparing-fill: #f59e0b;
+  --status-ready: #8fcf78;
+  --status-ready-fill: #5f9e4a;
+  --status-late: #ff8a80;
+  --chart-1: #f59e0b;
+  --chart-gradient: linear-gradient(to top, #eb7a1f, #fbbf5a);
+  --gold-hover: #fbbf5a;
+  --on-gold: #2e1209;
+  --plate-from: #48212a;
+  --plate-to: #3a1520;
+  --plate-glow: rgb(245 158 11 / 0.1);
+  --plate-line: rgb(255 247 230 / 0.05);
+  --hairline: #5c2d35;
+  --elev-sm: 0 1px 2px rgb(20 6 4 / 0.25);
+  --elev-md: 0 2px 4px rgb(20 6 4 / 0.2), 0 14px 30px -14px rgb(20 6 4 / 0.6);
+  --elev-lg: 0 4px 8px rgb(20 6 4 / 0.25), 0 26px 50px -22px rgb(20 6 4 / 0.7);
+  --card-edge: rgb(255 247 230 / 0.07);
+  --hero-surface: linear-gradient(150deg, #4e2230 0%, #3a1520 100%);
+  --hero-text: #fff7e6;
+  --hero-soft: #e3cbb6;
+  --hero-chip: rgb(255 247 230 / 0.1);
+  --hero-chip-text: #fff7e6;
+  --wave-1: #f59e0b;
+  --wave-2: #d6452f;
+  --wave-3: #8f2a3a;
+  --wave-4: #6b1e3d;
+  --photo-ring: #5a2b33;
+  --chip: #48212a;
+  --chip-shadow: 0 1px 2px rgb(10 3 5 / 0.3), 0 8px 16px -10px rgb(10 3 5 / 0.6);
+  --page-glow:
+    radial-gradient(46rem 24rem at 100% -8%, rgb(214 69 47 / 0.3), transparent 64%),
+    radial-gradient(40rem 22rem at -6% -6%, rgb(107 30 61 / 0.55), transparent 62%);
+  --hero-shadow: 0 2px 4px rgb(10 3 5 / 0.3), 0 26px 50px -24px rgb(10 3 5 / 0.8);
+  --theme-color: #32141a;
+}

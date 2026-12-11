@@ -46,7 +46,7 @@ export function ChangePasswordForm() {
   }
 
   return (
-    <Card className="mx-auto mt-16 w-full max-w-sm">
+    <Card className="w-full">
       <CardHeader>
         <CardTitle>Choose a new password</CardTitle>
         <CardDescription>

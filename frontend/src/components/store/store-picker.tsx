@@ -4,6 +4,8 @@ import { useQueries } from "@tanstack/react-query";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect } from "react";
+import { Store } from "lucide-react";
+import { PageHeader } from "@/components/dash";
 import { storesGetStore } from "@/lib/api";
 import { unwrap } from "@/lib/api-error";
 import { useStaffSession } from "@/lib/auth/staff-session";
@@ -35,12 +37,15 @@ export function StorePicker() {
     );
   }
   return (
-    <section className="space-y-3">
-      <h1 className="text-xl font-semibold">Choose a store</h1>
-      <ul className="space-y-2">
+    <section className="space-y-6">
+      <PageHeader title="Choose a store" />
+      <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {stores.map((q, i) => (
           <li key={storeIds[i]}>
-            <Link className="underline" href={`/store/${storeIds[i]}`}>{q.data?.name ?? "Store"}</Link>
+            <Link className="flex items-center gap-3 rounded-xl border bg-card p-4 font-semibold shadow-sm hover:border-primary/40" href={`/store/${storeIds[i]}`}>
+              <span className="flex size-10 items-center justify-center rounded-lg bg-brand-tint text-brand-text"><Store className="size-5" aria-hidden /></span>
+              {q.data?.name ?? "Store"}
+            </Link>
           </li>
         ))}
       </ul>

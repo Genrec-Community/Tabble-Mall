@@ -1,29 +1,9 @@
 @import "tailwindcss";
 @import "tw-animate-css";
+/* Every colour, font, radius and shadow value lives in theme.css. This file only wires them up. */
+@import "./theme.css";
 
-@custom-variant dark (&:is(.dark *));
-
-:root {
-  --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
-}
+@custom-variant dark (&:is(.theme-deep *));
 
 @theme inline {
   --color-background: var(--background);
@@ -48,8 +28,34 @@
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--typeface-sans);
+  --font-display: var(--typeface-display);
+  --color-status-late: var(--status-late);
+  --font-mono: var(--typeface-mono);
+  --color-sidebar: var(--sidebar);
+  --color-chart-1: var(--chart-1);
+  --color-ink: var(--ink);
+  --color-brand: var(--brand);
+  --color-brand-glow: var(--brand-glow);
+  --color-brand-2: var(--brand-2);
+  --color-brand-tint: var(--brand-tint);
+  --color-nav-active: var(--nav-active);
+  --color-nav-active-text: var(--nav-active-text);
+  --color-brand-text: var(--brand-text);
+  --color-status-new: var(--status-new);
+  --color-status-new-fill: var(--status-new-fill);
+  --color-status-accepted: var(--status-accepted);
+  --color-status-accepted-fill: var(--status-accepted-fill);
+  --color-status-preparing: var(--status-preparing);
+  --color-status-preparing-fill: var(--status-preparing-fill);
+  --color-status-ready-fill: var(--status-ready-fill);
+  --shadow-xs: var(--elev-sm);
+  --shadow-sm: var(--elev-sm);
+  --shadow-md: var(--elev-md);
+  --shadow-lg: var(--elev-lg);
+  --color-card-edge: var(--card-edge);
+  --text-xs: var(--label-size);
+  --text-xs--line-height: 1.25rem;
 }
 
 @layer base {
@@ -58,5 +64,280 @@
   }
   body {
     @apply bg-background text-foreground;
+    background-image: var(--page-glow);
+    background-repeat: no-repeat;
   }
+  h1,
+  h2 {
+    text-wrap: balance;
+  }
+  h1,
+  h2,
+  h3,
+  .font-display {
+    letter-spacing: var(--heading-tracking);
+  }
+  /* Keyboard focus always shows, in the action colour. */
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+}
+
+/* ==========================================================================
+   Customer surface (the `.lux` scope, set on <html> by <LuxTheme/> while a customer page is
+   mounted and on the page wrapper for the server render): cream canvas, big food photos, one
+   spice-red accent for add / cart / pay. Colours come from theme.css like everywhere else.
+   ========================================================================== */
+
+@theme inline {
+  --color-gold: var(--gold);
+  --color-gold-hover: var(--gold-hover);
+  --color-on-gold: var(--on-gold);
+  --color-food-veg: var(--food-veg);
+  --color-food-nonveg: var(--food-nonveg);
+  --color-food-egg: var(--food-egg);
+  --color-status-ready: var(--status-ready);
+  --color-tag: var(--tag);
+  --color-star: var(--star);
+  --color-price: var(--price-text);
+}
+
+/* Customer pages share the theme with the dashboards; `.lux` only sets the type. */
+.lux {
+  font-family: var(--font-sans);
+}
+
+html.lux,
+html.lux body {
+  background-color: var(--background);
+}
+
+@keyframes rise-in {
+  from {
+    transform: translateY(0.75rem);
+    opacity: 0;
+  }
+}
+
+@keyframes pop {
+  40% {
+    transform: scale(1.08);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+@keyframes ring-fill {
+  from {
+    stroke-dashoffset: var(--ring-full);
+  }
+}
+
+/* Every page settles in gently; nothing moves for people who asked for less motion. */
+.lux main {
+  animation: rise-in 280ms cubic-bezier(0.2, 0, 0.3, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@keyframes toast-in {
+  from {
+    transform: translateY(-0.75rem);
+    opacity: 0;
+  }
+}
+
+@layer utilities {
+  .text-lux-orange {
+    color: var(--price-text);
+  }
+  /* Sticky bars over scrolling content: near-opaque, no blur (blur stutters on low-end Android). */
+  .lux-glass {
+    background-color: var(--card);
+    border: 1px solid var(--card-edge);
+    box-shadow: var(--elev-sm);
+  }
+  /* The one forward action (cart bar, pay). Solid spice red: restraint reads as premium. */
+  .lux-gradient {
+    background-color: var(--primary);
+    background-image: var(--primary-gradient);
+    color: var(--primary-foreground);
+    box-shadow: 0 12px 24px -10px var(--primary-shadow);
+  }
+  /* The action gradient on its own (stock buttons). */
+  .bg-action {
+    background-color: var(--primary);
+    background-image: var(--primary-gradient);
+  }
+  /* The active sidebar item. */
+  .bg-nav-pill {
+    background-color: var(--nav-active);
+    background-image: var(--nav-active-gradient);
+    color: var(--nav-active-text);
+  }
+  /* Bars in dashboard charts. */
+  .bg-chart-bar {
+    background-color: var(--chart-1);
+    background-image: var(--chart-gradient);
+  }
+  .shadow-gold {
+    box-shadow: var(--button-shadow);
+  }
+  /* Buttons answer the pointer: a step toward the ink and 1px up; a press sinks them. */
+  .btn-motion {
+    transition:
+      transform var(--m-out) var(--ease-soft),
+      filter var(--m-out) var(--ease-soft),
+      background-color var(--m-out) var(--ease-soft);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .btn-motion:hover:not(:disabled) {
+      transform: translateY(-1px);
+      filter: var(--button-hover);
+      transition-duration: var(--m-in);
+    }
+  }
+  .btn-motion:active:not(:disabled) {
+    transform: translateY(1px) scale(0.985);
+    transition-duration: var(--m-press);
+  }
+  /* The smallest text: labels, dates, meta. Sentence case, never tracked capitals. */
+  .text-label {
+    font-size: var(--label-size);
+    line-height: 1.25rem;
+    font-weight: 500;
+  }
+  /* Flat white card with a hairline; depth is saved for things that float. */
+  .lux-card {
+    background: var(--card);
+    border: 1px solid var(--card-edge);
+    box-shadow: var(--elev-md);
+  }
+  /* Cards and tiles that can be opened rise a little under the pointer and settle when pressed. */
+  .lift {
+    transition:
+      transform var(--m-out) var(--ease-soft),
+      box-shadow var(--m-out) var(--ease-soft);
+  }
+  /* Its photo eases up inside the frame; the frame itself never grows. */
+  .lift .zoom {
+    transition: transform var(--m-image) var(--ease-soft);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .lift:hover {
+      transform: var(--lift);
+      box-shadow: var(--elev-lg);
+      transition-duration: 180ms;
+    }
+    .lift:hover .zoom {
+      transform: scale(var(--photo-zoom));
+    }
+  }
+  .lift:active {
+    transform: scale(0.985);
+  }
+  /* The hero band: the brand gradient with soft waves (see <HeroWaves/>). */
+  .hero {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    background-image: var(--hero-surface);
+    color: var(--hero-text);
+    border: 1px solid var(--card-edge);
+    box-shadow: var(--hero-shadow);
+  }
+  .hero-soft {
+    color: var(--hero-soft);
+  }
+  .hero-chip {
+    background-color: var(--hero-chip);
+    color: var(--hero-chip-text);
+    box-shadow: var(--chip-shadow);
+  }
+  /* Chips, search boxes and filters: a filled surface with a soft shadow, never an outline. */
+  .chip {
+    background-color: var(--chip);
+    border: 1px solid transparent;
+    box-shadow: var(--chip-shadow);
+  }
+  /* The rim round the hero's dish photo. */
+  .photo-ring {
+    box-shadow:
+      0 0 0 6px var(--photo-ring),
+      var(--elev-lg);
+  }
+  /* A row that scrolls sideways fades out at its right edge, so it reads as "more this way". */
+  .fade-right {
+    mask-image: linear-gradient(to right, #000 calc(100% - 3.5rem), transparent);
+  }
+  /* Staff surfaces: the same soft depth as the customer cards. */
+  .surface {
+    background: var(--card);
+    border: 1px solid var(--card-edge);
+    box-shadow: var(--elev-md);
+  }
+  /* Photos meet the white card edge cleanly; kept as a hook for cards that need a fade. */
+  .lux-photo-fade {
+    background: none;
+  }
+  /* The tile for a dish with no photograph yet: a designed state, not a failed image. */
+  .lux-plate {
+    background:
+      radial-gradient(60% 55% at 50% 42%, var(--plate-glow), transparent 72%),
+      repeating-linear-gradient(45deg, var(--plate-line) 0 1px, transparent 1px 10px),
+      repeating-linear-gradient(-45deg, var(--plate-line) 0 1px, transparent 1px 10px),
+      linear-gradient(160deg, var(--plate-from), var(--plate-to));
+  }
+  .lux-rule {
+    height: 1px;
+    background: linear-gradient(to right, var(--hairline), transparent);
+  }
+  .lux-canvas {
+    background: var(--background);
+  }
+  .pb-safe {
+    padding-bottom: max(1rem, env(safe-area-inset-bottom));
+  }
+  .pb-inset {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+}
+
+@keyframes slide-in {
+  from {
+    transform: translateX(-100%);
+  }
+}
+
+/* Money, order numbers and codes line up in columns (Tabble uses a mono face for these). */
+.num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums slashed-zero;
+}
+
+input[type="checkbox"],
+input[type="radio"] {
+  accent-color: var(--primary);
 }

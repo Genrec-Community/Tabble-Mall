@@ -6,6 +6,9 @@ import { useParams } from "next/navigation";
 import { useState, type FormEvent } from "react";
 import { toast } from "sonner";
 import { ConfirmDialog } from "@/components/confirm-dialog";
+import { CombosManager } from "@/components/org/combos-manager";
+import { MallQrCard } from "@/components/org/mall-qr";
+import { Panel } from "@/components/dash";
 import { DataTable, type Column } from "@/components/data-table";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -28,6 +31,7 @@ import {
 import { refreshMallPage } from "@/app/actions/revalidate";
 import { ApiError, unwrap } from "@/lib/api-error";
 import { useStaffSession } from "@/lib/auth/staff-session";
+import { useFeatures } from "@/lib/features";
 import { slugify } from "@/lib/slug";
 
 /** Customers see the mall page from a cache; tell it something changed. Never blocks the UI. */
@@ -46,6 +50,7 @@ export function MallDetail() {
   const stores = useQuery({ queryKey: ["stores", mallId], queryFn: async () => unwrap(await storesListStores({ path: { mall_id: mallId } })) });
   const scope = { type: "mall", organization_id: orgId, mall_id: mallId, store_id: null } as const;
   const canMall = can("org.mall.manage", scope);
+  const features = useFeatures();
   const canStores = can("org.store.manage", scope);
 
   const refreshStores = () => {
@@ -102,11 +107,11 @@ export function MallDetail() {
   ];
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-6">
       <div>
         <Link href={`/org/${orgId}/malls`} className="text-sm text-muted-foreground underline-offset-4 hover:underline">← Malls</Link>
-        <div className="mt-2 flex items-center gap-3">
-          <h1 className="text-xl font-semibold">{m.name}</h1>
+        <div className="mt-2 flex flex-wrap items-center gap-3">
+          <h1 className="font-display text-[1.75rem] leading-tight font-semibold tracking-tight">{m.name}</h1>
           <Badge variant={m.status === "active" ? "default" : "destructive"}>{m.status}</Badge>
           {canMall && (m.status === "active" ? (
             <ConfirmDialog
@@ -120,6 +125,9 @@ export function MallDetail() {
           ) : (
             <Button variant="outline" size="sm" onClick={() => mallStatus.mutate(false)}>Activate</Button>
           ))}
+          {can("store.report.read", scope) && features.on("sales_reports") && (
+            <Button asChild variant="outline" size="sm"><Link href={`/org/${orgId}/malls/${mallId}/reports`}>Sales report</Link></Button>
+          )}
         </div>
         <p className="mt-2 text-sm">
           Customer page: <Link className="font-mono underline" href={publicPath} prefetch={false}>{publicPath}</Link>{" "}
@@ -127,15 +135,26 @@ export function MallDetail() {
         </p>
       </div>
 
-      {canMall && <EditMallForm key={`${m.name}-${m.city}-${m.address}`} mall={m} onSaved={(updated) => { queryClient.setQueryData(["mall", mallId], updated); refreshPublic(updated.slug); }} />}
+      {features.on("mall_qr") && <MallQrCard slug={m.slug} orgId={orgId} mallId={mallId} />}
 
-      <section className="space-y-3">
-        <div className="flex items-center justify-between">
-          <h2 className="text-lg font-semibold">Stores</h2>
-          {canStores && <NewStoreButton mallId={mallId} onCreated={refreshStores} />}
-        </div>
-        {stores.isLoading ? <p className="text-muted-foreground">Loading…</p> : <DataTable columns={columns} rows={stores.data ?? []} rowKey={(s) => s.id} empty="No stores yet." />}
-      </section>
+      <Panel
+        title="Stores"
+        description="Each store runs its own kitchen, menu and payouts."
+        actions={canStores && <NewStoreButton mallId={mallId} onCreated={refreshStores} />}
+        bodyClassName="p-0"
+      >
+        {stores.isLoading ? <p className="p-5 text-muted-foreground">Loading…</p> : <DataTable bare columns={columns} rows={stores.data ?? []} rowKey={(s) => s.id} empty="No stores yet." />}
+      </Panel>
+
+      {canMall && (
+        <Panel title="Details" className="max-w-2xl">
+          <EditMallForm key={`${m.name}-${m.city}-${m.address}`} mall={m} onSaved={(updated) => { queryClient.setQueryData(["mall", mallId], updated); refreshPublic(updated.slug); }} />
+        </Panel>
+      )}
+
+      {features.on("offers") && canMall && (
+        <CombosManager mallId={mallId} stores={stores.data ?? []} canWrite={canMall && m.status === "active"} onChanged={() => refreshPublic(m.slug)} />
+      )}
     </div>
   );
 }
@@ -152,7 +171,6 @@ function EditMallForm({ mall, onSaved }: { mall: MallOut; onSaved: (m: MallOut) 
   function submit(e: FormEvent) { e.preventDefault(); save.mutate(); }
   return (
     <form onSubmit={submit} className="max-w-md space-y-4">
-      <h2 className="text-lg font-semibold">Details</h2>
       <div className="space-y-2"><Label htmlFor="edit-mall-name">Name</Label><Input id="edit-mall-name" value={name} required onChange={(e) => setName(e.target.value)} /></div>
       <div className="space-y-2"><Label htmlFor="edit-mall-city">City</Label><Input id="edit-mall-city" value={city} onChange={(e) => setCity(e.target.value)} /></div>
       <div className="space-y-2"><Label htmlFor="edit-mall-address">Address</Label><Input id="edit-mall-address" value={address} onChange={(e) => setAddress(e.target.value)} /></div>
