@@ -335,6 +335,10 @@ RENUMBER_SQL = [
        ON CONFLICT (store_id, day) DO UPDATE SET last_no = EXCLUDED.last_no""",
     """UPDATE order_counters c SET last_no = 0 WHERE NOT EXISTS (
            SELECT 1 FROM store_orders s WHERE s.store_id = c.store_id AND s.order_date = c.day)""",
+    # The payouts screens show a label written when the order was paid.
+    """UPDATE payment_tasks p SET order_label = '#' || s.order_no || ' · ' || s.order_date
+       FROM store_orders s WHERE p.store_order_id = s.id
+       AND p.order_label IS DISTINCT FROM '#' || s.order_no || ' · ' || s.order_date""",
 ]
 
 
