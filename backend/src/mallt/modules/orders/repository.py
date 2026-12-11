@@ -340,12 +340,15 @@ class OrdersRepository:
             stmt = stmt.where(StoreOrder.mall_id == mall_id)
         if organization_id is not None:
             stmt = stmt.where(StoreOrder.organization_id == organization_id)
+        # Staff never see an order that was not paid for: not while the customer is paying, and
+        # not after the checkout was given up.
+        unpaid = {StoreOrderStatus.PENDING_PAYMENT, StoreOrderStatus.PAYMENT_FAILED}
         if open_only is True:
             stmt = stmt.where(StoreOrder.status.in_(OPEN_STATES))
         elif open_only is False:
-            stmt = stmt.where(StoreOrder.status.not_in(OPEN_STATES))
+            stmt = stmt.where(StoreOrder.status.not_in(OPEN_STATES | unpaid))
         else:
-            stmt = stmt.where(StoreOrder.status != StoreOrderStatus.PENDING_PAYMENT)
+            stmt = stmt.where(StoreOrder.status.not_in(unpaid))
         if before is not None:
             stmt = stmt.where(StoreOrder.id < before)
         return list((await self.session.execute(stmt)).scalars())
