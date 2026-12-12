@@ -97,7 +97,7 @@ function BottomNav({ mall }: { mall: string }) {
       : { href: `/account/login?next=${encodeURIComponent(pathname.startsWith("/account") ? home : pathname)}`, label: "Sign in", icon: UserRound, on: pathname === "/account/login" },
   ];
   return (
-    <nav aria-label="Main" className="pointer-events-auto border-t border-border bg-card lg:hidden">
+    <nav aria-label="Main" className="pointer-events-auto border-t border-card-edge bg-card shadow-bar lg:hidden">
       <ul className="mx-auto flex max-w-md">
         {tabs.map(({ href, label, icon: Icon, on, badge }) => (
           <li key={label} className="flex-1">
@@ -105,10 +105,11 @@ function BottomNav({ mall }: { mall: string }) {
               href={href}
               aria-current={on ? "page" : undefined}
               className={cn(
-                "flex min-h-14 flex-col items-center justify-center gap-0.5 text-[0.8125rem] font-semibold transition-colors",
+                "relative flex min-h-14 flex-col items-center justify-center gap-0.5 text-[0.8125rem] font-semibold transition-colors",
                 on ? "text-gold" : "text-muted-foreground hover:text-foreground",
               )}
             >
+              {on && <span className="bg-action absolute top-0 h-[3px] w-8 rounded-b-full" aria-hidden="true" />}
               <span className="relative">
                 <Icon className="size-5" aria-hidden="true" />
                 {!!badge && (

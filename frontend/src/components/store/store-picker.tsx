@@ -49,7 +49,7 @@ export function StorePicker() {
         {stores.map((q, i) => (
           <li key={storeIds[i]}>
             <Link className="surface lift flex items-center gap-3 rounded-2xl p-4 font-semibold" href={`/store/${storeIds[i]}`}>
-              <span className="flex size-10 items-center justify-center rounded-full bg-brand-tint text-brand-text"><Store className="size-5" aria-hidden /></span>
+              <span className="flex size-10 items-center justify-center rounded-full well"><Store className="size-5" aria-hidden /></span>
               {q.data?.name ?? "Store"}
             </Link>
           </li>

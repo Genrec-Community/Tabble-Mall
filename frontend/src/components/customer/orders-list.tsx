@@ -57,7 +57,7 @@ export function OrdersList() {
       <h1 className="font-display text-3xl font-semibold">My orders</h1>
       {items.length === 0 && (
         <div className="lux-card flex flex-col items-center gap-3 rounded-3xl px-6 py-12 text-center">
-          <span className="flex size-14 items-center justify-center rounded-full bg-brand-tint text-brand-text">
+          <span className="flex size-14 items-center justify-center rounded-full well">
             <ReceiptText className="size-7" aria-hidden />
           </span>
           <p className="font-display text-xl font-semibold">No orders yet</p>

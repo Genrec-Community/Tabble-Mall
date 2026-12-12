@@ -21,7 +21,7 @@ export default function Home() {
           <ArrowRight className="size-4 text-muted-foreground" aria-hidden />
         </Link>
         <Link className={card} href="/account/login">
-          <span className="flex size-11 items-center justify-center rounded-full bg-brand-tint text-brand-text">
+          <span className="flex size-11 items-center justify-center rounded-full well">
             <ShoppingBag className="size-5" aria-hidden />
           </span>
           <span className="flex-1">

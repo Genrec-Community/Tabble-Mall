@@ -295,15 +295,15 @@ function OrderCode({ order }: { order: CustomerOrderOut }) {
     <section
       aria-label="Code to collect your order"
       className={cn(
-        "rounded-3xl border p-5 text-center",
+        "rounded-3xl p-6 text-center",
         ready.length > 0
-          ? "border-status-ready bg-status-ready text-white [&_.text-muted-foreground]:text-white/90"
-          : "border-primary/25 bg-brand-tint",
+          ? "bg-status-ready text-white shadow-lg [&_.text-muted-foreground]:text-white/90"
+          : "code-card gilt",
       )}
     >
       <p className="text-xs font-semibold text-muted-foreground ">Your pickup code</p>
       <p
-        className={cn("my-1 text-6xl font-semibold tracking-[0.2em] tabular-nums", ready.length > 0 ? "text-white" : "text-foreground")}
+        className={cn("font-display my-2 ps-[0.2em] text-[4rem] leading-none font-semibold tracking-[0.2em] tabular-nums", ready.length > 0 ? "text-white" : "text-foreground")}
         aria-label={`Pickup code ${code.split("").join(" ")}`}
       >
         {code}

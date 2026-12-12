@@ -7,7 +7,7 @@ export default function NoAccessPage() {
   return (
     <Card className="w-full gap-5">
       <CardHeader>
-        <span className="mb-2 flex size-12 items-center justify-center rounded-full bg-brand-tint text-brand-text">
+        <span className="mb-2 flex size-12 items-center justify-center rounded-full well">
           <ShieldQuestion className="size-6" aria-hidden />
         </span>
         <CardTitle className="font-display text-2xl font-semibold tracking-tight">No access yet</CardTitle>

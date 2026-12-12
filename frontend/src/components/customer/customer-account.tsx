@@ -57,7 +57,7 @@ export function CustomerAccount() {
       {me.has_phone && <WhatsAppToggle />}
 
       <Link href="/account/orders" className="lux-card lift flex min-h-14 items-center gap-3 rounded-3xl px-4 py-3 font-semibold">
-        <span className="flex size-10 items-center justify-center rounded-full bg-brand-tint text-brand-text"><ReceiptText className="size-5" aria-hidden /></span>
+        <span className="flex size-10 items-center justify-center rounded-full well"><ReceiptText className="size-5" aria-hidden /></span>
         <span className="flex-1">What you ordered and pickup codes</span>
         <ChevronRight className="size-5 text-muted-foreground" aria-hidden />
       </Link>

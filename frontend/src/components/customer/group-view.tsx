@@ -66,7 +66,7 @@ export function GroupView({ mallSlug, token }: { mallSlug: string; token: string
     return (
       <main className="mx-auto w-full max-w-md px-4 py-10">
         <div className="lux-card flex flex-col items-center gap-3 rounded-3xl px-6 py-12 text-center">
-        <span className="flex size-14 items-center justify-center rounded-full bg-brand-tint text-brand-text">
+        <span className="flex size-14 items-center justify-center rounded-full well">
           <Users className="size-7" aria-hidden="true" />
         </span>
         <h1 className="font-display text-2xl font-semibold">Group order</h1>

@@ -30,7 +30,7 @@ export function OrgPicker() {
         {items.map((o) => (
           <li key={o.id}>
             <Link className="flex items-center gap-3 surface rounded-2xl p-4 font-semibold lift" href={`/org/${o.id}`}>
-              <span className="flex size-10 items-center justify-center rounded-lg bg-brand-tint text-brand-text"><Building2 className="size-5" aria-hidden /></span>
+              <span className="flex size-10 items-center justify-center rounded-lg well"><Building2 className="size-5" aria-hidden /></span>
               {o.name}
             </Link>
           </li>

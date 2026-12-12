@@ -18,7 +18,7 @@ export function StatusPage({
   return (
     <main className="flex min-h-dvh w-full items-center justify-center p-4">
       <ThemeMode />
-      <div className="hero w-full max-w-lg rounded-3xl px-6 py-10 sm:px-10 sm:py-12">
+      <div className="hero gilt w-full max-w-lg rounded-3xl px-6 py-10 sm:px-10 sm:py-12">
         <HeroWaves />
         <div className="flex items-center gap-3">
           <BrandLogo className="size-11" />

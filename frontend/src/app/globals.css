@@ -145,7 +145,8 @@ html.lux body {
 }
 
 /* Every page settles in gently; nothing moves for people who asked for less motion. */
-.lux main {
+.lux main,
+.settle {
   animation: rise-in 280ms cubic-bezier(0.2, 0, 0.3, 1);
 }
 @media (prefers-reduced-motion: reduce) {
@@ -181,18 +182,60 @@ html.lux body {
     background-color: var(--primary);
     background-image: var(--primary-gradient);
     color: var(--primary-foreground);
-    box-shadow: 0 12px 24px -10px var(--primary-shadow);
+    box-shadow:
+      var(--button-sheen),
+      0 1px 2px var(--primary-shadow),
+      0 14px 26px -12px var(--primary-shadow);
   }
   /* The action gradient on its own (stock buttons). */
   .bg-action {
     background-color: var(--primary);
     background-image: var(--primary-gradient);
+    box-shadow: var(--button-shadow);
   }
   /* The active sidebar item. */
   .bg-nav-pill {
     background-color: var(--nav-active);
     background-image: var(--nav-active-gradient);
     color: var(--nav-active-text);
+    box-shadow: var(--nav-shadow);
+  }
+  .bg-sidebar-surface {
+    background-color: var(--sidebar);
+    background-image: var(--sidebar-surface);
+  }
+  /* The soft lit disc behind an icon. */
+  .well {
+    background-image: var(--well);
+    box-shadow: var(--well-ring);
+    color: var(--brand-text);
+  }
+  /* One fine gilt line across the top of a card (hero, pickup code). */
+  .gilt::after {
+    content: "";
+    position: absolute;
+    inset: 0 12% auto;
+    height: 1px;
+    background: var(--gilt);
+    pointer-events: none;
+  }
+  .ring-gilt {
+    box-shadow:
+      0 0 0 1px var(--gilt-ring),
+      var(--elev-md);
+  }
+  .code-card {
+    position: relative;
+    background-image: var(--code-surface);
+    box-shadow:
+      var(--card-sheen),
+      0 0 0 1px var(--gilt-ring),
+      var(--elev-md);
+  }
+  /* Inputs: a filled well, slightly sunk, with a quiet edge. */
+  .field {
+    background-color: var(--field);
+    box-shadow: var(--field-shadow);
   }
   /* Bars in dashboard charts. */
   .bg-chart-bar {
@@ -228,9 +271,11 @@ html.lux body {
   }
   /* Flat white card with a hairline; depth is saved for things that float. */
   .lux-card {
-    background: var(--card);
+    background: var(--card) var(--card-surface);
     border: 1px solid var(--card-edge);
-    box-shadow: var(--elev-md);
+    box-shadow:
+      var(--card-sheen),
+      var(--elev-md);
   }
   /* Cards and tiles that can be opened rise a little under the pointer and settle when pressed. */
   .lift {
@@ -245,7 +290,9 @@ html.lux body {
   @media (hover: hover) and (pointer: fine) {
     .lift:hover {
       transform: var(--lift);
-      box-shadow: var(--elev-lg);
+      box-shadow:
+        var(--card-sheen),
+        var(--elev-lg);
       transition-duration: 180ms;
     }
     .lift:hover .zoom {
@@ -263,7 +310,9 @@ html.lux body {
     background-image: var(--hero-surface);
     color: var(--hero-text);
     border: 1px solid var(--card-edge);
-    box-shadow: var(--hero-shadow);
+    box-shadow:
+      var(--card-sheen),
+      var(--hero-shadow);
   }
   .hero-soft {
     color: var(--hero-soft);
@@ -277,7 +326,9 @@ html.lux body {
   .chip {
     background-color: var(--chip);
     border: 1px solid transparent;
-    box-shadow: var(--chip-shadow);
+    box-shadow:
+      var(--card-sheen),
+      var(--chip-shadow);
   }
   /* Quiet buttons: a filled step off the card with the chip's soft shadow, never an outline. */
   .btn-quiet {
@@ -313,9 +364,11 @@ html.lux body {
   }
   /* Staff surfaces: the same soft depth as the customer cards. */
   .surface {
-    background: var(--card);
+    background: var(--card) var(--card-surface);
     border: 1px solid var(--card-edge);
-    box-shadow: var(--elev-md);
+    box-shadow:
+      var(--card-sheen),
+      var(--elev-md);
   }
   /* Photos meet the white card edge cleanly; kept as a hook for cards that need a fade. */
   .lux-photo-fade {

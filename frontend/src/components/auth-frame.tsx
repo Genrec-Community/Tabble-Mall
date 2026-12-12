@@ -10,7 +10,7 @@ export function AuthFrame({ children }: { children: ReactNode }) {
   return (
     <div className="grid min-h-dvh w-full bg-background lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
       <ThemeMode />
-      <aside className="hero hidden p-12 lg:m-4 lg:flex lg:flex-col lg:rounded-3xl">
+      <aside className="hero gilt hidden p-12 lg:m-4 lg:flex lg:flex-col lg:rounded-3xl">
         <HeroWaves />
         <div className="relative flex items-center gap-3">
           <BrandLogo className="size-11" />

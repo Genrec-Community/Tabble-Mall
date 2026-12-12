@@ -114,7 +114,7 @@ export function OffersManager() {
         {offers.data?.length === 0 && <li className="rounded-2xl bg-muted/50 px-4 py-8 text-center text-sm text-muted-foreground">No offers yet. Create your first one below.</li>}
         {offers.data?.map((o: OfferOut) => (
           <li key={o.id} className="flex flex-wrap items-center gap-3 surface rounded-2xl p-4">
-            <span className="flex size-10 items-center justify-center rounded-lg bg-brand-tint text-brand-text" aria-hidden><TicketPercent className="size-5" /></span>
+            <span className="flex size-10 items-center justify-center rounded-lg well" aria-hidden><TicketPercent className="size-5" /></span>
             <div className="min-w-0 flex-1">
               <p className="font-medium">{o.title}</p>
               <p className="text-sm text-muted-foreground">{describeOffer(o)}{o.per_customer_limit ? " · once per customer" : ""}</p>
