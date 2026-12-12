@@ -36,7 +36,7 @@ export function OrgsPanel() {
   return (
     <section className="space-y-4">
       <div className="flex items-center justify-between">
-        <h1 className="font-display text-[1.75rem] leading-tight font-semibold tracking-tight">Organizations</h1>
+        <h1 className="font-display text-[1.875rem] leading-tight font-semibold tracking-tight">Organizations</h1>
         <NewOrgButton
           onCreated={(s) => {
             setSecret(s);
@@ -100,7 +100,7 @@ function NewOrgButton({ onCreated }: { onCreated: (secret: TempSecret) => void }
             <Label htmlFor="org-slug">Slug</Label>
             <Input id="org-slug" value={slug} required pattern="[a-z0-9\-]{3,60}" onChange={(e) => { setSlug(e.target.value); setSlugTouched(true); }} />
           </div>
-          <fieldset className="space-y-4 rounded-lg border bg-muted/40 p-3">
+          <fieldset className="space-y-4 rounded-xl bg-muted/40 p-3">
             <legend className="px-1 text-sm text-muted-foreground">Owner account</legend>
             <div className="space-y-2">
               <Label htmlFor="owner-username">Owner username</Label>

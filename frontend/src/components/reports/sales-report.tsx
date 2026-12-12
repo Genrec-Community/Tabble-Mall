@@ -62,7 +62,7 @@ export function SalesReport({ target }: { target: Target }) {
           </>
         }
       />
-      <div className="flex flex-wrap items-end gap-3 rounded-xl border bg-card p-3 shadow-sm print:hidden">
+      <div className="flex flex-wrap items-end gap-3 surface rounded-2xl p-3 print:hidden">
         <div className="grid gap-1">
           <Label htmlFor="report-start" className="text-xs text-muted-foreground">From</Label>
           <Input id="report-start" type="date" value={start} max={today} onChange={(e) => { setStart(e.target.value); if (e.target.value > end) setEnd(e.target.value); }} />

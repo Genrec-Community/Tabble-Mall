@@ -110,7 +110,7 @@ export function CombosManager({ mallId, stores, canWrite, onChanged }: { mallId:
       <ul className="space-y-2" aria-label="Combos">
         {combos.data?.length === 0 && <li className="text-sm text-muted-foreground">No combos yet.</li>}
         {combos.data?.map((c: ComboOut) => (
-          <li key={c.id} className="flex flex-wrap items-center gap-3 rounded-xl border bg-card p-4 shadow-sm">
+          <li key={c.id} className="flex flex-wrap items-center gap-3 surface rounded-2xl p-4">
             <div className="min-w-0 flex-1">
               <p className="font-medium">{c.name}</p>
               <p className="text-sm text-muted-foreground">
@@ -131,7 +131,7 @@ export function CombosManager({ mallId, stores, canWrite, onChanged }: { mallId:
         ))}
       </ul>
       {canWrite && (
-        <form onSubmit={submit} className="grid max-w-2xl gap-4 rounded-xl border bg-card p-5 shadow-sm sm:grid-cols-2" aria-label="New combo">
+        <form onSubmit={submit} className="grid max-w-2xl gap-4 surface rounded-2xl p-5 sm:grid-cols-2" aria-label="New combo">
           <h3 className="font-medium sm:col-span-2">New combo</h3>
           <div className="space-y-1">
             <Label htmlFor="combo-name">Name customers see</Label>

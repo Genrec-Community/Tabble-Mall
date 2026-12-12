@@ -206,7 +206,7 @@ export function MallBrowser({
             onBlur={() => setTimeout(() => setFocused(false), 150)}
             enterKeyHint="search"
             autoComplete="off"
-            className="chip min-h-12 w-full rounded-full ps-11 pe-11 text-base text-foreground transition placeholder:text-muted-foreground focus:border-primary focus:shadow-[0_0_0_4px_rgb(184_58_14/0.15)] focus:outline-none [&::-webkit-search-cancel-button]:appearance-none"
+            className="chip min-h-12 w-full rounded-full ps-11 pe-11 text-base text-foreground transition placeholder:text-muted-foreground focus:border-primary focus-halo focus:outline-none [&::-webkit-search-cancel-button]:appearance-none"
           />
           {text !== "" && (
             <button

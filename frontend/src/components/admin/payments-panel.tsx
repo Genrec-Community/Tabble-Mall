@@ -71,25 +71,25 @@ export function PaymentsPanel() {
 
   return (
     <div className="space-y-8">
-      <section className="space-y-2" aria-labelledby="failed-heading">
+      <section className="space-y-3" aria-labelledby="failed-heading">
         <div className="flex items-center gap-2">
-          <h1 id="failed-heading" className="text-2xl font-semibold tracking-tight">Money that needs a person</h1>
+          <h1 id="failed-heading" className="font-display text-[1.875rem] leading-tight font-semibold tracking-tight">Money that needs a person</h1>
           {failed.length > 0 && <Badge variant="destructive">{failed.length}</Badge>}
         </div>
-        <p className="text-sm text-muted-foreground">
+        <p className="max-w-3xl text-sm text-muted-foreground">
           These transfers and refunds gave up after retrying, or Zoho reported them failed. Fix the cause first (for example the store&apos;s Zoho
           balance was too low to take a transfer back), then retry. A refund waits until taking the store&apos;s transfer back has worked.
         </p>
         <DataTable columns={taskColumns((t) => retry.mutate(t), retry.isPending)} rows={failed} rowKey={(t) => t.id} empty="Nothing has failed." />
       </section>
 
-      <section className="space-y-2" aria-labelledby="retrying-heading">
+      <section className="space-y-3" aria-labelledby="retrying-heading">
         <h2 id="retrying-heading" className="text-lg font-semibold">Being retried</h2>
         <p className="text-sm text-muted-foreground">Zoho did not answer or refused for now. MallT keeps trying for about 12 hours.</p>
         <DataTable columns={taskColumns()} rows={retrying} rowKey={(t) => t.id} empty="Nothing is being retried." />
       </section>
 
-      <section className="space-y-2" aria-labelledby="accounts-heading">
+      <section className="space-y-3" aria-labelledby="accounts-heading">
         <h2 id="accounts-heading" className="text-lg font-semibold">Store payout accounts</h2>
         <DataTable columns={accountColumns} rows={accounts} rowKey={(a) => a.store_id} empty="No store has added a payout account yet." />
       </section>

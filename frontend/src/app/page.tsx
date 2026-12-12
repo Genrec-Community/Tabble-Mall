@@ -4,14 +4,14 @@ import { AuthFrame } from "@/components/auth-frame";
 
 export default function Home() {
   const card =
-    "group flex items-center gap-4 rounded-xl border bg-card p-4 shadow-sm transition-colors hover:border-primary/40 hover:bg-accent";
+    "surface lift group flex min-h-16 items-center gap-4 rounded-2xl p-4";
   return (
     <AuthFrame>
       <h1 className="font-display text-[1.75rem] leading-tight font-semibold tracking-tight">Welcome to MallT</h1>
       <p className="mt-1 text-sm text-muted-foreground">Staff and customers sign in from here.</p>
       <div className="mt-6 space-y-3">
         <Link className={card} href="/login">
-          <span className="flex size-10 items-center justify-center rounded-lg bg-primary text-primary-foreground">
+          <span className="bg-action flex size-11 items-center justify-center rounded-full text-primary-foreground shadow-gold">
             <UserRound className="size-5" aria-hidden />
           </span>
           <span className="flex-1">
@@ -21,7 +21,7 @@ export default function Home() {
           <ArrowRight className="size-4 text-muted-foreground" aria-hidden />
         </Link>
         <Link className={card} href="/account/login">
-          <span className="flex size-10 items-center justify-center rounded-lg bg-secondary">
+          <span className="flex size-11 items-center justify-center rounded-full bg-brand-tint text-brand-text">
             <ShoppingBag className="size-5" aria-hidden />
           </span>
           <span className="flex-1">

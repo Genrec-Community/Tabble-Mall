@@ -54,7 +54,7 @@ export function MallQrCard({ slug, orgId, mallId }: { slug: string; orgId: strin
     URL.revokeObjectURL(a.href);
   };
   return (
-    <section className="flex flex-wrap items-start gap-4 rounded-xl border bg-card p-5 shadow-sm" aria-labelledby="mall-qr-heading">
+    <section className="flex flex-wrap items-start gap-4 surface rounded-2xl p-5" aria-labelledby="mall-qr-heading">
       <QrImage svg={svg} label={`QR code for ${url ?? "the mall page"}`} className="size-32 rounded bg-white" />
       <div className="min-w-0 flex-1 space-y-2">
         <h2 id="mall-qr-heading" className="text-lg font-semibold">Mall QR code</h2>
@@ -93,7 +93,7 @@ export function MallQrPosters() {
     <div className="space-y-6">
       <div className="space-y-3 print:hidden">
         <Link href={`/org/${orgId}/malls/${mallId}`} className="text-sm text-muted-foreground underline-offset-4 hover:underline">← {mall.data.name}</Link>
-        <h1 className="font-display text-[1.75rem] leading-tight font-semibold tracking-tight">QR posters</h1>
+        <h1 className="font-display text-[1.875rem] leading-tight font-semibold tracking-tight">QR posters</h1>
         <p className="text-sm text-muted-foreground">
           Every poster has the same code. The place name only helps your team put each one in the right spot.
         </p>

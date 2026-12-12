@@ -196,7 +196,7 @@ export function CartView({ mallSlug }: { mallSlug: string }) {
               className="lux-card space-y-2 rounded-3xl p-4"
             >
               <div className="flex items-baseline justify-between gap-2">
-                <h2 className="text-lg font-semibold">
+                <h2 className="font-display text-lg font-semibold">
                   <Link
                     href={`/m/${mallSlug}/s/${store.store_slug}`}
                     className="hover:text-lux-orange"
@@ -331,7 +331,7 @@ export function CartView({ mallSlug }: { mallSlug: string }) {
             Clear cart
           </Button>
           {/* One pay button: in the summary column on a wide screen, pinned to the bottom on a phone. */}
-          <div className="fixed inset-x-0 bottom-[calc(3.5rem+env(safe-area-inset-bottom))] z-40 border-t border-border bg-card/95 px-4 py-3 shadow-[0_-8px_24px_-12px_rgb(60_40_20/0.18)] lg:static lg:border-0 lg:bg-transparent lg:p-0 lg:backdrop-blur-none">
+          <div className="fixed inset-x-0 bottom-[calc(3.5rem+env(safe-area-inset-bottom))] z-40 border-t border-border bg-card/95 px-4 py-3 shadow-bar lg:static lg:border-0 lg:bg-transparent lg:p-0 lg:backdrop-blur-none">
             <Button
               onClick={() => checkout.mutate()}
               disabled={

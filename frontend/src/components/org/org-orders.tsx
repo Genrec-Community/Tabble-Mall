@@ -24,7 +24,7 @@ export function OrgOrders() {
   return (
     <section className="space-y-4">
       <div className="flex items-center gap-3">
-        <h1 className="font-display text-[1.75rem] leading-tight font-semibold tracking-tight">Orders</h1>
+        <h1 className="font-display text-[1.875rem] leading-tight font-semibold tracking-tight">Orders</h1>
         <NativeSelect aria-label="Show" className="w-40" value={view} onChange={(e) => setView(e.target.value as typeof view)}>
           <option value="active">Open now</option><option value="history">Finished</option><option value="all">All</option>
         </NativeSelect>
@@ -32,7 +32,7 @@ export function OrgOrders() {
       </div>
       {orders.isLoading && <p className="text-muted-foreground">Loading…</p>}
       {!orders.isLoading && items.length === 0 && <p className="text-muted-foreground">No orders.</p>}
-      <ul className="divide-y rounded-md border">
+      <ul className="divide-y surface rounded-2xl">
         {items.map((o) => (
           <li key={o.id} className="flex flex-wrap items-center gap-3 p-3 text-sm">
             <span className="w-12 font-semibold">#{o.order_no}</span>

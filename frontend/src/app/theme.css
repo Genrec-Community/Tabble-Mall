@@ -134,6 +134,15 @@
   --chip: #ffffff;
   --chip-shadow: 0 1px 2px rgb(91 46 31 / 0.06), 0 6px 14px -8px rgb(91 46 31 / 0.22);
 
+  /* Quiet buttons (Cancel, Rename, Print): filled, one step off the card, never outlined */
+  --quiet: #f8ebd9;
+  --quiet-hover: #f2dfc7;
+  /* Soft warm shadows for things that float over the page: toasts, the pay bar, focus halo */
+  --float-shadow: 0 10px 24px -10px rgb(91 46 31 / 0.3);
+  --bar-shadow: 0 -8px 24px -12px rgb(91 46 31 / 0.18);
+  --focus-halo: 0 0 0 4px rgb(214 69 47 / 0.15);
+  --scrim: rgb(58 26 16 / 0.45); /* behind dialogs and the phone menu */
+
   /* The board's flowing corner: a soft saffron and spice wash at the top right of every page */
   --page-glow:
     radial-gradient(46rem 22rem at 100% -6%, rgb(245 158 11 / 0.2), transparent 64%),
@@ -232,6 +241,12 @@
   --photo-ring: #5a2b33;
   --chip: #48212a;
   --chip-shadow: 0 1px 2px rgb(10 3 5 / 0.3), 0 8px 16px -10px rgb(10 3 5 / 0.6);
+  --quiet: #5a2b33;
+  --quiet-hover: #6a343d;
+  --float-shadow: 0 10px 24px -10px rgb(10 3 5 / 0.7);
+  --bar-shadow: 0 -8px 24px -12px rgb(10 3 5 / 0.6);
+  --focus-halo: 0 0 0 4px rgb(245 158 11 / 0.2);
+  --scrim: rgb(16 5 8 / 0.6);
   --page-glow:
     radial-gradient(46rem 24rem at 100% -8%, rgb(214 69 47 / 0.3), transparent 64%),
     radial-gradient(40rem 22rem at -6% -6%, rgb(107 30 61 / 0.55), transparent 62%);

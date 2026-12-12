@@ -89,3 +89,9 @@ export function ThemeSwitch({
     </button>
   );
 }
+
+/** Applies the chosen look on pages that have no shell of their own (sign-in, page not found). */
+export function ThemeMode() {
+  useApplyThemeMode();
+  return null;
+}

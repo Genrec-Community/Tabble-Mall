@@ -111,7 +111,7 @@ export function MallDetail() {
       <div>
         <Link href={`/org/${orgId}/malls`} className="text-sm text-muted-foreground underline-offset-4 hover:underline">← Malls</Link>
         <div className="mt-2 flex flex-wrap items-center gap-3">
-          <h1 className="font-display text-[1.75rem] leading-tight font-semibold tracking-tight">{m.name}</h1>
+          <h1 className="font-display text-[1.875rem] leading-tight font-semibold tracking-tight">{m.name}</h1>
           <Badge variant={m.status === "active" ? "default" : "destructive"}>{m.status}</Badge>
           {canMall && (m.status === "active" ? (
             <ConfirmDialog

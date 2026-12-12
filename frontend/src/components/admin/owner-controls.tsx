@@ -178,7 +178,7 @@ function Directory() {
   if (!directory.data) return <p className="text-destructive">Could not load the malls.</p>;
   return (
     <section className="space-y-4" aria-label="Malls and stores">
-      <h2 className="text-lg font-semibold">Malls and stores</h2>
+      <h2 className="font-display text-lg font-semibold">Malls and stores</h2>
       {directory.data.orgs.length === 0 && <p className="text-sm text-muted-foreground">No organizations yet.</p>}
       {directory.data.orgs.map((o) => (
         <Card key={o.id}>
@@ -197,7 +197,7 @@ function Directory() {
                   <p className="font-medium">{m.name} <span className="font-mono text-xs text-muted-foreground">/m/{m.slug}</span></p>
                   <ToggleRow id={`mall-${m.id}`} label="Open to customers" checked={m.status === "active"} onChange={() => mall.mutate(m)} />
                 </div>
-                <ul className="divide-y overflow-hidden rounded-lg border">
+                <ul className="divide-y overflow-hidden rounded-xl bg-muted/40">
                   {m.stores.length === 0 && <li className="p-3 text-sm text-muted-foreground">No stores yet.</li>}
                   {m.stores.map((s) => (
                     <li key={s.id} className="flex flex-wrap items-center gap-x-6 gap-y-2 px-4 py-3 hover:bg-muted/40">

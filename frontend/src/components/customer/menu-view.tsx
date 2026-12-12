@@ -226,7 +226,7 @@ export function MenuView({
               onChange={(e) => setQuery(e.target.value)}
               enterKeyHint="search"
               autoComplete="off"
-              className="min-h-12 w-full chip rounded-full ps-11 pe-11 text-base text-foreground transition placeholder:text-muted-foreground focus:border-primary focus:shadow-[0_0_0_4px_rgb(184_58_14/0.15)] focus:outline-none [&::-webkit-search-cancel-button]:appearance-none"
+              className="min-h-12 w-full chip rounded-full ps-11 pe-11 text-base text-foreground transition placeholder:text-muted-foreground focus:border-primary focus-halo focus:outline-none [&::-webkit-search-cancel-button]:appearance-none"
             />
             {query !== "" && (
               <button
@@ -324,7 +324,7 @@ export function MenuView({
           type="button"
           onClick={() => setSectionsOpen(true)}
           aria-haspopup="dialog"
-          className="fixed right-4 bottom-[calc(9.5rem+env(safe-area-inset-bottom))] z-40 flex h-12 items-center gap-2 rounded-full bg-foreground px-5 text-sm font-semibold text-background shadow-[0_10px_24px_-8px_rgb(28_25_23/0.5)] ring-1 ring-gold/40 transition active:scale-95 lg:bottom-28"
+          className="fixed right-4 bottom-[calc(9.5rem+env(safe-area-inset-bottom))] z-40 flex h-12 items-center gap-2 rounded-full bg-foreground px-5 text-sm font-semibold text-background shadow-float ring-1 ring-gold/40 transition active:scale-95 lg:bottom-28"
         >
           <List className="size-4" aria-hidden="true" /> Menu
         </button>
@@ -375,7 +375,7 @@ function SectionsSheet({ categories, onClose }: { categories: PublicCategoryOut[
   };
   return (
     <div className="fixed inset-0 z-50 flex items-end justify-end p-4 sm:items-center sm:justify-center" role="presentation">
-      <button type="button" aria-label="Close menu sections" className="absolute inset-0 bg-black/40 motion-safe:animate-[fade-in_150ms_ease-out]" onClick={close} />
+      <button type="button" aria-label="Close menu sections" className="absolute inset-0 bg-scrim motion-safe:animate-[fade-in_150ms_ease-out]" onClick={close} />
       <div
         role="dialog"
         aria-modal="true"

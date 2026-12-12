@@ -116,7 +116,7 @@ export function StatTile({
 
 export function EmptyState({ icon: Icon, title, children }: { icon?: Icon; title: string; children?: ReactNode }) {
   return (
-    <div className="flex flex-col items-center justify-center gap-2 rounded-xl border border-dashed bg-muted/40 px-6 py-10 text-center">
+    <div className="flex flex-col items-center justify-center gap-2 rounded-2xl bg-muted/50 px-6 py-10 text-center">
       {Icon && (
         <span className="flex size-10 items-center justify-center rounded-full bg-card text-muted-foreground shadow-sm">
           <Icon className="size-5" aria-hidden />

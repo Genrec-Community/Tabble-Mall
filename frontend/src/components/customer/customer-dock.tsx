@@ -54,7 +54,7 @@ function LiveOrderPill() {
     <Link
       href={`/account/orders/${order.id}`}
       className={cn(
-        "pointer-events-auto mx-auto flex w-full max-w-md items-center gap-3 rounded-2xl border px-3.5 py-2.5 text-sm shadow-[0_10px_24px_-10px_rgb(60_40_20/0.3)] motion-safe:animate-[rise-in_300ms_cubic-bezier(0.2,0,0.3,1)]",
+        "pointer-events-auto mx-auto flex w-full max-w-md items-center gap-3 rounded-2xl border px-3.5 py-2.5 text-sm shadow-float motion-safe:animate-[rise-in_300ms_cubic-bezier(0.2,0,0.3,1)]",
         ready ? "border-status-ready/40 bg-status-ready/10" : "border-border bg-card",
       )}
     >

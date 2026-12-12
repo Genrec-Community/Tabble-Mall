@@ -47,7 +47,7 @@ export function OrgOverview() {
             <Link
               key={m.id}
               href={`/org/${orgId}/malls/${m.id}`}
-              className="group rounded-xl border bg-card p-4 shadow-sm transition-colors hover:border-primary/40"
+              className="group surface rounded-2xl p-4 lift"
             >
               <span className="flex items-start justify-between gap-3">
                 <span className="flex size-10 items-center justify-center rounded-lg bg-brand-tint text-brand-text">
