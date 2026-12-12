@@ -446,6 +446,8 @@ class OrderService:
         just created it. A payment for an order already given up is refunded in full."""
         if order.status is CustomerOrderStatus.PAID:
             return
+        if order.status is CustomerOrderStatus.PAYMENT_FAILED and order.payment_ref == payment_ref:
+            return  # this late payment is already being refunded (webhook and browser both tell us)
         store_orders = await self.repo.store_orders_of(order.id, lock=True)
         order.payment_ref = payment_ref
         self.session.add(

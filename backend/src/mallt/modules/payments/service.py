@@ -263,12 +263,42 @@ class PaymentsService:
         reference = f"so:{task.store_order_id}"
         if task.kind is TaskKind.TRANSFER:
             account_ref = task.account_ref or "unlinked"
+            siblings = [
+                t
+                for t in await self.repo.tasks_for_order(task.customer_order_id)
+                if t.store_order_id == task.store_order_id and t.id != task.id
+            ]
+            # The order was refunded while this transfer was failed (an admin pressed retry):
+            # the customer has the money back, so the store must not be paid for it.
+            order_refunded = any(
+                t.kind is TaskKind.REFUND and t.status is not TaskStatus.CANCELLED for t in siblings
+            )
             if task.attempts:  # an earlier attempt may have gone through
                 found = await self.provider.find_transfer(
                     payment_ref=task.payment_ref, account_ref=account_ref, reference=reference
                 )
                 if found:
+                    reversing = any(
+                        t.kind is TaskKind.REVERSAL
+                        and t.status in (TaskStatus.PENDING, TaskStatus.DONE)
+                        for t in siblings
+                    )
+                    if order_refunded and not reversing:  # it did reach the store: take it back
+                        self._task(
+                            TaskKind.REVERSAL,
+                            Owner(task.organization_id, task.mall_id, task.store_id),
+                            task.customer_order_id,
+                            task.store_order_id,
+                            task.payment_ref,
+                            task.amount_paise,
+                            task.account_ref,
+                        ).order_label = task.order_label
                     return MoneyResult(True, found)
+            if order_refunded:
+                task.status = TaskStatus.CANCELLED
+                task.last_error = "The order was refunded, so nothing is owed to the store"
+                await self.session.flush()
+                return None
             return await self.provider.transfer(
                 payment_ref=task.payment_ref,
                 account_ref=account_ref,
