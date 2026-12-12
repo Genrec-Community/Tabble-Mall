@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useParams } from "next/navigation";
 import { toast } from "sonner";
 import { ConfirmDialog } from "@/components/confirm-dialog";
+import { Panel } from "@/components/dash";
 import { DataTable, type Column } from "@/components/data-table";
 import { OrgSettingsForm } from "@/components/org/org-settings-form";
 import { Badge } from "@/components/ui/badge";
@@ -41,7 +42,7 @@ export function AdminOrgDetail() {
       <div>
         <Link href="/admin" className="text-sm text-muted-foreground underline-offset-4 hover:underline">← Organizations</Link>
         <div className="mt-2 flex items-center gap-3">
-          <h1 className="font-display text-[1.75rem] leading-tight font-semibold tracking-tight">{o.name}</h1>
+          <h1 className="font-display text-[1.875rem] leading-tight font-semibold tracking-tight">{o.name}</h1>
           <Badge variant={o.status === "active" ? "default" : "destructive"}>{o.status}</Badge>
           {o.status === "active" ? (
             <ConfirmDialog
@@ -61,18 +62,17 @@ export function AdminOrgDetail() {
         </p>
       </div>
 
-      <section className="space-y-3">
-        <h2 className="text-lg font-semibold">Settings</h2>
+      <Panel title="Settings" description="Rules that apply to every mall and store in this organization." className="max-w-2xl">
         <OrgSettingsForm
           key={`${o.name}-${o.accept_timeout_s}`}
           org={o}
           canEditSettings
           onSaved={(updated) => queryClient.setQueryData(["org", orgId], updated)}
         />
-      </section>
+      </Panel>
 
       <section className="space-y-3">
-        <h2 className="text-lg font-semibold">Malls</h2>
+        <h2 className="font-display text-lg font-semibold">Malls</h2>
         {malls.isLoading ? <p className="text-muted-foreground">Loading…</p> : <DataTable columns={mallColumns} rows={malls.data ?? []} rowKey={(m) => m.id} empty="No malls yet." />}
       </section>
     </div>

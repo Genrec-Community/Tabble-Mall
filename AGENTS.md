@@ -246,6 +246,17 @@ by the same targets (`uv run --no-project`); its releases are built per OS with 
 >   plum appears only in those waves. Dark cream is clear steps of plum-espresso (page, card,
 >   sidebar), not one brown. Light is the default look. Sideways rows fade at the right
 >   (`fade-right`).
+> - Finish pass (2026-12-11): quiet buttons (`variant="outline"`: Cancel, Rename, Print) are filled
+>   with `btn-quiet`, never outlined; staff cards are `surface rounded-2xl`, never `border bg-card`.
+>   Sign-in, welcome, "page not found" (`app/not-found.tsx`) and error (`app/error.tsx`) pages use
+>   the hero card with waves (`AuthFrame`, `StatusPage`) and follow the light/dark choice through
+>   `<ThemeMode/>`. Shadows and scrims are tokens too (`shadow-float`, `shadow-bar`, `focus-halo`,
+>   `bg-scrim`); no `rgb()` in a component.
+> - Luxury pass (owner, 2026-12-12: "premium and so luxurious"), all from theme.css tokens: cards are
+>   lit from above (`--card-surface`, `--card-sheen`) with a whisper of gold at the edge and deeper
+>   layered shadows; gradient buttons carry a sheen and glow (`--button-shadow`); one fine gilt line
+>   (`gilt`) tops the hero cards and the pickup code (`code-card`); icons sit in lit discs (`well`);
+>   inputs are filled, slightly sunk wells (`field`), 40px tall; buttons are 40px (44px `lg`).
 > - Kept from the taste-skill pass: sentence case (no tracked capitals), nothing under 13px
 >   (`text-xs` is 13px), buttons step up on hover and sink on press (`btn-motion`), a linked card
 >   lifts 2px and its photo (`zoom`) eases to 1.03, hover moves only for a fine pointer, and

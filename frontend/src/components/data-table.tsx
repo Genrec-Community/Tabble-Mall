@@ -22,12 +22,12 @@ export function DataTable<T>({
   bare?: boolean;
 }) {
   return (
-    <div className={bare ? undefined : "overflow-hidden rounded-xl border bg-card shadow-sm"}>
+    <div className={bare ? undefined : "surface overflow-hidden rounded-2xl"}>
     <Table>
       <TableHeader>
         <TableRow className="bg-muted/50 hover:bg-muted/50">
           {columns.map((c) => (
-            <TableHead key={c.header} className={`h-10 px-4 text-xs font-semibold text-muted-foreground ${c.className ?? ""}`}>
+            <TableHead key={c.header} className={`h-11 px-5 text-xs font-semibold text-muted-foreground ${c.className ?? ""}`}>
               {c.header}
             </TableHead>
           ))}
@@ -36,7 +36,7 @@ export function DataTable<T>({
       <TableBody>
         {rows.length === 0 ? (
           <TableRow>
-            <TableCell colSpan={columns.length} className="px-4 py-8 text-center text-muted-foreground">
+            <TableCell colSpan={columns.length} className="px-5 py-10 text-center text-muted-foreground">
               {empty}
             </TableCell>
           </TableRow>
@@ -44,7 +44,7 @@ export function DataTable<T>({
           rows.map((row) => (
             <TableRow key={rowKey(row)}>
               {columns.map((c) => (
-                <TableCell key={c.header} className={`px-4 py-3 ${c.className ?? ""}`}>
+                <TableCell key={c.header} className={`px-5 py-3.5 ${c.className ?? ""}`}>
                   {c.cell(row)}
                 </TableCell>
               ))}

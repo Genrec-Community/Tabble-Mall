@@ -127,12 +127,12 @@ export function OrdersBoard({ scope }: { scope: Scope }) {
         description="New orders appear here the moment they are paid. Move each one along as you cook."
         actions={
           <div className="flex flex-wrap gap-2">
-            <label className="flex h-11 cursor-pointer items-center gap-2 rounded-lg border bg-card px-3 text-sm font-medium shadow-xs">
+            <label className="chip flex h-11 cursor-pointer items-center gap-2 rounded-full px-4 text-sm font-medium">
               <input type="checkbox" className="size-4 accent-primary" checked={sound} onChange={(e) => setSound(e.target.checked)} />
               {sound ? <Bell className="size-4" aria-hidden /> : <BellOff className="size-4 text-muted-foreground" aria-hidden />}
               Sound alert for new orders
             </label>
-            <ThemeSwitch withLabel className="h-11 rounded-lg border bg-card shadow-xs" />
+            <ThemeSwitch withLabel className="chip h-11 px-4" />
           </div>
         }
       />
@@ -144,17 +144,17 @@ export function OrdersBoard({ scope }: { scope: Scope }) {
             .filter((o) => (col.statuses as readonly string[]).includes(o.status))
             .sort((a, b) => a.created_at.localeCompare(b.created_at));
           return (
-            <div key={col.title} className="overflow-hidden rounded-2xl border bg-muted/50" aria-label={col.title}>
+            <div key={col.title} className="overflow-hidden rounded-2xl bg-muted/60" aria-label={col.title}>
               <div className={`h-1 ${col.bar}`} aria-hidden />
               <div className="flex items-center justify-between px-4 pt-3 pb-2">
-                <h2 className="text-sm font-semibold ">{col.title}</h2>
-                <span className="num flex h-7 min-w-7 items-center justify-center rounded-lg border bg-card px-2 text-sm font-semibold">
+                <h2 className="font-display text-sm font-semibold">{col.title}</h2>
+                <span className="num flex h-7 min-w-7 items-center justify-center rounded-full bg-card px-2 text-sm font-semibold shadow-xs">
                   {inColumn.length}
                 </span>
               </div>
               <div className="space-y-3 px-3 pb-3">
               {inColumn.length === 0 && (
-                <p className="rounded-lg border border-dashed px-3 py-6 text-center text-sm text-muted-foreground">
+                <p className="rounded-xl bg-muted/50 px-3 py-6 text-center text-sm text-muted-foreground">
                   Nothing here. <span className="block text-xs">{col.hint}</span>
                 </p>
               )}
@@ -202,7 +202,7 @@ function OrderCard(props: {
   const age = ageLevel(waited, o.status);
   return (
     <article
-      className={`relative space-y-3 overflow-hidden rounded-xl border bg-card p-4 pl-5 shadow-sm before:absolute before:inset-y-0 before:left-0 before:w-1.5 ${age === "late" ? "before:bg-status-late" : (EDGE[o.status] ?? "")}`}
+      className={`relative space-y-3 overflow-hidden surface rounded-2xl p-4 pl-5 before:absolute before:inset-y-0 before:left-0 before:w-1.5 ${age === "late" ? "before:bg-status-late" : (EDGE[o.status] ?? "")}`}
       aria-label={`Order ${o.order_no}`}
     >
       <div className="flex items-start justify-between gap-2">

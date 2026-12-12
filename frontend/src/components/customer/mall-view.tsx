@@ -55,7 +55,7 @@ export function MallView({
   return (
     <main className="mx-auto w-full max-w-6xl space-y-4 px-4 pt-3 pb-4 sm:space-y-5 sm:pt-5">
       {/* A short welcome, so the search and the restaurants are on the first screen of a phone. */}
-      <header className="hero rounded-3xl">
+      <header className="hero gilt rounded-3xl">
         <HeroWaves />
         <div className="flex items-center gap-4 px-5 py-5 sm:gap-10 sm:px-10 sm:py-9">
           <div className="min-w-0 flex-1">

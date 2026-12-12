@@ -127,9 +127,12 @@ def pg_run(args: list[str], timeout: int, detach: bool = False) -> tuple[int, st
     """
     with tempfile.TemporaryFile("w+", encoding="utf-8", errors="replace") as out:
         try:
-            # detach (Windows): no console, so Ctrl+C or closing the window cannot crash the
-            # database mid-write; MallT stops it cleanly itself.
-            flags = 0x00000008 | 0x00000200 if (detach and WIN) else 0  # DETACHED | NEW_GROUP
+            # detach (Windows): give the database a console of its own that has no window, so
+            # Ctrl+C or closing a window cannot crash it mid-write; MallT stops it cleanly itself.
+            # Not DETACHED_PROCESS (no console at all): pg_ctl starts the server through cmd.exe,
+            # and Windows then opens a new *visible* console for it. Closing that stray window or
+            # tab ended the database ("terminated by exception 0xC000013A" in postgres.log).
+            flags = 0x08000000 | 0x00000200 if (detach and WIN) else 0  # NO_WINDOW | NEW_GROUP
             code = subprocess.run(
                 args,
                 stdin=subprocess.DEVNULL,
@@ -276,8 +279,9 @@ def wait_port_free(port: int, seconds: int) -> bool:
 
 
 def ensure_postgres_up(bin_dir: Path) -> None:
-    """The database can stop on its own after it started (seen on Windows: it was gone by the
-    time the demo was set up). Check it still answers, and start it again if not."""
+    """Safety net: check the database still answers, and start it again if not. (On Windows it
+    used to be gone by the time the demo was set up, because its console window was closed; see
+    pg_run.)"""
     if pg_ready(bin_dir, seconds=5):
         return
     say("  the database stopped by itself; starting it again")

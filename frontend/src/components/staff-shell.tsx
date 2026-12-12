@@ -110,7 +110,7 @@ function Frame({ label, nav, children }: { label: string; nav: NavItem[]; childr
   return (
     <SectionContext.Provider value={setSection}>
       <div className="min-h-dvh w-full bg-background lg:flex">
-        <aside className="sticky top-0 hidden h-dvh w-64 shrink-0 flex-col border-r bg-sidebar lg:flex print:hidden">
+        <aside className="sticky top-0 hidden h-dvh w-64 shrink-0 flex-col border-r border-card-edge bg-sidebar-surface lg:flex print:hidden">
           {sidebar}
         </aside>
 
@@ -132,7 +132,7 @@ function Frame({ label, nav, children }: { label: string; nav: NavItem[]; childr
             <div className="fixed inset-0 z-40 lg:hidden" role="dialog" aria-modal="true" aria-label="Menu">
               <button
                 type="button"
-                className="absolute inset-0 bg-black/45 animate-[fade-in_150ms_ease-out]"
+                className="absolute inset-0 bg-scrim animate-[fade-in_150ms_ease-out]"
                 aria-label="Close menu"
                 onClick={() => setOpen(false)}
               />
@@ -150,7 +150,7 @@ function Frame({ label, nav, children }: { label: string; nav: NavItem[]; childr
             </div>
           )}
 
-          <main className="mx-auto w-full max-w-6xl flex-1 space-y-6 px-4 py-6 sm:px-6 lg:px-10 lg:py-8 print:max-w-none print:p-0">
+          <main className="mx-auto w-full max-w-6xl flex-1 space-y-7 px-4 py-6 sm:px-6 lg:px-10 lg:py-10 print:max-w-none print:p-0">
             {children}
           </main>
         </div>
@@ -173,7 +173,7 @@ function NavLink({ item, onNavigate }: { item: NavItem; onNavigate: () => void }
       onClick={onNavigate}
       aria-current={active ? "page" : undefined}
       className={cn(
-        "flex h-10 items-center gap-3 rounded-lg px-3 text-sm font-medium text-muted-foreground transition-colors",
+        "flex h-10 items-center gap-3 rounded-xl px-3.5 text-sm font-medium text-muted-foreground transition-colors",
         "hover:bg-accent hover:text-foreground",
         active && "bg-nav-pill font-semibold text-nav-active-text hover:text-nav-active-text",
       )}

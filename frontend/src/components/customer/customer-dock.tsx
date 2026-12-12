@@ -54,7 +54,7 @@ function LiveOrderPill() {
     <Link
       href={`/account/orders/${order.id}`}
       className={cn(
-        "pointer-events-auto mx-auto flex w-full max-w-md items-center gap-3 rounded-2xl border px-3.5 py-2.5 text-sm shadow-[0_10px_24px_-10px_rgb(60_40_20/0.3)] motion-safe:animate-[rise-in_300ms_cubic-bezier(0.2,0,0.3,1)]",
+        "pointer-events-auto mx-auto flex w-full max-w-md items-center gap-3 rounded-2xl border px-3.5 py-2.5 text-sm shadow-float motion-safe:animate-[rise-in_300ms_cubic-bezier(0.2,0,0.3,1)]",
         ready ? "border-status-ready/40 bg-status-ready/10" : "border-border bg-card",
       )}
     >
@@ -97,7 +97,7 @@ function BottomNav({ mall }: { mall: string }) {
       : { href: `/account/login?next=${encodeURIComponent(pathname.startsWith("/account") ? home : pathname)}`, label: "Sign in", icon: UserRound, on: pathname === "/account/login" },
   ];
   return (
-    <nav aria-label="Main" className="pointer-events-auto border-t border-border bg-card lg:hidden">
+    <nav aria-label="Main" className="pointer-events-auto border-t border-card-edge bg-card shadow-bar lg:hidden">
       <ul className="mx-auto flex max-w-md">
         {tabs.map(({ href, label, icon: Icon, on, badge }) => (
           <li key={label} className="flex-1">
@@ -105,10 +105,11 @@ function BottomNav({ mall }: { mall: string }) {
               href={href}
               aria-current={on ? "page" : undefined}
               className={cn(
-                "flex min-h-14 flex-col items-center justify-center gap-0.5 text-[0.8125rem] font-semibold transition-colors",
+                "relative flex min-h-14 flex-col items-center justify-center gap-0.5 text-[0.8125rem] font-semibold transition-colors",
                 on ? "text-gold" : "text-muted-foreground hover:text-foreground",
               )}
             >
+              {on && <span className="bg-action absolute top-0 h-[3px] w-8 rounded-b-full" aria-hidden="true" />}
               <span className="relative">
                 <Icon className="size-5" aria-hidden="true" />
                 {!!badge && (

@@ -45,9 +45,9 @@
   color-scheme: light;
   --background: #fff7e6; /* Cream */
   --foreground: #3a1a10; /* espresso text, 14.8 */
-  --card: #fffdf9;
+  --card: #fffefb;
   --card-foreground: #3a1a10;
-  --popover: #fffdf9;
+  --popover: #fffefb;
   --popover-foreground: #3a1a10;
   --sidebar: #fffcf6;
   --primary: #ce4424; /* solid fallback for the action gradient; white label 4.7 */
@@ -55,7 +55,7 @@
   /* Action gradient (buttons, cart bar): saffron-red to spice red. White labels sit mid-button,
      where the colour is ~#CE4424 (4.7). */
   --primary-gradient: linear-gradient(120deg, #e0562a, #bf341e);
-  --primary-shadow: rgb(214 69 47 / 0.4);
+  --primary-shadow: rgb(214 69 47 / 0.55);
   --secondary: #f3e5d4; /* Dark Cream: quiet buttons, chips */
   --secondary-foreground: #3a1a10;
   --muted: #f3e5d4;
@@ -64,7 +64,7 @@
   --accent-foreground: #3a1a10;
   --destructive: #b91c1c;
   --border: #f2e4cd;
-  --input: #d9bfa0;
+  --input: #e7d2b4;
   --ring: #d6452f;
   /* Active sidebar item: a saffron-to-orange pill with dark text (8.1 / 5.2) */
   --nav-active: #f59e0b;
@@ -109,12 +109,29 @@
 
   /* Depth: soft, layered, warm shadows (never a hard grey edge) */
   --elev-sm:
-    0 1px 2px rgb(91 46 31 / 0.05), 0 2px 6px -2px rgb(91 46 31 / 0.06);
+    0 1px 1px rgb(91 46 31 / 0.04), 0 2px 6px -2px rgb(91 46 31 / 0.08);
   --elev-md:
-    0 2px 4px rgb(91 46 31 / 0.04), 0 12px 28px -12px rgb(91 46 31 / 0.2);
+    0 1px 1px rgb(91 46 31 / 0.04), 0 4px 8px -4px rgb(91 46 31 / 0.08),
+    0 18px 36px -18px rgb(120 60 20 / 0.26);
   --elev-lg:
-    0 4px 8px rgb(91 46 31 / 0.05), 0 24px 48px -20px rgb(91 46 31 / 0.3);
-  --card-edge: rgb(91 46 31 / 0.05); /* card outlines: a whisper, the shadow does the work */
+    0 1px 1px rgb(91 46 31 / 0.05), 0 8px 16px -8px rgb(91 46 31 / 0.12),
+    0 32px 56px -24px rgb(120 60 20 / 0.36);
+  --card-edge: rgb(190 140 80 / 0.16); /* a whisper of gold round a card; the shadow does the work */
+
+  /* Luxury details: cards are lit from above (a bright top edge over a barely-there gradient),
+     buttons have a sheen, and one fine gilt line finishes the hero and the pickup code. */
+  --card-surface: linear-gradient(180deg, #ffffff 0%, #fffcf5 100%);
+  --card-sheen: inset 0 1px 0 rgb(255 255 255 / 0.95);
+  --button-sheen: inset 0 1px 0 rgb(255 255 255 / 0.3), inset 0 -1px 0 rgb(90 20 8 / 0.18);
+  --gilt: linear-gradient(90deg, transparent, #f1c27a 22%, #f59e0b 50%, #f1c27a 78%, transparent);
+  --gilt-ring: rgb(226 168 84 / 0.55);
+  --well: linear-gradient(145deg, #fff1dc, #fbdcc2); /* the soft disc behind an icon */
+  --well-ring: inset 0 0 0 1px rgb(214 120 60 / 0.14), inset 0 1px 0 rgb(255 255 255 / 0.8);
+  --field: #fffaf1; /* inputs: a filled, slightly sunk well */
+  --field-shadow: inset 0 1px 2px rgb(91 46 31 / 0.07);
+  --nav-shadow: 0 1px 0 rgb(255 255 255 / 0.35) inset, 0 8px 16px -8px rgb(235 122 31 / 0.6);
+  --sidebar-surface: linear-gradient(180deg, #fffdf8 0%, #fff6e6 100%);
+  --code-surface: linear-gradient(160deg, #fffdf8 0%, #ffe9cf 100%); /* the pickup code card */
 
   /* The hero (mall page, dashboard greeting), as on the board: a bright cream card, dark Sora
      words, and saffron-to-spice waves flowing in from the corner as the accent. */
@@ -134,10 +151,20 @@
   --chip: #ffffff;
   --chip-shadow: 0 1px 2px rgb(91 46 31 / 0.06), 0 6px 14px -8px rgb(91 46 31 / 0.22);
 
+  /* Quiet buttons (Cancel, Rename, Print): filled, one step off the card, never outlined */
+  --quiet: #f8ebd9;
+  --quiet-hover: #f2dfc7;
+  /* Soft warm shadows for things that float over the page: toasts, the pay bar, focus halo */
+  --float-shadow: 0 10px 24px -10px rgb(91 46 31 / 0.3);
+  --bar-shadow: 0 -8px 24px -12px rgb(91 46 31 / 0.18);
+  --focus-halo: 0 0 0 4px rgb(214 69 47 / 0.15);
+  --scrim: rgb(58 26 16 / 0.45); /* behind dialogs and the phone menu */
+
   /* The board's flowing corner: a soft saffron and spice wash at the top right of every page */
   --page-glow:
     radial-gradient(46rem 22rem at 100% -6%, rgb(245 158 11 / 0.2), transparent 64%),
-    radial-gradient(30rem 16rem at 108% 4%, rgb(214 69 47 / 0.14), transparent 62%);
+    radial-gradient(30rem 16rem at 108% 4%, rgb(214 69 47 / 0.14), transparent 62%),
+    radial-gradient(40rem 26rem at -10% 110%, rgb(245 158 11 / 0.08), transparent 60%);
 
   /* Motion */
   /* Motion: quick in, quicker out; things answer the pointer, nothing moves on scroll */
@@ -149,11 +176,13 @@
   --lift: translateY(-2px); /* a card you can open */
   --photo-zoom: 1.03;
   --button-hover: brightness(0.93); /* a button steps toward the ink, and up 1px */
-  --button-shadow: 0 8px 18px -8px var(--primary-shadow); /* the soft glow under a gradient button */
+  /* A gradient button: sheen on top, a tight contact shadow, then the soft glow */
+  --button-shadow:
+    var(--button-sheen), 0 1px 2px rgb(120 40 16 / 0.28), 0 10px 22px -10px var(--primary-shadow);
 
   /* Type: size and tight tracking carry headings, not heavy weight */
   --heading-weight: 600;
-  --heading-tracking: -0.022em;
+  --heading-tracking: -0.028em;
   --label-size: 0.8125rem; /* 13px: the smallest text anywhere */
 
   /* Browser chrome colour on phones (lib/theme.ts THEME_COLOR must equal this) */
@@ -168,15 +197,15 @@
   --logo-ring: #6b1e3d;
   --background: #32141a; /* espresso */
   --foreground: #fff7e6; /* 12.6 */
-  --card: #48212a;
+  --card: #4a222b;
   --card-foreground: #fff7e6;
-  --popover: #48212a;
+  --popover: #4a222b;
   --popover-foreground: #fff7e6;
   --sidebar: #290e15; /* plum-brown */
   --primary: #f59e0b; /* saffron buttons with dark labels, 8.1 */
   --primary-foreground: #2e1209;
   --primary-gradient: linear-gradient(120deg, #f8ad2a, #eb7a1f);
-  --primary-shadow: rgb(20 6 4 / 0.5);
+  --primary-shadow: rgb(245 158 11 / 0.45);
   --secondary: #5a2b33;
   --secondary-foreground: #fff7e6;
   --muted: #3d1a21;
@@ -185,7 +214,7 @@
   --accent-foreground: #fff7e6;
   --destructive: #ff8a80;
   --border: #5c2d35;
-  --input: #8a5560;
+  --input: #7a4853;
   --ring: #f59e0b;
   --nav-active: #f59e0b;
   --nav-active-gradient: linear-gradient(120deg, #f8ad2a, #eb7a1f);
@@ -216,10 +245,22 @@
   --plate-glow: rgb(245 158 11 / 0.1);
   --plate-line: rgb(255 247 230 / 0.05);
   --hairline: #5c2d35;
-  --elev-sm: 0 1px 2px rgb(20 6 4 / 0.25);
-  --elev-md: 0 2px 4px rgb(20 6 4 / 0.2), 0 14px 30px -14px rgb(20 6 4 / 0.6);
-  --elev-lg: 0 4px 8px rgb(20 6 4 / 0.25), 0 26px 50px -22px rgb(20 6 4 / 0.7);
-  --card-edge: rgb(255 247 230 / 0.07);
+  --elev-sm: 0 1px 2px rgb(20 6 4 / 0.3);
+  --elev-md: 0 1px 2px rgb(20 6 4 / 0.3), 0 16px 32px -16px rgb(12 3 5 / 0.75);
+  --elev-lg: 0 2px 4px rgb(20 6 4 / 0.3), 0 30px 54px -22px rgb(12 3 5 / 0.85);
+  --card-edge: rgb(245 190 110 / 0.12);
+  --card-surface: linear-gradient(180deg, #54272f 0%, #45202a 100%);
+  --card-sheen: inset 0 1px 0 rgb(255 236 200 / 0.09);
+  --button-sheen: inset 0 1px 0 rgb(255 255 255 / 0.4), inset 0 -1px 0 rgb(120 50 0 / 0.25);
+  --gilt: linear-gradient(90deg, transparent, #b9792f 22%, #fbbf5a 50%, #b9792f 78%, transparent);
+  --gilt-ring: rgb(251 191 90 / 0.4);
+  --well: linear-gradient(145deg, #643039, #532730);
+  --well-ring: inset 0 0 0 1px rgb(251 191 90 / 0.14), inset 0 1px 0 rgb(255 236 200 / 0.08);
+  --field: #3a1820;
+  --field-shadow: inset 0 1px 2px rgb(10 3 5 / 0.45);
+  --nav-shadow: 0 1px 0 rgb(255 255 255 / 0.35) inset, 0 8px 18px -8px rgb(245 158 11 / 0.55);
+  --sidebar-surface: linear-gradient(180deg, #2e1018 0%, #240b12 100%);
+  --code-surface: linear-gradient(160deg, #5a2a33 0%, #3e1a23 100%);
   --hero-surface: linear-gradient(150deg, #4e2230 0%, #3a1520 100%);
   --hero-text: #fff7e6;
   --hero-soft: #e3cbb6;
@@ -232,6 +273,12 @@
   --photo-ring: #5a2b33;
   --chip: #48212a;
   --chip-shadow: 0 1px 2px rgb(10 3 5 / 0.3), 0 8px 16px -10px rgb(10 3 5 / 0.6);
+  --quiet: #5a2b33;
+  --quiet-hover: #6a343d;
+  --float-shadow: 0 10px 24px -10px rgb(10 3 5 / 0.7);
+  --bar-shadow: 0 -8px 24px -12px rgb(10 3 5 / 0.6);
+  --focus-halo: 0 0 0 4px rgb(245 158 11 / 0.2);
+  --scrim: rgb(16 5 8 / 0.6);
   --page-glow:
     radial-gradient(46rem 24rem at 100% -8%, rgb(214 69 47 / 0.3), transparent 64%),
     radial-gradient(40rem 22rem at -6% -6%, rgb(107 30 61 / 0.55), transparent 62%);

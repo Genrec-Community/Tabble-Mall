@@ -5,7 +5,8 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect } from "react";
 import { Store } from "lucide-react";
-import { PageHeader } from "@/components/dash";
+import { EmptyState, PageHeader } from "@/components/dash";
+import { Button } from "@/components/ui/button";
 import { storesGetStore } from "@/lib/api";
 import { unwrap } from "@/lib/api-error";
 import { useStaffSession } from "@/lib/auth/staff-session";
@@ -30,10 +31,15 @@ export function StorePicker() {
   if (onlyStoreId) return <p className="text-muted-foreground">Loading…</p>;
   if (storeIds.length === 0) {
     return (
-      <p className="text-muted-foreground">
-        You do not work at a specific store. Stores are managed from their mall in the{" "}
-        <Link className="underline" href="/org">organization dashboard</Link>.
-      </p>
+      <section className="space-y-6">
+        <PageHeader title="My stores" description="The stores you work at." />
+        <EmptyState icon={Store} title="You are not on a store's team">
+          <p>Stores are managed from their mall. Open a mall to see its stores.</p>
+          <Button asChild className="mt-4">
+            <Link href="/org">Go to your organizations</Link>
+          </Button>
+        </EmptyState>
+      </section>
     );
   }
   return (
@@ -42,8 +48,8 @@ export function StorePicker() {
       <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {stores.map((q, i) => (
           <li key={storeIds[i]}>
-            <Link className="flex items-center gap-3 rounded-xl border bg-card p-4 font-semibold shadow-sm hover:border-primary/40" href={`/store/${storeIds[i]}`}>
-              <span className="flex size-10 items-center justify-center rounded-lg bg-brand-tint text-brand-text"><Store className="size-5" aria-hidden /></span>
+            <Link className="surface lift flex items-center gap-3 rounded-2xl p-4 font-semibold" href={`/store/${storeIds[i]}`}>
+              <span className="flex size-10 items-center justify-center rounded-full well"><Store className="size-5" aria-hidden /></span>
               {q.data?.name ?? "Store"}
             </Link>
           </li>
