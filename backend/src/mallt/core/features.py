@@ -70,6 +70,14 @@ FEATURES: dict[str, FeatureDef] = {
             False,
             "customers",
         ),
+        FeatureDef(
+            "swiggy_delivery",
+            "Delivery by Swiggy",
+            "Customers away from the mall sign in to Swiggy and get food delivered. Swiggy takes "
+            "and delivers the order; it never appears in MallT. Needs Swiggy's approval.",
+            False,
+            "customers",
+        ),
         # Store tools.
         FeatureDef(
             "auto_sold_out",

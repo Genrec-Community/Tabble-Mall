@@ -41,6 +41,8 @@ from mallt.modules.platform.router import public_router as features_router
 from mallt.modules.printing.router import router as printing_router
 from mallt.modules.printing.ws import serve_agent
 from mallt.modules.staff.router import router as staff_mgmt_router
+from mallt.modules.swiggy.client import SwiggyClient
+from mallt.modules.swiggy.router import router as swiggy_router
 from mallt.modules.tenancy.router import routers as tenancy_routers
 
 
@@ -98,6 +100,9 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.state.sms = make_sms_sender(settings)
     app.state.google = make_google_verifier(settings)
     app.state.notify = Channels(settings, make_whatsapp(settings))
+    app.state.swiggy = SwiggyClient(
+        settings.swiggy_mcp_url, client_name=settings.swiggy_client_name
+    )
     app.state.session_factory = async_sessionmaker(engine, expire_on_commit=False)
     app.add_middleware(
         CORSMiddleware,
@@ -128,6 +133,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(payments_router)
     app.include_router(features_router)
     app.include_router(owner_router)
+    app.include_router(swiggy_router)
 
     @app.websocket("/ws/print-agent")
     async def print_agent_socket(websocket: WebSocket) -> None:

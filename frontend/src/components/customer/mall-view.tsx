@@ -2,6 +2,7 @@ import { HeroWaves } from "@/components/hero";
 import type { MallRatingsOut, PopularItemOut, PublicMallOut, PublicOffersOut, PublicStoreCardOut } from "@/lib/api";
 import { OffersStrip } from "@/components/customer/offers-strip";
 import { bestOffer, offerHeadline } from "@/lib/offers";
+import { SwiggyEntry } from "@/components/customer/swiggy-entry";
 import { MallBrowser, type FeaturedPlacement } from "@/components/customer/mall-browser";
 import type { StoreBadge } from "@/components/customer/restaurant-card";
 
@@ -40,6 +41,7 @@ export function MallView({
   featured,
   offers,
   ratings,
+  delivery = false,
 }: {
   mall: PublicMallOut;
   stores: PublicStoreCardOut[];
@@ -47,6 +49,8 @@ export function MallView({
   featured?: FeaturedPlacement;
   offers?: PublicOffersOut;
   ratings?: MallRatingsOut;
+  /** The owner's "Delivery by Swiggy" switch. */
+  delivery?: boolean;
 }) {
   const list = storeCards(mall, stores);
   const badges = storeBadges(offers, ratings);
@@ -73,6 +77,7 @@ export function MallView({
           )}
         </div>
       </header>
+      {delivery && list.length > 0 && <SwiggyEntry mallSlug={mall.slug} />}
       {list.length === 0 ? (
         <p className="text-muted-foreground">
           No stores are open here yet. Please check back soon.

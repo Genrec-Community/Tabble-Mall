@@ -5,9 +5,9 @@
 import type { AuthKind } from "@/lib/auth/token-store";
 
 // Which kind of person calls a URL decides which access token goes with it. Customer routes are
-// the customer auth routes, the cart and checkout of a mall (addressed by slug), and "my orders".
+// the customer auth routes, delivery by Swiggy, the cart and checkout of a mall (addressed by slug), and "my orders".
 // Staff routes that look similar (/stores/…/orders, /malls/<id>/orders) never match.
-const CUSTOMER_URL = /\/api\/v1\/(auth\/customer|customer\/|orders(\/|\?|$)|malls\/[^/]+\/(cart|checkout)(\/|\?|$))/;
+const CUSTOMER_URL = /\/api\/v1\/(auth\/customer|customer\/|swiggy\/|orders(\/|\?|$)|malls\/[^/]+\/(cart|checkout)(\/|\?|$))/;
 
 export function kindForUrl(url: string): AuthKind {
   return CUSTOMER_URL.test(url) ? "customer" : "staff";

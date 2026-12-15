@@ -72,6 +72,16 @@ class Settings(BaseSettings):
     whatsapp_meta_phone_number_id: str = ""
     whatsapp_template_language: str = "en"
 
+    # Food delivery by Swiggy (Swiggy Builders Club MCP). Off until the owner switches on the
+    # "swiggy_delivery" feature. "https://mcp-staging.swiggy.com" is Swiggy's test server.
+    swiggy_mcp_url: str = "https://mcp.swiggy.com"
+    swiggy_client_name: str = "MallT"
+    # Where Swiggy sends the customer back after sign-in. Empty = PUBLIC_SITE_URL +
+    # /delivery/swiggy/callback. Swiggy must allowlist it (http://localhost needs no approval).
+    swiggy_redirect_uri: str = ""
+    # Encrypts customers' Swiggy tokens at rest. Empty = derived from JWT_SECRET.
+    swiggy_token_key: str = ""
+
     @model_validator(mode="after")
     def _prod_must_be_safe(self) -> "Settings":
         if self.env != "prod":

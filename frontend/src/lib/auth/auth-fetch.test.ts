@@ -24,6 +24,7 @@ describe("kindForUrl", () => {
   it("routes customer endpoints to the customer session and everything else to staff", () => {
     expect(kindForUrl("http://x/api/v1/auth/customer/me")).toBe("customer");
     expect(kindForUrl("http://x/api/v1/customer/orders")).toBe("customer");
+    expect(kindForUrl("http://x/api/v1/swiggy/status")).toBe("customer");
     expect(kindForUrl("http://x/api/v1/malls/phoenix/cart")).toBe("customer");
     expect(kindForUrl("http://x/api/v1/malls/phoenix/cart/lines/abc")).toBe("customer");
     expect(kindForUrl("http://x/api/v1/malls/phoenix/checkout")).toBe("customer");

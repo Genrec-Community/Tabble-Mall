@@ -4104,6 +4104,412 @@ export type StoreUpdate = {
 };
 
 /**
+ * SwiggyAddressOut
+ */
+export type SwiggyAddressOut = {
+    /**
+     * Id
+     */
+    id: string;
+    /**
+     * Label
+     */
+    label: string | null;
+    /**
+     * Line
+     */
+    line: string;
+};
+
+/**
+ * SwiggyAddressesOut
+ */
+export type SwiggyAddressesOut = {
+    /**
+     * Addresses
+     */
+    addresses: Array<SwiggyAddressOut>;
+    /**
+     * Default Address Id
+     */
+    default_address_id: string | null;
+    /**
+     * Has More
+     */
+    has_more: boolean;
+};
+
+/**
+ * SwiggyCallbackIn
+ */
+export type SwiggyCallbackIn = {
+    /**
+     * Code
+     */
+    code: string;
+    /**
+     * State
+     */
+    state: string;
+};
+
+/**
+ * SwiggyCallbackOut
+ */
+export type SwiggyCallbackOut = {
+    /**
+     * Return To
+     */
+    return_to: string;
+};
+
+/**
+ * SwiggyCartIn
+ */
+export type SwiggyCartIn = {
+    /**
+     * Address Id
+     */
+    address_id: string;
+    /**
+     * Items
+     */
+    items: Array<SwiggyCartLineIn>;
+    /**
+     * Restaurant Id
+     */
+    restaurant_id: string;
+    /**
+     * Restaurant Name
+     */
+    restaurant_name: string;
+};
+
+/**
+ * SwiggyCartLineIn
+ */
+export type SwiggyCartLineIn = {
+    /**
+     * Menu Item Id
+     */
+    menu_item_id: string;
+    /**
+     * Quantity
+     */
+    quantity: number;
+};
+
+/**
+ * SwiggyCartLineOut
+ */
+export type SwiggyCartLineOut = {
+    /**
+     * In Stock
+     */
+    in_stock: boolean;
+    /**
+     * Menu Item Id
+     */
+    menu_item_id: string;
+    /**
+     * Name
+     */
+    name: string;
+    /**
+     * Quantity
+     */
+    quantity: number;
+    /**
+     * Total Paise
+     */
+    total_paise: number;
+};
+
+/**
+ * SwiggyCartOut
+ */
+export type SwiggyCartOut = {
+    /**
+     * Can Order
+     */
+    can_order: boolean;
+    /**
+     * Cash Available
+     */
+    cash_available: boolean;
+    /**
+     * Delivery Paise
+     */
+    delivery_paise: number;
+    /**
+     * Item Total Paise
+     */
+    item_total_paise: number;
+    /**
+     * Items
+     */
+    items: Array<SwiggyCartLineOut>;
+    /**
+     * Max Order Paise
+     */
+    max_order_paise: number;
+    /**
+     * Restaurant Id
+     */
+    restaurant_id: string | null;
+    /**
+     * Restaurant Name
+     */
+    restaurant_name: string | null;
+    /**
+     * Taxes Paise
+     */
+    taxes_paise: number;
+    /**
+     * To Pay Paise
+     */
+    to_pay_paise: number;
+};
+
+/**
+ * SwiggyCategoryOut
+ */
+export type SwiggyCategoryOut = {
+    /**
+     * Items
+     */
+    items: Array<SwiggyDishOut>;
+    /**
+     * More On Swiggy
+     */
+    more_on_swiggy: boolean;
+    /**
+     * Title
+     */
+    title: string;
+};
+
+/**
+ * SwiggyConnectIn
+ */
+export type SwiggyConnectIn = {
+    /**
+     * Return To
+     */
+    return_to?: string;
+};
+
+/**
+ * SwiggyConnectOut
+ */
+export type SwiggyConnectOut = {
+    /**
+     * Authorize Url
+     */
+    authorize_url: string;
+};
+
+/**
+ * SwiggyDishOut
+ */
+export type SwiggyDishOut = {
+    /**
+     * Customisable
+     */
+    customisable: boolean;
+    /**
+     * Description
+     */
+    description: string | null;
+    /**
+     * Id
+     */
+    id: string;
+    /**
+     * Image Url
+     */
+    image_url: string | null;
+    /**
+     * In Stock
+     */
+    in_stock: boolean;
+    /**
+     * Is Veg
+     */
+    is_veg: boolean | null;
+    /**
+     * Name
+     */
+    name: string;
+    /**
+     * Price Paise
+     */
+    price_paise: number | null;
+};
+
+/**
+ * SwiggyMenuOut
+ */
+export type SwiggyMenuOut = {
+    /**
+     * Categories
+     */
+    categories: Array<SwiggyCategoryOut>;
+    /**
+     * Has More
+     */
+    has_more: boolean;
+    /**
+     * Open
+     */
+    open: boolean;
+    /**
+     * Page
+     */
+    page: number;
+    /**
+     * Restaurant Id
+     */
+    restaurant_id: string;
+    /**
+     * Restaurant Name
+     */
+    restaurant_name: string;
+};
+
+/**
+ * SwiggyOrderIn
+ */
+export type SwiggyOrderIn = {
+    /**
+     * Address Id
+     */
+    address_id: string;
+    /**
+     * Confirmed To Pay Paise
+     */
+    confirmed_to_pay_paise: number;
+};
+
+/**
+ * SwiggyOrderOut
+ */
+export type SwiggyOrderOut = {
+    /**
+     * Eta
+     */
+    eta: string | null;
+    /**
+     * Order Id
+     */
+    order_id: string;
+    /**
+     * Restaurant Name
+     */
+    restaurant_name: string | null;
+    /**
+     * Status
+     */
+    status: string;
+    /**
+     * Total Paise
+     */
+    total_paise: number | null;
+    /**
+     * Track Url
+     */
+    track_url: string;
+};
+
+/**
+ * SwiggyRestaurantOut
+ */
+export type SwiggyRestaurantOut = {
+    /**
+     * Area
+     */
+    area: string | null;
+    /**
+     * Cuisines
+     */
+    cuisines: Array<string>;
+    /**
+     * Delivery Time
+     */
+    delivery_time: string | null;
+    /**
+     * Id
+     */
+    id: string;
+    /**
+     * Image Url
+     */
+    image_url: string | null;
+    /**
+     * Name
+     */
+    name: string;
+    /**
+     * Open
+     */
+    open: boolean;
+    /**
+     * Rating
+     */
+    rating: number | null;
+};
+
+/**
+ * SwiggyRestaurantsOut
+ */
+export type SwiggyRestaurantsOut = {
+    /**
+     * Restaurants
+     */
+    restaurants: Array<SwiggyRestaurantOut>;
+};
+
+/**
+ * SwiggyStatusOut
+ */
+export type SwiggyStatusOut = {
+    /**
+     * Connected
+     */
+    connected: boolean;
+};
+
+/**
+ * SwiggyTrackOut
+ */
+export type SwiggyTrackOut = {
+    /**
+     * Eta
+     */
+    eta: string | null;
+    /**
+     * Order Id
+     */
+    order_id: string;
+    /**
+     * Status
+     */
+    status: string;
+    /**
+     * Subtitle
+     */
+    subtitle: string | null;
+    /**
+     * Title
+     */
+    title: string | null;
+    /**
+     * Track Url
+     */
+    track_url: string;
+};
+
+/**
  * TaskKind
  */
 export type TaskKind = 'transfer' | 'reversal' | 'refund';
@@ -8914,3 +9320,284 @@ export type StoresSuspendStoreResponses = {
 };
 
 export type StoresSuspendStoreResponse = StoresSuspendStoreResponses[keyof StoresSuspendStoreResponses];
+
+export type SwiggyAddressesData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/api/v1/swiggy/addresses';
+};
+
+export type SwiggyAddressesResponses = {
+    /**
+     * Successful Response
+     */
+    200: SwiggyAddressesOut;
+};
+
+export type SwiggyAddressesResponse = SwiggyAddressesResponses[keyof SwiggyAddressesResponses];
+
+export type SwiggyCallbackData = {
+    body: SwiggyCallbackIn;
+    path?: never;
+    query?: never;
+    url: '/api/v1/swiggy/callback';
+};
+
+export type SwiggyCallbackErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type SwiggyCallbackError = SwiggyCallbackErrors[keyof SwiggyCallbackErrors];
+
+export type SwiggyCallbackResponses = {
+    /**
+     * Successful Response
+     */
+    200: SwiggyCallbackOut;
+};
+
+export type SwiggyCallbackResponse = SwiggyCallbackResponses[keyof SwiggyCallbackResponses];
+
+export type SwiggyGetCartData = {
+    body?: never;
+    path?: never;
+    query: {
+        /**
+         * Address Id
+         */
+        address_id: string;
+    };
+    url: '/api/v1/swiggy/cart';
+};
+
+export type SwiggyGetCartErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type SwiggyGetCartError = SwiggyGetCartErrors[keyof SwiggyGetCartErrors];
+
+export type SwiggyGetCartResponses = {
+    /**
+     * Successful Response
+     */
+    200: SwiggyCartOut;
+};
+
+export type SwiggyGetCartResponse = SwiggyGetCartResponses[keyof SwiggyGetCartResponses];
+
+export type SwiggySetCartData = {
+    body: SwiggyCartIn;
+    path?: never;
+    query?: never;
+    url: '/api/v1/swiggy/cart';
+};
+
+export type SwiggySetCartErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type SwiggySetCartError = SwiggySetCartErrors[keyof SwiggySetCartErrors];
+
+export type SwiggySetCartResponses = {
+    /**
+     * Successful Response
+     */
+    200: SwiggyCartOut;
+};
+
+export type SwiggySetCartResponse = SwiggySetCartResponses[keyof SwiggySetCartResponses];
+
+export type SwiggyConnectData = {
+    body: SwiggyConnectIn;
+    path?: never;
+    query?: never;
+    url: '/api/v1/swiggy/connect';
+};
+
+export type SwiggyConnectErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type SwiggyConnectError = SwiggyConnectErrors[keyof SwiggyConnectErrors];
+
+export type SwiggyConnectResponses = {
+    /**
+     * Successful Response
+     */
+    200: SwiggyConnectOut;
+};
+
+export type SwiggyConnectResponse = SwiggyConnectResponses[keyof SwiggyConnectResponses];
+
+export type SwiggyDisconnectData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/api/v1/swiggy/disconnect';
+};
+
+export type SwiggyDisconnectResponses = {
+    /**
+     * Successful Response
+     */
+    204: void;
+};
+
+export type SwiggyDisconnectResponse = SwiggyDisconnectResponses[keyof SwiggyDisconnectResponses];
+
+export type SwiggyPlaceOrderData = {
+    body: SwiggyOrderIn;
+    path?: never;
+    query?: never;
+    url: '/api/v1/swiggy/orders';
+};
+
+export type SwiggyPlaceOrderErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type SwiggyPlaceOrderError = SwiggyPlaceOrderErrors[keyof SwiggyPlaceOrderErrors];
+
+export type SwiggyPlaceOrderResponses = {
+    /**
+     * Successful Response
+     */
+    201: SwiggyOrderOut;
+};
+
+export type SwiggyPlaceOrderResponse = SwiggyPlaceOrderResponses[keyof SwiggyPlaceOrderResponses];
+
+export type SwiggyTrackData = {
+    body?: never;
+    path: {
+        /**
+         * Order Id
+         */
+        order_id: string;
+    };
+    query?: never;
+    url: '/api/v1/swiggy/orders/{order_id}';
+};
+
+export type SwiggyTrackErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type SwiggyTrackError = SwiggyTrackErrors[keyof SwiggyTrackErrors];
+
+export type SwiggyTrackResponses = {
+    /**
+     * Successful Response
+     */
+    200: SwiggyTrackOut;
+};
+
+export type SwiggyTrackResponse = SwiggyTrackResponses[keyof SwiggyTrackResponses];
+
+export type SwiggyRestaurantsData = {
+    body?: never;
+    path?: never;
+    query: {
+        /**
+         * Address Id
+         */
+        address_id: string;
+        /**
+         * Query
+         */
+        query: string;
+    };
+    url: '/api/v1/swiggy/restaurants';
+};
+
+export type SwiggyRestaurantsErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type SwiggyRestaurantsError = SwiggyRestaurantsErrors[keyof SwiggyRestaurantsErrors];
+
+export type SwiggyRestaurantsResponses = {
+    /**
+     * Successful Response
+     */
+    200: SwiggyRestaurantsOut;
+};
+
+export type SwiggyRestaurantsResponse = SwiggyRestaurantsResponses[keyof SwiggyRestaurantsResponses];
+
+export type SwiggyMenuData = {
+    body?: never;
+    path: {
+        /**
+         * Restaurant Id
+         */
+        restaurant_id: string;
+    };
+    query: {
+        /**
+         * Address Id
+         */
+        address_id: string;
+        /**
+         * Page
+         */
+        page?: number;
+    };
+    url: '/api/v1/swiggy/restaurants/{restaurant_id}/menu';
+};
+
+export type SwiggyMenuErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type SwiggyMenuError = SwiggyMenuErrors[keyof SwiggyMenuErrors];
+
+export type SwiggyMenuResponses = {
+    /**
+     * Successful Response
+     */
+    200: SwiggyMenuOut;
+};
+
+export type SwiggyMenuResponse = SwiggyMenuResponses[keyof SwiggyMenuResponses];
+
+export type SwiggyGetStatusData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/api/v1/swiggy/status';
+};
+
+export type SwiggyGetStatusResponses = {
+    /**
+     * Successful Response
+     */
+    200: SwiggyStatusOut;
+};
+
+export type SwiggyGetStatusResponse = SwiggyGetStatusResponses[keyof SwiggyGetStatusResponses];

@@ -21,7 +21,10 @@ MallT is a multi-tenant mall ordering platform.
   **Zoho Payments Split** and each store receives its whole share minus its own gateway fee
   (payments reopened 2026-11-23; design in
   [`docs/superpowers/specs/2026-11-23-zoho-split-payments.md`](docs/superpowers/specs/2026-11-23-zoho-split-payments.md)).
-- **Fulfilment:** v1 is **pickup only**. There is no delivery.
+- **Fulfilment:** v1 is **pickup only**. MallT itself delivers nothing. The one exception is
+  **Delivery by Swiggy** (owner, 2026-12-15; off by default): a customer signs in to their own
+  Swiggy account and Swiggy takes, delivers and bills the order. See
+  [`docs/superpowers/specs/2026-12-15-swiggy-delivery.md`](docs/superpowers/specs/2026-12-15-swiggy-delivery.md).
 - **Printing:** each store prints a KOT and a bill through a desktop `print-agent/` on its counter
   PC (spec §14). Printing never blocks ordering.
 
@@ -49,7 +52,7 @@ backend/
   src/mallt/
     main.py                  # app factory, router mounting
     core/                    # config, db, redis, security, storage, errors, logging, rbac
-    modules/<domain>/        # iam, tenancy, catalog, orders, payments, printing, audit
+    modules/<domain>/        # iam, tenancy, catalog, orders, payments, printing, audit, swiggy
       router.py              # HTTP only: parse → call service → serialize
       schemas.py             # Pydantic request/response models
       service.py             # business rules + authorization checks
@@ -213,6 +216,14 @@ by the same targets (`uv run --no-project`); its releases are built per OS with 
   2. The API stores only the key.
   3. Images are served from the CDN URL.
 
+- **Delivery by Swiggy** (`modules/swiggy`, feature switch `swiggy_delivery`): MallT only relays
+  the customer's own Swiggy account through Swiggy's MCP servers. Their rules are ours: no order
+  without the customer confirming items and total; `place_food_order` is never retried; menus and
+  prices are fetched live and never stored, compared or exported; every Swiggy screen shows the
+  square logo with "Powered by Swiggy" (`PoweredBySwiggy`), unaltered; never say "official" or
+  "certified". A Swiggy order is not a MallT order: no StoreOrder, no pickup code, no payment, no
+  report line. The customer's Swiggy token is kept encrypted in `KV` and never logged.
+
 - **Printing rules** (from the Tabble reference): the agent dials out and the store comes from its
   authenticated row; the job id is the idempotency key (record on disk, then ack, and ack an
   already-printed job without reprinting); a KOT contains no prices; a bill is per StoreOrder and
@@ -343,7 +354,8 @@ by the same targets (`uv run --no-project`); its releases are built per OS with 
 
 ## 11. Things to never do
 
-- Build delivery or a native app before they are reopened.
+- Build MallT's own delivery or a native app before they are reopened (Delivery by Swiggy, where
+  Swiggy does the delivering, is the one approved exception).
 - Put permissions in JWTs, or skip the service-layer authorization check.
 - Use floats for money.
 - Let the API stream image bytes, or render store-supplied HTML or CSS.
