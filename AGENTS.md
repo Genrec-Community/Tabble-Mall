@@ -179,6 +179,13 @@ by the same targets (`uv run --no-project`); its releases are built per OS with 
 - **Anything that changes roles, status or passwords must call `AuthzService.invalidate(staff_id)`**
   (Redis caches a principal for 60 s). It clears the cache now *and again after commit*
   (`defer_after_commit`); use that helper for any cache you invalidate from inside a request. Tests that change those by raw SQL must call it too.
+- **Deleting asks for a password** (owner, 2026-12-22). Every permanent delete (organization, mall,
+  store, category, dish, offer, combo) needs a one-use `X-Confirm-Token` header from
+  `POST /auth/staff/confirm`, which checks the signed-in person's own password (`iam/stepup.py`: 2
+  minutes, 10 tries per 15 minutes). Organizations, malls and stores can be deleted by a platform
+  admin only, never while an order is open or money is moving, and are hidden (`deleted_at`), so past
+  orders and the audit log stay. In the UI every delete goes through `DeleteDialog`. See
+  [`2026-12-22-redesign-and-deletes.md`](docs/superpowers/specs/2026-12-22-redesign-and-deletes.md).
 - **Audit:** every staff mutation writes an append-only audit log row.
 - **Tests:** every new tenant-scoped endpoint gets a **cross-tenant test**.
   Staff of org A must get 404 (not 403) for org B's resources, so the
@@ -268,6 +275,15 @@ by the same targets (`uv run --no-project`); its releases are built per OS with 
 >   layered shadows; gradient buttons carry a sheen and glow (`--button-shadow`); one fine gilt line
 >   (`gilt`) tops the hero cards and the pickup code (`code-card`); icons sit in lit discs (`well`);
 >   inputs are filled, slightly sunk wells (`field`), 40px tall; buttons are 40px (44px `lg`).
+> - Layout (owner, 2026-12-22: "redesign the layout"). **Customer:** the mall page opens on a
+>   full-width `hero hero-band` with a two-line headline (second line spice red), a big plate photo
+>   and the search in it; restaurants are photo cards with the offer on the photo; offers are
+>   coloured tiles (`tile-1..3`). A restaurant is a full-width photo with a sheet over it on a phone,
+>   and three columns on a wide screen (sections, dishes, `CartPanel`). The bill is a `receipt`, the
+>   pickup code a perforated `ticket`. The phone's tab bar floats (`dock`); the cart page replaces it
+>   with its `pay-bar`. **Staff:** `StaffShell` has a place switcher, a top bar with "Go to…"
+>   (Ctrl K) and a phone tab bar; store and organization homes are live dashboards (period switch,
+>   tiles with the change, orders by hour, what is open now).
 > - Kept from the taste-skill pass: sentence case (no tracked capitals), nothing under 13px
 >   (`text-xs` is 13px), buttons step up on hover and sink on press (`btn-motion`), a linked card
 >   lifts 2px and its photo (`zoom`) eases to 1.03, hover moves only for a fine pointer, and

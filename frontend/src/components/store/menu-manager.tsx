@@ -203,7 +203,7 @@ export function MenuManager() {
                         {p.variants.map((v) => `${p.variants.length > 1 ? `${v.name} ` : ""}${formatPaise(v.price_paise)}${p.stock_mode === "counted" ? ` (${v.stock_count} left)` : ""}`).join(" · ")}
                       </p>
                       {off && <p className="mt-1.5">{today ? <Pill tone="preparing">Sold out today · back tomorrow</Pill> : <Pill tone="bad">Sold out</Pill>}</p>}
-                      <div className="mt-auto flex flex-wrap items-center gap-1.5 pt-3">
+                      <div className="mt-auto -me-2 flex items-center gap-1.5 pt-3 max-sm:[&_[data-size=sm]]:px-2.5">
                         {canStock && today && <Button size="sm" variant="outline" onClick={() => soldOutToday.mutate({ p, on: false })} aria-label={`Back on sale: ${p.name}`}>Back on sale</Button>}
                         {canStock && features.on("auto_sold_out") && p.is_available && !today && <Button size="sm" variant="outline" onClick={() => soldOutToday.mutate({ p, on: true })} aria-label={`Sold out today: ${p.name}`}>Sold out today</Button>}
                         {canWrite && <Button size="sm" variant="outline" aria-label={`Edit ${p.name}`} onClick={() => setEditing(p)}><Pencil aria-hidden />Edit</Button>}
