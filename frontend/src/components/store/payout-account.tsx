@@ -1,6 +1,7 @@
 "use client";
 
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { PageHeader } from "@/components/dash";
 import { useState, type FormEvent } from "react";
 import { toast } from "sonner";
 import { useStoreScope } from "@/components/store/use-store-scope";
@@ -61,13 +62,10 @@ export function PayoutAccount() {
 
   return (
     <div className="max-w-2xl space-y-6">
-      <div className="space-y-1">
-        <h1 className="font-display text-[1.875rem] leading-tight font-semibold tracking-tight">Payouts</h1>
-        <p className="text-sm text-muted-foreground">
+      <PageHeader title="Payouts" description={<>
           Customers pay once for their whole cart. Your share (your items minus a 0.50% payment gateway fee on your part; MallT keeps nothing) is sent to this
           bank account through Zoho Payments as soon as each order is paid. If an order is refunded, your transfer for it is taken back and the customer gets that amount; the fee is not refunded. Your store can take orders once the account is active.
-        </p>
-      </div>
+        </>} />
       {a && (
         <section className="space-y-2 surface rounded-2xl p-5" aria-label="Current payout account">
           <div className="flex items-center justify-between gap-2">

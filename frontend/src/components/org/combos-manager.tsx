@@ -3,6 +3,8 @@
 import { useMutation, useQueries, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { toast } from "sonner";
+import { Trash2 } from "lucide-react";
+import { DeleteDialog } from "@/components/delete-dialog";
 import { NativeSelect } from "@/components/native-select";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -80,11 +82,6 @@ export function CombosManager({ mallId, stores, canWrite, onChanged }: { mallId:
     onSuccess: done,
     onError: fail,
   });
-  const remove = useMutation({
-    mutationFn: async (id: string) => ensureOk(await offersDeleteCombo({ path: { mall_id: mallId, combo_id: id } })),
-    onSuccess: done,
-    onError: fail,
-  });
 
   const add = () => {
     const d = dishes.find((x) => x.id === pick);
@@ -102,7 +99,7 @@ export function CombosManager({ mallId, stores, canWrite, onChanged }: { mallId:
   return (
     <section className="space-y-3" aria-labelledby="combos-heading">
       <div>
-        <h2 id="combos-heading" className="text-lg font-semibold">Combos</h2>
+        <h2 id="combos-heading" className="font-display text-xl font-semibold">Combos</h2>
         <p className="text-sm text-muted-foreground">
           Dishes from any restaurants here for one price. The saving is shared by those restaurants in proportion to their dishes&apos; prices; MallT takes nothing.
         </p>
@@ -110,7 +107,7 @@ export function CombosManager({ mallId, stores, canWrite, onChanged }: { mallId:
       <ul className="space-y-2" aria-label="Combos">
         {combos.data?.length === 0 && <li className="text-sm text-muted-foreground">No combos yet.</li>}
         {combos.data?.map((c: ComboOut) => (
-          <li key={c.id} className="flex flex-wrap items-center gap-3 surface rounded-2xl p-4">
+          <li key={c.id} className="flex flex-wrap items-center gap-3 surface rounded-3xl p-4">
             <div className="min-w-0 flex-1">
               <p className="font-medium">{c.name}</p>
               <p className="text-sm text-muted-foreground">
@@ -123,15 +120,22 @@ export function CombosManager({ mallId, stores, canWrite, onChanged }: { mallId:
               {c.is_active ? "On" : "Off"}
             </label>
             {canWrite && (
-              <Button variant="ghost" size="sm" onClick={() => remove.mutate(c.id)} disabled={remove.isPending}>
-                Delete
-              </Button>
+              <DeleteDialog
+                trigger={<Button variant="ghost" size="sm" aria-label={`Delete ${c.name}`}><Trash2 aria-hidden />Delete</Button>}
+                title={`Delete “${c.name}”?`}
+                description="Customers stop getting the combo price at once. To pause it instead, switch it off."
+                success="Combo deleted."
+                onDelete={async (headers) => {
+                  ensureOk(await offersDeleteCombo({ path: { mall_id: mallId, combo_id: c.id }, headers }));
+                  await done();
+                }}
+              />
             )}
           </li>
         ))}
       </ul>
       {canWrite && (
-        <form onSubmit={submit} className="grid max-w-2xl gap-4 surface rounded-2xl p-5 sm:grid-cols-2" aria-label="New combo">
+        <form onSubmit={submit} className="grid max-w-2xl gap-4 surface rounded-3xl p-5 sm:grid-cols-2" aria-label="New combo">
           <h3 className="font-medium sm:col-span-2">New combo</h3>
           <div className="space-y-1">
             <Label htmlFor="combo-name">Name customers see</Label>

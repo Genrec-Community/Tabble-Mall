@@ -160,6 +160,23 @@
   --focus-halo: 0 0 0 4px rgb(214 69 47 / 0.15);
   --scrim: rgb(58 26 16 / 0.45); /* behind dialogs and the phone menu */
 
+  /* Words over a photo, and the coloured tiles (offers, dashboard highlight): always white text on
+     a gradient dark enough for it (4.5 or better at the lightest point the words touch). */
+  --photo-scrim: linear-gradient(to top, rgb(38 12 6 / 0.88) 0%, rgb(38 12 6 / 0.55) 34%, rgb(38 12 6 / 0) 72%);
+  --on-photo: #ffffff;
+  --tile-1: linear-gradient(125deg, #d6452f 0%, #a82c18 100%); /* spice */
+  --tile-2: linear-gradient(125deg, #8a2a4f 0%, #55142e 100%); /* plum */
+  --tile-3: linear-gradient(125deg, #b4570a 0%, #7f3208 100%); /* burnt saffron */
+  --tile-text: #ffffff;
+  --tile-blob: rgb(255 255 255 / 0.12);
+
+  /* The dashboard's top bar and the phone tab bar: solid enough to read over anything */
+  --topbar: rgb(255 250 240 / 0.94);
+  --dock-shadow: 0 1px 2px rgb(91 46 31 / 0.08), 0 14px 32px -10px rgb(91 46 31 / 0.34);
+  --ticket: #fffdf8; /* the pickup ticket and the receipt */
+  --ticket-line: #e4c9a4; /* its perforation */
+  --ticket-shadow: drop-shadow(0 1px 1px rgb(91 46 31 / 0.06)) drop-shadow(0 14px 22px rgb(91 46 31 / 0.14));
+
   /* The board's flowing corner: a soft saffron and spice wash at the top right of every page */
   --page-glow:
     radial-gradient(46rem 22rem at 100% -6%, rgb(245 158 11 / 0.2), transparent 64%),
@@ -279,6 +296,15 @@
   --bar-shadow: 0 -8px 24px -12px rgb(10 3 5 / 0.6);
   --focus-halo: 0 0 0 4px rgb(245 158 11 / 0.2);
   --scrim: rgb(16 5 8 / 0.6);
+  --photo-scrim: linear-gradient(to top, rgb(26 6 10 / 0.92) 0%, rgb(26 6 10 / 0.58) 36%, rgb(26 6 10 / 0) 74%);
+  --tile-1: linear-gradient(125deg, #c23a24 0%, #8f2413 100%);
+  --tile-2: linear-gradient(125deg, #7d2647 0%, #4d1129 100%);
+  --tile-3: linear-gradient(125deg, #a34e08 0%, #6f2b07 100%);
+  --topbar: rgb(50 20 26 / 0.94);
+  --dock-shadow: 0 1px 2px rgb(10 3 5 / 0.4), 0 16px 34px -10px rgb(10 3 5 / 0.85);
+  --ticket: #54272f;
+  --ticket-line: #8a5560;
+  --ticket-shadow: drop-shadow(0 16px 24px rgb(10 3 5 / 0.5));
   --page-glow:
     radial-gradient(46rem 24rem at 100% -8%, rgb(214 69 47 / 0.3), transparent 64%),
     radial-gradient(40rem 22rem at -6% -6%, rgb(107 30 61 / 0.55), transparent 62%);

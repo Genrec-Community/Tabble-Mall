@@ -1,11 +1,14 @@
 "use client";
 
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import Link from "next/link";
 import { useState, type FormEvent } from "react";
 import { toast } from "sonner";
 import { refreshFeatures, refreshMallPage } from "@/app/actions/revalidate";
 import { Building, Building2, Sparkles, Store, Users } from "lucide-react";
-import { PageHeader, StatTile } from "@/components/dash";
+import { DeleteTenantButton } from "@/components/admin/delete-tenant";
+import { StoreLogo } from "@/components/customer/store-logo";
+import { EmptyState, PageHeader, Pill, Segmented, StatTile } from "@/components/dash";
 import { DataTable } from "@/components/data-table";
 import { NativeSelect } from "@/components/native-select";
 import { Badge } from "@/components/ui/badge";
@@ -52,17 +55,30 @@ const purge = (slugs: string[]) => {
 
 /** The platform owner's one page to switch everything on or off. */
 export function OwnerControls() {
+  const [tab, setTab] = useState<"places" | "features" | "featured">("places");
   return (
-    <div className="space-y-8">
+    <div className="space-y-6">
       <PageHeader
+        hero
         eyebrow="Platform owner"
         title="Owner controls"
         description="Every switch takes effect for customers and stores within a few seconds."
       />
       <Summary />
-      <FeatureSwitches />
-      <Directory />
-      <FeaturedHistory />
+      <Segmented
+        label="Section"
+        className="no-scrollbar flex w-full overflow-x-auto sm:inline-flex sm:w-auto"
+        value={tab}
+        onChange={setTab}
+        options={[
+          { value: "places", label: "Malls and stores" },
+          { value: "features", label: "Feature switches" },
+          { value: "featured", label: "Featured spots" },
+        ]}
+      />
+      {tab === "places" && <Directory />}
+      {tab === "features" && <FeatureSwitches />}
+      {tab === "featured" && <FeaturedHistory />}
     </div>
   );
 }
@@ -77,7 +93,7 @@ function Summary() {
   const stores = malls.flatMap((m) => m.stores);
   const on = features.data?.filter((f) => f.enabled).length;
   return (
-    <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+    <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
       <StatTile icon={Building} label="Organizations" value={orgs.length} hint={`${orgs.filter((o) => o.status === "active").length} active`} />
       <StatTile icon={Building2} label="Malls" value={malls.length} hint={`${malls.filter((m) => m.status === "active").length} open to customers`} />
       <StatTile icon={Store} label="Stores" value={stores.length} hint={`${stores.filter((s) => s.status === "active").length} active`} />
@@ -106,9 +122,9 @@ function FeatureSwitches() {
   if (!features.data) return <p className="text-destructive">Could not load the switches.</p>;
   const masterOff = features.data.some((f) => f.key === "featured_spots" && !f.enabled);
   return (
-    <section className="grid gap-4 lg:grid-cols-3" aria-label="Feature switches">
+    <section className="grid items-start gap-5 xl:grid-cols-3" aria-label="Feature switches">
       {GROUPS.map((g) => (
-        <Card key={g.key} className="gap-4">
+        <Card key={g.key} className="gap-4 rounded-3xl">
           <CardHeader className="border-b">
             <CardTitle className="flex items-center gap-2">
               {g.key === "customers" ? <Users className="size-4 text-muted-foreground" aria-hidden /> : g.key === "stores" ? <Store className="size-4 text-muted-foreground" aria-hidden /> : <Sparkles className="size-4 text-muted-foreground" aria-hidden />}
@@ -177,40 +193,53 @@ function Directory() {
   if (directory.isLoading) return <p className="text-muted-foreground">Loading…</p>;
   if (!directory.data) return <p className="text-destructive">Could not load the malls.</p>;
   return (
-    <section className="space-y-4" aria-label="Malls and stores">
-      <h2 className="font-display text-lg font-semibold">Malls and stores</h2>
-      {directory.data.orgs.length === 0 && <p className="text-sm text-muted-foreground">No organizations yet.</p>}
+    <section className="space-y-5" aria-label="Malls and stores">
+      {directory.data.orgs.length === 0 && <EmptyState icon={Building} title="No organizations yet">Create the first one under Organizations.</EmptyState>}
       {directory.data.orgs.map((o) => (
-        <Card key={o.id}>
-          <CardHeader className="flex flex-row items-center justify-between gap-3">
-            <CardTitle className="flex items-center gap-2">
-              <Building className="size-4 text-muted-foreground" aria-hidden />
-              {o.name} <Badge variant="outline">organization</Badge>
-            </CardTitle>
+        <article key={o.id} className="surface rounded-3xl p-4 sm:p-6">
+          <header className="flex flex-wrap items-center gap-x-4 gap-y-3">
+            <span className="well flex size-12 shrink-0 items-center justify-center rounded-full"><Building className="size-5" aria-hidden /></span>
+            <div className="min-w-0 flex-1 basis-40">
+              <h2 className="font-display truncate text-xl font-semibold">
+                <Link href={`/admin/orgs/${o.id}`} className="underline-offset-4 hover:underline">{o.name}</Link>
+              </h2>
+              <p className="text-sm text-muted-foreground">Organization · {o.malls.length} mall{o.malls.length === 1 ? "" : "s"}</p>
+            </div>
             <ToggleRow id={`org-${o.id}`} label="Active" checked={o.status === "active"} onChange={() => org.mutate(o)} />
-          </CardHeader>
-          <CardContent className="space-y-6">
-            {o.malls.length === 0 && <p className="text-sm text-muted-foreground">No malls yet.</p>}
-            {o.malls.map((m) => (
-              <div key={m.id} className="space-y-2">
-                <div className="flex flex-wrap items-center justify-between gap-3">
-                  <p className="font-medium">{m.name} <span className="font-mono text-xs text-muted-foreground">/m/{m.slug}</span></p>
-                  <ToggleRow id={`mall-${m.id}`} label="Open to customers" checked={m.status === "active"} onChange={() => mall.mutate(m)} />
+            <DeleteTenantButton kind="org" id={o.id} name={o.name} mallSlugs={o.malls.map((m) => m.slug)} />
+          </header>
+          {o.malls.length === 0 && <p className="mt-4 text-sm text-muted-foreground">No malls yet.</p>}
+          {o.malls.map((m) => (
+            <div key={m.id} className="mt-5 rounded-2xl bg-muted/50 p-3 sm:p-4">
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-2 px-1">
+                <div className="min-w-0 flex-1 basis-40">
+                  <h3 className="flex items-center gap-2 font-semibold">
+                    <Building2 className="size-4 shrink-0 text-brand-text" aria-hidden />
+                    <Link href={`/org/${o.id}/malls/${m.id}`} className="truncate underline-offset-4 hover:underline">{m.name}</Link>
+                  </h3>
+                  <a href={`/m/${m.slug}`} target="_blank" rel="noreferrer" className="num text-xs text-muted-foreground underline-offset-4 hover:underline">/m/{m.slug}</a>
                 </div>
-                <ul className="divide-y overflow-hidden rounded-xl bg-muted/40">
-                  {m.stores.length === 0 && <li className="p-3 text-sm text-muted-foreground">No stores yet.</li>}
-                  {m.stores.map((s) => (
-                    <li key={s.id} className="flex flex-wrap items-center gap-x-6 gap-y-2 px-4 py-3 hover:bg-muted/40">
-                      <span className="min-w-40 flex-1">{s.name}{s.featured && <Badge variant="secondary" className="ml-2">Featured</Badge>}</span>
-                      <ToggleRow id={`store-${s.id}`} label="Active" checked={s.status === "active"} onChange={() => store.mutate({ s, mallSlug: m.slug })} />
-                      <ToggleRow id={`featured-${s.id}`} label="Featured" checked={s.featured} onChange={() => featured.mutate({ s, mallSlug: m.slug })} />
-                    </li>
-                  ))}
-                </ul>
+                <ToggleRow id={`mall-${m.id}`} label="Open to customers" checked={m.status === "active"} onChange={() => mall.mutate(m)} />
+                <DeleteTenantButton kind="mall" id={m.id} name={m.name} mallSlugs={[m.slug]} />
               </div>
-            ))}
-          </CardContent>
-        </Card>
+              <ul className="mt-3 grid gap-2 xl:grid-cols-2">
+                {m.stores.length === 0 && <li className="px-1 text-sm text-muted-foreground">No stores yet.</li>}
+                {m.stores.map((s) => (
+                  <li key={s.id} className="flex flex-wrap items-center gap-x-4 gap-y-2 rounded-2xl bg-card p-3 shadow-xs">
+                    <StoreLogo name={s.name} logoUrl={null} size="size-10" />
+                    <span className="flex min-w-0 flex-1 basis-32 flex-wrap items-center gap-2">
+                      <Link href={`/store/${s.id}`} className="truncate font-medium underline-offset-4 hover:underline">{s.name}</Link>
+                      {s.status !== "active" && <Pill tone="bad">Suspended</Pill>}
+                    </span>
+                    <ToggleRow id={`store-${s.id}`} label="Active" checked={s.status === "active"} onChange={() => store.mutate({ s, mallSlug: m.slug })} />
+                    <ToggleRow id={`featured-${s.id}`} label="Featured" checked={s.featured} onChange={() => featured.mutate({ s, mallSlug: m.slug })} />
+                    <DeleteTenantButton kind="store" id={s.id} name={s.name} mallSlugs={[m.slug]} />
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </article>
       ))}
     </section>
   );
@@ -232,7 +261,7 @@ function FeaturedHistory() {
   return (
     <section className="space-y-3" aria-label="Featured spots">
       <div className="flex flex-wrap items-center gap-3">
-        <h2 className="mr-auto text-lg font-semibold">Featured spots</h2>
+        <h2 className="font-display mr-auto text-xl font-semibold">Featured spots</h2>
         <span className="text-sm text-muted-foreground">Agreed with stores: {formatPaise(agreed)}</span>
         <GrantSpotButton />
       </div>

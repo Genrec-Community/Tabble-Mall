@@ -358,6 +358,75 @@ html.lux body {
       0 0 0 6px var(--photo-ring),
       var(--elev-lg);
   }
+  /* Words laid over a photo (restaurant cards, the restaurant page's cover). */
+  .photo-scrim {
+    background-image: var(--photo-scrim);
+  }
+  .on-photo {
+    color: var(--on-photo);
+  }
+  /* The coloured tiles: offers on the mall page, the live strip on a dashboard. */
+  .tile-1,
+  .tile-2,
+  .tile-3 {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    color: var(--tile-text);
+    background-image: var(--tile-1);
+    box-shadow: var(--elev-md);
+  }
+  .tile-2 {
+    background-image: var(--tile-2);
+  }
+  .tile-3 {
+    background-image: var(--tile-3);
+  }
+  .tile-1::before,
+  .tile-2::before,
+  .tile-3::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    width: 14rem;
+    aspect-ratio: 1;
+    right: -5rem;
+    top: -7rem;
+    border-radius: 999px;
+    background: var(--tile-blob);
+  }
+  .topbar {
+    background-color: var(--topbar);
+  }
+  /* The phone's floating tab bar. */
+  .dock {
+    background: var(--card) var(--card-surface);
+    border: 1px solid var(--card-edge);
+    box-shadow:
+      var(--card-sheen),
+      var(--dock-shadow);
+  }
+  /* A paper ticket: two notches bitten out of its sides where it tears. Set --notch to the
+     distance from the top to the perforation. */
+  .ticket {
+    background: var(--ticket);
+    mask:
+      radial-gradient(circle 0.625rem at 0 var(--notch, 50%), transparent 98%, #000) 0 0 / 51% 100% no-repeat,
+      radial-gradient(circle 0.625rem at 100% var(--notch, 50%), transparent 98%, #000) 100% 0 / 51% 100% no-repeat;
+  }
+  .ticket-wrap {
+    filter: var(--ticket-shadow);
+  }
+  .perforation {
+    border-top: 2px dashed var(--ticket-line);
+  }
+  /* The receipt's torn foot. */
+  .receipt {
+    background: var(--ticket);
+    mask:
+      linear-gradient(#000 0 0) 0 0 / 100% calc(100% - 0.5rem) no-repeat,
+      conic-gradient(from 135deg at top, transparent, #000 1deg 89deg, transparent 90deg) bottom / 1rem 0.5rem repeat-x;
+  }
   /* A row that scrolls sideways fades out at its right edge, so it reads as "more this way". */
   .fade-right {
     mask-image: linear-gradient(to right, #000 calc(100% - 3.5rem), transparent);

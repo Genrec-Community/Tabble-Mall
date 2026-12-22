@@ -1,6 +1,7 @@
 "use client";
 
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { PageHeader } from "@/components/dash";
 import { useEffect, useState, type FormEvent } from "react";
 import { toast } from "sonner";
 import { useStoreScope } from "@/components/store/use-store-scope";
@@ -93,7 +94,7 @@ function Editor({ storeId, storeName, initial }: { storeId: string; storeName: s
   return (
     <div className="grid gap-8 lg:grid-cols-2">
       <form onSubmit={submit} className="space-y-5">
-        <h1 className="font-display text-[1.875rem] leading-tight font-semibold tracking-tight">Bill &amp; kitchen ticket design</h1>
+        <PageHeader title="Bill &amp; kitchen ticket design" description="What your printer puts on paper. The preview updates as you type." />
 
         <fieldset className="relative surface rounded-2xl p-5 pt-14 space-y-3">
           <legend className="absolute top-5 left-5 font-semibold">Top of the bill</legend>

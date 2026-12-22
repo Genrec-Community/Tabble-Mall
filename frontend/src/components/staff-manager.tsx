@@ -1,6 +1,7 @@
 "use client";
 
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { PageHeader } from "@/components/dash";
 import { useState, type FormEvent } from "react";
 import { toast } from "sonner";
 import { ConfirmDialog } from "@/components/confirm-dialog";
@@ -158,13 +159,14 @@ export function StaffManager({ scope }: { scope: Scope }) {
   ];
 
   return (
-    <section className="space-y-4">
-      <div className="flex items-center justify-between">
-        <h1 className="font-display text-[1.875rem] leading-tight font-semibold tracking-tight">Staff</h1>
-        {grantable.length > 0 && (
+    <section className="space-y-6">
+      <PageHeader
+        title="Staff"
+        description="Who can sign in, and what each person can do."
+        actions={<>{grantable.length > 0 && (
           <AddStaffButton scope={scope} roles={grantable} onCreated={(s) => { setSecret(s); void refresh(); }} />
-        )}
-      </div>
+        )}</>}
+      />
       {staff.isLoading ? (
         <p className="text-muted-foreground">Loading…</p>
       ) : staff.isError ? (

@@ -1,6 +1,7 @@
 "use client";
 
 import { useInfiniteQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { PageHeader } from "@/components/dash";
 import { useState } from "react";
 import { toast } from "sonner";
 import { useStoreScope } from "@/components/store/use-store-scope";
@@ -35,14 +36,11 @@ export function ReviewsList() {
   const average = items.length ? items.reduce((n, r) => n + r.rating, 0) / items.length : null;
 
   return (
-    <div className="space-y-4">
-      <div>
-        <h1 className="font-display text-[1.875rem] leading-tight font-semibold tracking-tight">Ratings and reviews</h1>
-        <p className="text-sm text-muted-foreground">
+    <div className="space-y-6">
+      <PageHeader title="Ratings and reviews" description={<>
           Customers rate an order after they collect it. Good ratings lift your dishes in the mall&apos;s Popular section.
           {average !== null && ` Average of these: ${average.toFixed(1)} ★ from ${items.length}.`}
-        </p>
-      </div>
+        </>} />
       {reviews.isSuccess && items.length === 0 && <p className="rounded-2xl bg-muted/50 px-4 py-8 text-center text-sm text-muted-foreground">No ratings yet.</p>}
       <ul className="space-y-3">
         {items.map((r) => (

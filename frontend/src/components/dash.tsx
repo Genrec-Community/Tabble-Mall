@@ -4,6 +4,7 @@
  */
 
 import type { ComponentType, ReactNode } from "react";
+import { TrendingDown, TrendingUp } from "lucide-react";
 import { HeroWaves } from "@/components/hero";
 import { cn } from "@/lib/utils";
 
@@ -25,11 +26,11 @@ export function PageHeader({
 }) {
   if (hero) {
     return (
-      <div className="hero gilt settle flex flex-wrap items-end justify-between gap-x-6 gap-y-4 rounded-3xl px-6 py-8 sm:px-9 sm:py-10">
+      <div className="hero gilt settle flex flex-wrap items-end justify-between gap-x-6 gap-y-4 rounded-3xl px-5 py-6 sm:px-8 sm:py-8">
         <HeroWaves />
         <div className="min-w-0 space-y-1.5">
           {eyebrow && <p className="hero-soft text-xs font-semibold ">{eyebrow}</p>}
-          <h1 className="font-display text-[2.125rem] leading-[1.1] font-semibold tracking-tight sm:text-[2.5rem]">{title}</h1>
+          <h1 className="font-display text-[1.75rem] leading-[1.12] font-bold tracking-tight sm:text-[2.375rem]">{title}</h1>
           {description && <div className="hero-soft max-w-2xl text-sm">{description}</div>}
         </div>
         {actions && <div className="flex flex-wrap items-center gap-2">{actions}</div>}
@@ -64,9 +65,9 @@ export function Panel({
   bodyClassName?: string;
 }) {
   return (
-    <section className={cn("surface rounded-2xl text-card-foreground", className)}>
+    <section className={cn("surface min-w-0 rounded-3xl text-card-foreground", className)}>
       {(title || actions) && (
-        <div className="flex flex-wrap items-start justify-between gap-3 border-b border-card-edge px-6 py-4.5">
+        <div className="flex flex-wrap items-start justify-between gap-3 px-5 pt-5 sm:px-6">
           <div className="min-w-0">
             {title && <h2 className="font-display text-[1.0625rem] font-semibold">{title}</h2>}
             {description && <p className="mt-0.5 text-sm text-muted-foreground">{description}</p>}
@@ -74,7 +75,7 @@ export function Panel({
           {actions && <div className="flex items-center gap-2">{actions}</div>}
         </div>
       )}
-      <div className={cn("p-6", bodyClassName)}>{children}</div>
+      <div className={bodyClassName ?? "p-5 sm:p-6"}>{children}</div>
     </section>
   );
 }
@@ -85,15 +86,18 @@ export function StatTile({
   hint,
   icon: Icon,
   tone = "default",
+  change,
 }: {
   label: string;
   value: ReactNode;
   hint?: ReactNode;
   icon?: Icon;
+  /** Percent against the period before; null or undefined shows nothing. */
+  change?: number | null;
   tone?: "default" | "attention" | "good";
 }) {
   return (
-    <div className="surface lift rounded-2xl p-6">
+    <div className="surface min-w-0 rounded-3xl p-4 sm:p-6">
       <div className="flex items-center justify-between gap-2">
         <p className="text-sm font-medium text-muted-foreground">{label}</p>
         {Icon && (
@@ -109,8 +113,73 @@ export function StatTile({
           </span>
         )}
       </div>
-      <p className="font-display mt-4 text-[2.125rem] leading-none font-semibold tracking-tight">{value}</p>
+      <p className="mt-3 flex flex-wrap items-baseline gap-x-2.5 gap-y-1 sm:mt-4">
+        <span className="font-display text-2xl leading-none font-bold tracking-tight sm:text-[2.125rem]">{value}</span>
+        {change != null && <Change percent={change} />}
+      </p>
       {hint && <p className="mt-2 text-xs text-muted-foreground">{hint}</p>}
+    </div>
+  );
+}
+
+/** "+12%" with an arrow: up is green, down is red, and the sign says it without the colour. */
+export function Change({ percent }: { percent: number }) {
+  const Icon = percent < 0 ? TrendingDown : TrendingUp;
+  return (
+    <span className={cn("num inline-flex items-center gap-1 text-sm font-semibold", percent < 0 ? "text-destructive" : "text-status-ready")}>
+      <Icon className="size-3.5" aria-hidden />
+      {percent > 0 ? "+" : percent < 0 ? "−" : ""}
+      {Math.abs(percent)}%
+    </span>
+  );
+}
+
+/** A small set of choices where one is always on: a period, a view. */
+export function Segmented<T extends string>({
+  label,
+  value,
+  options,
+  onChange,
+  className,
+}: {
+  label: string;
+  value: T;
+  options: { value: T; label: ReactNode }[];
+  onChange: (value: T) => void;
+  className?: string;
+}) {
+  return (
+    <div role="group" aria-label={label} className={cn("chip inline-flex rounded-full p-1", className)}>
+      {options.map((o) => (
+        <button
+          key={o.value}
+          type="button"
+          aria-pressed={o.value === value}
+          onClick={() => onChange(o.value)}
+          className={cn(
+            "flex min-h-9 flex-1 items-center justify-center gap-1.5 rounded-full px-4 text-sm font-semibold whitespace-nowrap transition-colors",
+            o.value === value ? "bg-nav-pill" : "text-muted-foreground hover:text-foreground",
+          )}
+        >
+          {o.label}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+/** Grey blocks in the shape of a dashboard while its numbers load. */
+export function DashSkeleton() {
+  const block = "animate-pulse rounded-3xl bg-muted";
+  return (
+    <div role="status" aria-label="Loading" className="space-y-6">
+      <div className={cn(block, "h-36")} />
+      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+        {[0, 1, 2, 3].map((i) => (
+          <div key={i} className={cn(block, "h-32")} />
+        ))}
+      </div>
+      <div className={cn(block, "h-72")} />
     </div>
   );
 }

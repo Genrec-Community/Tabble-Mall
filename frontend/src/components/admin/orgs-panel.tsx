@@ -4,6 +4,8 @@ import { useInfiniteQuery, useMutation, useQueryClient } from "@tanstack/react-q
 import Link from "next/link";
 import { useState, type FormEvent } from "react";
 import { toast } from "sonner";
+import { DeleteTenantButton } from "@/components/admin/delete-tenant";
+import { PageHeader } from "@/components/dash";
 import { DataTable, type Column } from "@/components/data-table";
 import { TempPasswordDialog, type TempSecret } from "@/components/temp-password-dialog";
 import { Badge } from "@/components/ui/badge";
@@ -20,6 +22,7 @@ const columns: Column<OrgOut>[] = [
   { header: "Slug", cell: (o) => <span className="font-mono text-xs">{o.slug}</span> },
   { header: "Status", cell: (o) => <Badge variant={o.status === "active" ? "default" : "destructive"}>{o.status}</Badge> },
   { header: "Created", cell: (o) => new Date(o.created_at).toLocaleDateString() },
+  { header: "", className: "text-right", cell: (o) => <DeleteTenantButton kind="org" id={o.id} name={o.name} mallSlugs={[]} /> },
 ];
 
 export function OrgsPanel() {
@@ -34,16 +37,19 @@ export function OrgsPanel() {
   const rows = q.data?.pages.flatMap((p) => p.items) ?? [];
 
   return (
-    <section className="space-y-4">
-      <div className="flex items-center justify-between">
-        <h1 className="font-display text-[1.875rem] leading-tight font-semibold tracking-tight">Organizations</h1>
-        <NewOrgButton
-          onCreated={(s) => {
-            setSecret(s);
-            void queryClient.invalidateQueries({ queryKey: ["orgs"] });
-          }}
-        />
-      </div>
+    <section className="space-y-6">
+      <PageHeader
+        title="Organizations"
+        description="Each one owns its malls and stores. Creating one also creates its owner's sign-in."
+        actions={
+          <NewOrgButton
+            onCreated={(s) => {
+              setSecret(s);
+              void queryClient.invalidateQueries({ queryKey: ["orgs"] });
+            }}
+          />
+        }
+      />
       {q.isLoading ? <p className="text-muted-foreground">Loading…</p> : q.isError ? <p className="text-destructive">Could not load organizations.</p> : (
         <DataTable columns={columns} rows={rows} rowKey={(o) => o.id} empty="No organizations yet." />
       )}

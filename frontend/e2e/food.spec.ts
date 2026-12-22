@@ -273,6 +273,7 @@ test("customer orders from a store; the kitchen ticket and bill really print", a
     }).toPass({ timeout: 30_000 });
 
     // ── Switching a feature off hides it from the store's dashboard ──────────────────────────
+    await boss.getByRole("button", { name: "Feature switches" }).click();
     const reports = boss.locator("#feature-sales_reports");
     await reports.click();
     await expect(reports).toHaveAttribute("aria-checked", "false");
@@ -281,6 +282,7 @@ test("customer orders from a store; the kitchen ticket and bill really print", a
     await expect(ownerPage.getByRole("link", { name: "Sales report" })).toHaveCount(0);
     await reports.click();
     await expect(reports).toHaveAttribute("aria-checked", "true");
+    await boss.getByRole("button", { name: "Malls and stores" }).click();
     await featureSwitch.click();
     await expect(featureSwitch).toHaveAttribute("aria-checked", "false");
   } finally {
