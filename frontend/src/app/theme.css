@@ -166,7 +166,8 @@
   --on-photo: #ffffff;
   --tile-1: linear-gradient(125deg, #d6452f 0%, #a82c18 100%); /* spice */
   --tile-2: linear-gradient(125deg, #8a2a4f 0%, #55142e 100%); /* plum */
-  --tile-3: linear-gradient(125deg, #b4570a 0%, #7f3208 100%); /* burnt saffron */
+  --tile-3: linear-gradient(125deg, #fbbf3f 0%, #f59310 100%); /* saffron */
+  --tile-3-text: #42180a;
   --tile-text: #ffffff;
   --tile-blob: rgb(255 255 255 / 0.12);
 
@@ -299,7 +300,8 @@
   --photo-scrim: linear-gradient(to top, rgb(26 6 10 / 0.92) 0%, rgb(26 6 10 / 0.58) 36%, rgb(26 6 10 / 0) 74%);
   --tile-1: linear-gradient(125deg, #c23a24 0%, #8f2413 100%);
   --tile-2: linear-gradient(125deg, #7d2647 0%, #4d1129 100%);
-  --tile-3: linear-gradient(125deg, #a34e08 0%, #6f2b07 100%);
+  --tile-3: linear-gradient(125deg, #f8b534 0%, #ea860c 100%);
+  --tile-3-text: #42180a;
   --topbar: rgb(50 20 26 / 0.94);
   --dock-shadow: 0 1px 2px rgb(10 3 5 / 0.4), 0 16px 34px -10px rgb(10 3 5 / 0.85);
   --ticket: #54272f;

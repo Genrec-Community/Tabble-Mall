@@ -27,8 +27,8 @@ export function CustomerAccount() {
   if (status !== "authed" || !me) return <p className="p-6 text-muted-foreground">Loading…</p>;
 
   return (
-    <main className="mx-auto w-full max-w-md space-y-4 px-4 pt-4 pb-16">
-      <h1 className="font-display text-3xl font-semibold">Your account</h1>
+    <main className="mx-auto w-full max-w-xl space-y-4 px-4 pt-5 lg:pt-8 pb-16">
+      <h1 className="font-display text-3xl font-bold sm:text-4xl">Your account</h1>
 
       {me.has_phone ? (
         <div className="lux-card flex items-center gap-4 rounded-3xl p-4">

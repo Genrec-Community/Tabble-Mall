@@ -57,8 +57,8 @@ export function CustomerHeader({ mallSlug }: { mallSlug?: string }) {
   const up = parentOf(pathname, mall || null);
 
   return (
-    <header className="lux-glass sticky top-0 z-20 border-x-0 border-t-0">
-      <div className="mx-auto flex h-14 w-full max-w-6xl items-center gap-1 px-4 text-sm">
+    <header className="topbar sticky top-0 z-20 shadow-xs">
+      <div className="mx-auto flex h-14 w-full max-w-7xl lg:h-16 items-center gap-1 px-4 text-sm">
         {up && <BackButton fallback={up} />}
         <Link
           href={home}

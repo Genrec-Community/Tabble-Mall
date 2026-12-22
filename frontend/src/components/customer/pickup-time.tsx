@@ -32,17 +32,17 @@ export function PickupTime({
   const later = data.slots;
   const chosen = value && later.includes(value) ? value : null;
   return (
-    <section aria-label="Pickup time" className="lux-card space-y-3 rounded-3xl p-4 text-sm">
+    <section aria-label="Pickup time" className="lux-card space-y-3 rounded-3xl p-5 text-sm">
       <h2 className="flex items-center gap-1.5 font-semibold">
         <Clock className="size-4 text-lux-orange" aria-hidden="true" /> When will you collect?
       </h2>
       <div role="radiogroup" className="grid grid-cols-2 gap-2">
-        <label className={cn("flex cursor-pointer flex-col rounded-2xl border p-3", !chosen ? "border-primary bg-secondary" : "border-border")}>
+        <label className={cn("focus-within:ring-2 focus-within:ring-ring flex cursor-pointer flex-col rounded-2xl p-3.5 transition-colors", !chosen ? "bg-nav-pill" : "field")}>
           <input type="radio" name="pickup" className="sr-only" checked={!chosen} onChange={() => onChange(null)} />
           <span className="font-semibold">Now</span>
-          <span className="text-xs text-muted-foreground">Ready in ~{data.asap_minutes} min</span>
+          <span className="text-[0.8125rem] opacity-85">Ready in ~{data.asap_minutes} min</span>
         </label>
-        <label className={cn("flex cursor-pointer flex-col rounded-2xl border p-3", chosen ? "border-primary bg-secondary" : "border-border", later.length === 0 && "opacity-50")}>
+        <label className={cn("focus-within:ring-2 focus-within:ring-ring flex cursor-pointer flex-col rounded-2xl p-3.5 transition-colors", chosen ? "bg-nav-pill" : "field", later.length === 0 && "opacity-50")}>
           <input
             type="radio"
             name="pickup"
@@ -52,7 +52,7 @@ export function PickupTime({
             onChange={() => onChange(later[0] ?? null)}
           />
           <span className="font-semibold">Later</span>
-          <span className="text-xs text-muted-foreground">{chosen ? `At ${slotLabel(chosen)}` : later.length ? "Pick a time" : "No times left today"}</span>
+          <span className="text-[0.8125rem] opacity-85">{chosen ? `At ${slotLabel(chosen)}` : later.length ? "Pick a time" : "No times left today"}</span>
         </label>
       </div>
       {chosen && (
@@ -62,7 +62,7 @@ export function PickupTime({
             aria-label="Pickup time"
             value={chosen}
             onChange={(e) => onChange(e.target.value)}
-            className="h-11 w-full rounded-xl border border-input bg-card px-3"
+            className="h-11 w-full field rounded-xl border border-input px-3"
           >
             {later.map((s) => (
               <option key={s} value={s}>

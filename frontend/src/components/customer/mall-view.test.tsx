@@ -75,7 +75,7 @@ function show(stores = STORES, mall = MALL, popular: PopularItemOut[] = [], feat
 describe("MallView", () => {
   it("lists only restaurants, each linking to its menu, and no dishes", () => {
     show();
-    expect(screen.getByRole("heading", { name: "Phoenix Pune" })).toBeTruthy();
+    expect(screen.getByRole("heading", { level: 1, name: /Phoenix Pune/ })).toBeTruthy();
     expect(
       screen.getByText(/Pune · 2 restaurants, 1 taking orders now/),
     ).toBeTruthy();

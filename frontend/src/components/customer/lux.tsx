@@ -156,7 +156,7 @@ export function QuickAdd({
   const step =
     "flex size-9 cursor-pointer items-center justify-center rounded-full text-gold transition-colors active:bg-gold/20 disabled:cursor-not-allowed disabled:opacity-40";
   return (
-    <div role="group" aria-label={`${name} quantity`} className="flex shrink-0 items-center rounded-full border border-gold/50 bg-gold/10">
+    <div role="group" aria-label={`${name} quantity`} className="flex shrink-0 items-center rounded-full bg-gold/12">
       <button type="button" onClick={() => onChange(quantity - 1)} disabled={busy} aria-label={quantity === 1 ? `Remove ${name}` : `One fewer ${name}`} className={step}>
         <Minus className="size-4" strokeWidth={2.5} aria-hidden="true" />
       </button>
@@ -215,12 +215,11 @@ export function AddPill({
   );
 }
 
-/** A section heading trailed by an orange hairline, the way a printed menu rules off its courses. */
+/** A section heading, with room for a control at its right. */
 export function SectionHeading({ children, as: Tag = "h2", aside }: { children: React.ReactNode; as?: "h2" | "h3"; aside?: React.ReactNode }) {
   return (
-    <div className="flex items-center gap-4">
-      <Tag className="font-display min-w-0 text-xl leading-snug font-semibold tracking-tight [overflow-wrap:anywhere] sm:text-2xl">{children}</Tag>
-      <span className="lux-rule min-w-4 flex-1" aria-hidden="true" />
+    <div className="flex min-w-0 flex-1 items-center justify-between gap-4">
+      <Tag className="font-display min-w-0 text-xl leading-snug font-semibold tracking-tight [overflow-wrap:anywhere] sm:text-[1.75rem]">{children}</Tag>
       {aside}
     </div>
   );

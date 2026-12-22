@@ -9,6 +9,7 @@ import { DishCard } from "@/components/customer/dish-card";
 import { DishSheet } from "@/components/customer/dish-sheet";
 import { FOOD_TYPE_LABELS, cuisines } from "@/components/customer/food-types";
 import { DishImage, FoodMark, SectionHeading, Skeleton } from "@/components/customer/lux";
+import { HeroWaves } from "@/components/hero";
 import { OrderAgain } from "@/components/customer/order-again";
 import { RestaurantCard, type StoreBadge } from "@/components/customer/restaurant-card";
 import { StoreLogo } from "@/components/customer/store-logo";
@@ -88,7 +89,16 @@ export function MallBrowser({
   featured = NO_FEATURED,
   badges = {},
   offers,
+  intro,
+  art,
+  delivery,
 }: {
+  /** The welcome beside the search: the mall's name and what is open. */
+  intro: React.ReactNode;
+  /** Its food photos. */
+  art?: React.ReactNode;
+  /** The way in to Delivery by Swiggy, when it is on. */
+  delivery?: React.ReactNode;
   /** Today's offers, shown under the restaurant list (each restaurant's row already names its best one). */
   offers?: React.ReactNode;
   mallSlug: string;
@@ -128,19 +138,21 @@ export function MallBrowser({
   }, [q]);
 
   const categories = useMemo(() => {
-    // Each cuisine shows a restaurant serving it, preferring a photo no other circle uses yet.
+    // Each cuisine shows food from a restaurant known for it, with a photo no other tile uses yet.
     const out: { type: string; image: string | null }[] = [];
     const types = [...new Set(stores.flatMap((s) => s.food_types))];
     const used = new Set<string>();
     for (const t of types) {
-      const serving = stores.filter((s) => s.food_types.includes(t) && s.banner_url);
-      const pick = serving.find((s) => !used.has(s.banner_url!)) ?? serving[0];
-      const image = pick?.banner_url ?? null;
+      const serving = stores.filter((s) => s.food_types.includes(t)).sort((a, b) => a.food_types.indexOf(t) - b.food_types.indexOf(t));
+      const photos = serving
+        .flatMap((s) => [s.banner_url, ...popular.filter((p) => p.store_slug === s.slug).map((p) => p.product.image_url)])
+        .filter((u): u is string => !!u);
+      const image = photos.find((u) => !used.has(u)) ?? photos[0] ?? null;
       if (image) used.add(image);
       out.push({ type: t, image });
     }
     return out;
-  }, [stores]);
+  }, [stores, popular]);
 
   const restaurants = useMemo(() => {
     let list = matchStores(stores, q, foodType);
@@ -188,10 +200,18 @@ export function MallBrowser({
   const shownPopular = popular.filter((p) => !vegOnly || p.product.diet === "veg");
 
   return (
-    <div className="space-y-5 sm:space-y-6">
-      <div className="space-y-3">
-        <div className="relative sm:max-w-xl">
-          <Search className="pointer-events-none absolute top-1/2 left-4 size-4 -translate-y-1/2 text-lux-orange" aria-hidden="true" />
+    <>
+      {/* The welcome: the page's own ground, so the food and the search lead, not a box around them. */}
+      <section aria-label="Welcome" className="hero hero-band">
+        <HeroWaves />
+        <div className="mx-auto flex max-w-6xl items-center gap-2 overflow-visible px-4 pt-6 pb-6 sm:gap-10 sm:pt-12 sm:pb-14">
+          <div className="min-w-0 flex-1">
+            <div className="flex items-start gap-1">
+              <div className="min-w-0 flex-1">{intro}</div>
+              <div className="sm:hidden">{art}</div>
+            </div>
+        <div className="relative z-10 mt-5 sm:mt-8 sm:max-w-xl">
+          <Search className="pointer-events-none absolute top-1/2 left-4.5 size-5 -translate-y-1/2 text-lux-orange" aria-hidden="true" />
           <input
             ref={input}
             type="search"
@@ -206,7 +226,7 @@ export function MallBrowser({
             onBlur={() => setTimeout(() => setFocused(false), 150)}
             enterKeyHint="search"
             autoComplete="off"
-            className="chip min-h-12 w-full rounded-full ps-11 pe-11 text-base text-foreground transition placeholder:text-muted-foreground focus:border-primary focus-halo focus:outline-none [&::-webkit-search-cancel-button]:appearance-none"
+            className="chip min-h-13 w-full rounded-2xl ps-12 pe-12 sm:min-h-15 text-base text-foreground transition placeholder:text-muted-foreground focus:border-primary focus-halo focus:outline-none [&::-webkit-search-cancel-button]:appearance-none"
           />
           {text !== "" && (
             <button
@@ -216,7 +236,7 @@ export function MallBrowser({
                 input.current?.focus();
               }}
               aria-label="Clear search"
-              className="absolute top-1/2 right-0 flex size-12 -translate-y-1/2 items-center justify-center rounded-full text-muted-foreground hover:text-foreground"
+              className="absolute top-1/2 right-0 flex size-13 -translate-y-1/2 items-center justify-center rounded-full text-muted-foreground hover:text-foreground"
             >
               <X className="size-4" aria-hidden="true" />
             </button>
@@ -242,7 +262,56 @@ export function MallBrowser({
             </div>
           )}
         </div>
-        <div className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 lg:mx-0 lg:flex-wrap lg:px-0">
+          </div>
+          <div className="hidden sm:block">{art}</div>
+        </div>
+      </section>
+      <div className="mx-auto max-w-6xl space-y-6 px-4 pt-5 sm:space-y-9 sm:pt-8">
+      {stores.length === 0 && <p className="text-muted-foreground">No stores are open here yet. Please check back soon.</p>}
+      {categories.length > 1 && (
+        <section aria-label="Cuisines">
+          <ul className="no-scrollbar -mx-4 flex gap-3 overflow-x-auto px-4 pb-2 sm:gap-4">
+            {categories.map((c) => {
+              const on = foodType === c.type;
+              return (
+                <li key={c.type} className="shrink-0 lg:min-w-28 lg:flex-1">
+                  <button
+                    type="button"
+                    aria-pressed={on}
+                    onClick={() => setFoodType(on ? null : c.type)}
+                    className={cn(
+                      "lift group flex w-24 flex-col items-center gap-1.5 rounded-2xl p-1.5 pb-2 text-center lg:w-full lg:p-2 lg:pb-3",
+                      on ? "bg-nav-pill" : "lux-card",
+                    )}
+                  >
+                    <span className="block h-[3.75rem] w-full overflow-hidden rounded-xl bg-secondary lg:h-24">
+                      {c.image ? (
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img src={c.image} alt="" loading="lazy" decoding="async" className="zoom size-full object-cover" />
+                      ) : (
+                        <span className="lux-plate block size-full" />
+                      )}
+                    </span>
+                    <span className="text-[0.8125rem] leading-tight font-semibold whitespace-nowrap">{FOOD_TYPE_LABELS[c.type] ?? c.type}</span>
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      )}
+
+      {stores.length > 0 && (
+        <div className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 pb-1">
+          <label className="chip relative flex h-11 shrink-0 items-center gap-1.5 rounded-full ps-4 text-[0.8125rem] font-semibold">
+            <ArrowDownUp className="size-3.5" aria-hidden="true" />
+            <span className="sr-only">Sort restaurants</span>
+            <select value={sort} onChange={(e) => setSort(e.target.value as SortKey)} className="h-full appearance-none rounded-full bg-transparent pe-4 font-semibold">
+              <option value="recommended">Recommended</option>
+              <option value="fastest">Fastest first</option>
+              <option value="name">A to Z</option>
+            </select>
+          </label>
           <FilterChip on={vegOnly} onClick={() => setVegOnly(!vegOnly)} icon={<Leaf className="size-3.5" />}>
             Veg only
           </FilterChip>
@@ -258,43 +327,6 @@ export function MallBrowser({
             </FilterChip>
           )}
         </div>
-      </div>
-
-      {categories.length > 1 && (
-        <section aria-label="Cuisines">
-          <ul className="no-scrollbar -mx-4 flex gap-4 overflow-x-auto px-4 pb-1">
-            {categories.map((c) => {
-              const on = foodType === c.type;
-              return (
-                <li key={c.type} className="shrink-0">
-                  <button
-                    type="button"
-                    aria-pressed={on}
-                    onClick={() => setFoodType(on ? null : c.type)}
-                    className="group flex w-[4.5rem] flex-col items-center gap-1.5 text-center"
-                  >
-                    <span
-                      className={cn(
-                        "block size-[4.5rem] overflow-hidden rounded-full border-2 transition",
-                        on ? "border-gold" : "border-card shadow-md",
-                      )}
-                    >
-                      {c.image ? (
-                        // eslint-disable-next-line @next/next/no-img-element
-                        <img src={c.image} alt="" loading="lazy" decoding="async" className="size-full object-cover transition-transform duration-300 group-hover:scale-110" />
-                      ) : (
-                        <span className="lux-plate block size-full" />
-                      )}
-                    </span>
-                    <span className={cn("text-xs leading-tight font-semibold", on ? "text-gold" : "text-foreground/90")}>
-                      {FOOD_TYPE_LABELS[c.type] ?? c.type}
-                    </span>
-                  </button>
-                </li>
-              );
-            })}
-          </ul>
-        </section>
       )}
 
       {!filtered && <OrderAgain mallSlug={mallSlug} />}
@@ -350,27 +382,15 @@ export function MallBrowser({
         </section>
       )}
 
+      {!filtered && delivery}
       {!filtered && featured.rail && featuredStores.length > 0 && <FeaturedRail mallSlug={mallSlug} stores={featuredStores} />}
 
       {restaurants.length > 0 && (
         <section id="restaurants" aria-label="Restaurants" className="scroll-mt-20 space-y-4">
           <div className="flex items-center justify-between gap-3">
             <SectionHeading>{filtered ? `Restaurants (${restaurants.length})` : "Restaurants"}</SectionHeading>
-            <label className="flex shrink-0 items-center gap-1.5 text-xs font-semibold text-lux-orange">
-              <ArrowDownUp className="size-3.5" aria-hidden="true" />
-              <span className="sr-only">Sort restaurants</span>
-              <select
-                value={sort}
-                onChange={(e) => setSort(e.target.value as SortKey)}
-                className="chip min-h-11 rounded-full px-3 text-xs font-semibold text-foreground"
-              >
-                <option value="recommended">Recommended</option>
-                <option value="fastest">Fastest first</option>
-                <option value="name">A to Z</option>
-              </select>
-            </label>
           </div>
-          <ul className="grid gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
+          <ul className="grid gap-3 sm:grid-cols-2 sm:gap-x-5 sm:gap-y-7 lg:grid-cols-3">
             {restaurants.map((s, i) => (
               <li key={s.slug} className="motion-safe:animate-[rise-in_300ms_cubic-bezier(0.2,0,0.3,1)_both]" style={{ animationDelay: `${Math.min(i, 8) * 40}ms` }}>
                 <RestaurantCard mallSlug={mallSlug} store={s} priority={i < 2} featuredTag={featured.first && !!s.featured} badge={badges[s.slug]} />
@@ -392,7 +412,8 @@ export function MallBrowser({
       {open && (
         <DishSheet mallSlug={mallSlug} product={open.product} hint={open.store_name} canOrder={open.accepting_orders} onClose={() => setOpen(null)} />
       )}
-    </div>
+      </div>
+    </>
   );
 }
 
@@ -435,29 +456,25 @@ function PopularRail({ mallSlug, items }: { mallSlug: string; items: PopularItem
           <Flame className="size-5 text-lux-orange" aria-hidden="true" /> Popular in the mall
         </span>
       </SectionHeading>
-      <ul className="no-scrollbar -mx-4 flex snap-x gap-3 overflow-x-auto px-4 pb-1">
+      <ul className="no-scrollbar -mx-4 flex snap-x scroll-px-4 gap-3 overflow-x-auto px-4 pb-1 sm:gap-4">
         {items.map((it, i) => (
-          <li key={it.product.id} className="w-40 shrink-0 snap-start sm:w-48">
-            <Link
-              href={`/m/${mallSlug}/s/${it.store_slug}`}
-              className="lux-card lift group block overflow-hidden rounded-2xl"
-            >
-              <span className="relative block aspect-[4/3] overflow-hidden">
-                <DishImage name={it.product.name} imageUrl={it.product.image_url} hint={it.store_name} className="size-full transition-transform duration-300 group-hover:scale-105" />
-                {i < 3 && it.orders > 0 && (
-                  <span className="absolute top-2 left-2 rounded-lg bg-card px-2 py-0.5 text-[0.8125rem] font-semibold text-primary shadow-sm">
-                    #{i + 1} here
-                  </span>
-                )}
-              </span>
-              <span className="block space-y-0.5 p-2.5">
-                <span className="flex items-center gap-1.5 text-sm leading-tight font-semibold">
-                  <FoodMark diet={it.product.diet} size={12} />
+          <li key={it.product.id} className="w-44 shrink-0 snap-start sm:w-56">
+            <Link href={`/m/${mallSlug}/s/${it.store_slug}`} className="lift relative block aspect-[4/5] overflow-hidden rounded-3xl shadow-md">
+              <DishImage name={it.product.name} imageUrl={it.product.image_url} hint={it.store_name} className="zoom absolute inset-0 aspect-auto size-full" />
+              <span aria-hidden="true" className="photo-scrim absolute inset-0" />
+              {i < 3 && it.orders > 0 && (
+                <span className="bg-nav-pill absolute top-3 left-3 rounded-full px-2.5 py-1 text-[0.8125rem] leading-none font-semibold">#{i + 1} here</span>
+              )}
+              <span className="on-photo absolute inset-x-0 bottom-0 space-y-0.5 p-3.5">
+                <span className="flex items-center gap-1.5 leading-tight font-semibold">
+                  <FoodMark diet={it.product.diet} size={13} />
                   <span className="line-clamp-1">{it.product.name}</span>
                 </span>
-                <span className="block truncate text-xs text-muted-foreground">{it.store_name}</span>
-                <span className="block text-xs font-semibold text-lux-orange">{it.product.variants.length > 1 ? "From " : ""}
-                  {formatPrice(Math.min(...it.product.variants.map((v) => v.price_paise)))}</span>
+                <span className="block truncate text-[0.8125rem] opacity-90">{it.store_name}</span>
+                <span className="block text-sm font-semibold">
+                  {it.product.variants.length > 1 ? "From " : ""}
+                  {formatPrice(Math.min(...it.product.variants.map((v) => v.price_paise)))}
+                </span>
               </span>
             </Link>
           </li>

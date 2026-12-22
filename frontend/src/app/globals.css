@@ -314,6 +314,50 @@ html.lux body {
       var(--card-sheen),
       var(--hero-shadow);
   }
+  /* The cart's pay button: a bar at the foot of a phone, part of the summary on a wide screen. */
+  @media (max-width: 63.99rem) {
+    .pay-bar {
+      position: fixed;
+      inset: auto 0 0;
+      padding: 0.875rem 1rem calc(0.875rem + env(safe-area-inset-bottom));
+      border-radius: 1.75rem 1.75rem 0 0;
+      background: var(--card) var(--card-surface);
+      box-shadow:
+        var(--card-sheen),
+        var(--dock-shadow);
+    }
+  }
+  /* Phone only: the page's own ground, for a sheet over a photo or a bar that sticks over the
+     page, and the chip look for section names (a wide screen lists them in a quiet column). */
+  @media (max-width: 63.99rem) {
+    .page-ground {
+      background-color: var(--background);
+    }
+    .chip-phone {
+      background-color: var(--chip);
+      box-shadow:
+        var(--card-sheen),
+        var(--chip-shadow);
+    }
+  }
+  /* The welcome card, only on a wide screen (a restaurant's header is a bare sheet on a phone). */
+  @media (min-width: 64rem) {
+    .hero-lg {
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+      background-image: var(--hero-surface);
+      border: 1px solid var(--card-edge);
+      box-shadow:
+        var(--card-sheen),
+        var(--hero-shadow);
+    }
+  }
+  /* The same ground running the full width of a page (mall page welcome). */
+  .hero-band {
+    border-width: 0;
+    box-shadow: none;
+  }
   .hero-soft {
     color: var(--hero-soft);
   }
@@ -381,6 +425,7 @@ html.lux body {
   }
   .tile-3 {
     background-image: var(--tile-3);
+    color: var(--tile-3-text);
   }
   .tile-1::before,
   .tile-2::before,
@@ -477,8 +522,7 @@ html.lux body {
 
 /* Money, order numbers and codes line up in columns (Tabble uses a mono face for these). */
 .num {
-  font-family: var(--font-mono);
-  font-variant-numeric: tabular-nums slashed-zero;
+  font-variant-numeric: tabular-nums;
 }
 
 input[type="checkbox"],

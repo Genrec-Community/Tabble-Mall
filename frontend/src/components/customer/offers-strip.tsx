@@ -1,7 +1,9 @@
 import Link from "next/link";
 import { BadgePercent, Layers } from "lucide-react";
 import type { PublicOffersOut } from "@/lib/api";
-import { describeOffer, rupees } from "@/lib/offers";
+import { SectionHeading } from "@/components/customer/lux";
+import { describeOffer, offerHeadline, rupees } from "@/lib/offers";
+import { cn } from "@/lib/utils";
 
 /**
  * A quiet, swipeable row of what is on offer in the mall right now: mall-wide combos first, then
@@ -13,37 +15,35 @@ export function OffersStrip({ mallSlug, data }: { mallSlug: string; data: Public
   const offers = data.offers;
   if (combos.length === 0 && offers.length === 0) return null;
   return (
-    <section aria-labelledby="offers-heading" className="space-y-2">
-      <h2 id="offers-heading" className="font-display text-lg font-semibold">
-        Offers today
-      </h2>
-      <ul className="fade-right -mx-4 flex snap-x gap-3 overflow-x-auto px-4 pt-1 pb-4 pe-14 [scrollbar-width:none]">
+    <section aria-label="Offers today" className="space-y-3 sm:space-y-4">
+      <SectionHeading>Offers today</SectionHeading>
+      <ul className="no-scrollbar -mx-4 flex snap-x scroll-px-4 gap-3 overflow-x-auto px-4 pb-4 sm:gap-4">
         {combos.map((c) => (
-          <li key={c.id} className="snap-start">
-            <div className="chip flex h-full w-64 flex-col gap-0.5 rounded-2xl px-4 py-3">
-              <span className="flex items-center gap-1.5 text-sm font-semibold">
-                <Layers className="size-4 text-gold" aria-hidden="true" /> {c.name}
+          <li key={c.id} className="flex snap-start">
+            <div className="tile-3 flex w-72 flex-col gap-1 rounded-3xl p-5">
+              <span className="flex items-center gap-1.5 text-[0.8125rem] font-semibold opacity-90">
+                <Layers className="size-4" aria-hidden="true" /> Combo · {c.name}
               </span>
-              <span className="text-xs text-muted-foreground">
-                {rupees(c.price_paise)} <s className="opacity-70">{rupees(c.regular_price_paise)}</s> · combo
+              <span className="font-display text-[1.75rem] leading-tight font-bold">
+                {rupees(c.price_paise)} <s className="text-base font-medium opacity-75">{rupees(c.regular_price_paise)}</s>
               </span>
-              <span className="line-clamp-1 text-xs text-muted-foreground">
+              <span className="mt-auto line-clamp-2 pt-2 text-[0.8125rem] opacity-90">
                 {c.items.map((i) => (i.quantity > 1 ? `${i.quantity} × ${i.product_name}` : i.product_name)).join(" + ")}
               </span>
             </div>
           </li>
         ))}
-        {offers.map((o) => (
-          <li key={o.id} className="snap-start">
-            <Link
-              href={`/m/${mallSlug}/s/${o.store_slug}`}
-              className="chip lift flex h-full w-60 flex-col gap-0.5 rounded-2xl px-4 py-3"
-            >
-              <span className="flex items-center gap-1.5 text-sm font-semibold">
-                <BadgePercent className="size-4 text-lux-orange" aria-hidden="true" /> {o.title}
+        {offers.map((o, i) => (
+          <li key={o.id} className="flex snap-start">
+            <Link href={`/m/${mallSlug}/s/${o.store_slug}`} className={cn("lift flex w-72 flex-col gap-1 rounded-3xl p-5", i % 2 ? "tile-2" : "tile-1")}>
+              <span className="flex items-center gap-1.5 text-[0.8125rem] font-semibold opacity-90">
+                <BadgePercent className="size-4" aria-hidden="true" /> {o.store_name}
               </span>
-              <span className="text-xs text-muted-foreground">{o.store_name}</span>
-              <span className="line-clamp-1 text-xs text-muted-foreground">{describeOffer(o)}</span>
+              <span className="font-display text-[1.75rem] leading-tight font-bold">{offerHeadline(o)}</span>
+              <span className="mt-auto pt-2 text-[0.8125rem]">
+                <span className="block font-semibold">{o.title}</span>
+                <span className="line-clamp-1 opacity-90">{describeOffer(o)}</span>
+              </span>
             </Link>
           </li>
         ))}

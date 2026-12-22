@@ -61,7 +61,7 @@ export function OrderAgain({ mallSlug }: { mallSlug: string }) {
   return (
     <section aria-label="Order again" className="space-y-3">
       <SectionHeading>Order again</SectionHeading>
-      <ul className="no-scrollbar -mx-4 flex snap-x gap-3 overflow-x-auto px-4 pb-1">
+      <ul className="no-scrollbar -mx-4 flex snap-x scroll-px-4 gap-3 overflow-x-auto px-4 pb-1">
         {baskets.map((o) => {
           const items = o.stores.flatMap((s) => s.lines.map((l) => `${l.quantity > 1 ? `${l.quantity} × ` : ""}${l.name}`));
           return (

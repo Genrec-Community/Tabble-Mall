@@ -3,8 +3,8 @@
 import { useRouter, useSearchParams } from "next/navigation";
 import { toast } from "sonner";
 import { GoogleButton } from "@/components/customer/google-button";
+import { HeroWaves } from "@/components/hero";
 import { OtpFlow } from "@/components/customer/otp-flow";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import type { CustomerMe } from "@/lib/api";
 import { ApiError } from "@/lib/api-error";
 import { useCustomerSession } from "@/lib/auth/customer-session";
@@ -19,12 +19,14 @@ export function CustomerLogin() {
   const done = (me: CustomerMe) => router.push(me.has_phone && next ? next : "/account");
 
   return (
-    <Card className="mx-auto mt-12 w-full max-w-sm">
-      <CardHeader>
-        <CardTitle>Sign in</CardTitle>
-        <CardDescription>Use your mobile number, or Google.</CardDescription>
-      </CardHeader>
-      <CardContent className="space-y-6">
+    <div className="mx-auto w-full max-w-md sm:pt-10">
+      <section className="hero gilt rounded-[1.75rem] px-5 pt-10 pb-7 sm:px-8 sm:pt-14">
+        <HeroWaves />
+        <h1 className="font-display max-w-60 text-3xl leading-tight font-bold">
+          Good food, <span className="text-brand-text">one step away.</span>
+        </h1>
+        <p className="hero-soft mt-2 mb-7 text-sm">Sign in with your mobile number. No password to remember.</p>
+        <div className="space-y-6">
         <OtpFlow submitLabel="Verify and sign in" onVerified={async (phone, code) => done(await verifyOtp(phone, code))} />
         <GoogleButton
           onCredential={async (token) => {
@@ -35,7 +37,8 @@ export function CustomerLogin() {
             }
           }}
         />
-      </CardContent>
-    </Card>
+        </div>
+      </section>
+    </div>
   );
 }

@@ -1,4 +1,4 @@
-import { HeroWaves } from "@/components/hero";
+import { Store, Ticket, Wallet } from "lucide-react";
 import type { MallRatingsOut, PopularItemOut, PublicMallOut, PublicOffersOut, PublicStoreCardOut } from "@/lib/api";
 import { OffersStrip } from "@/components/customer/offers-strip";
 import { bestOffer, offerHeadline } from "@/lib/offers";
@@ -55,46 +55,90 @@ export function MallView({
   const list = storeCards(mall, stores);
   const badges = storeBadges(offers, ratings);
   const open = list.filter((s) => s.accepting_orders).length;
-  const photo = list.find((s) => s.banner_url)?.banner_url;
+  const photos = heroPhotos(list, popular);
   return (
-    <main className="mx-auto w-full max-w-6xl space-y-4 px-4 pt-3 pb-4 sm:space-y-5 sm:pt-5">
-      {/* A short welcome, so the search and the restaurants are on the first screen of a phone. */}
-      <header className="hero gilt rounded-3xl">
-        <HeroWaves />
-        <div className="flex items-center gap-4 px-5 py-5 sm:gap-10 sm:px-10 sm:py-9">
-          <div className="min-w-0 flex-1">
-            <p className="text-[0.8125rem] font-semibold text-brand-text sm:text-sm">One cart · one payment</p>
-            <h1 className="font-display mt-1 text-[1.75rem] leading-[1.1] font-bold sm:mt-2 sm:text-[3.25rem] sm:leading-[1.05]">{mall.name}</h1>
-            <p className="hero-soft mt-1.5 text-sm sm:mt-3 sm:text-base">
+    <main className="w-full pb-4">
+      <MallBrowser
+        mallSlug={mall.slug}
+        stores={list}
+        popular={popular}
+        featured={featured}
+        badges={badges}
+        offers={offers && <OffersStrip mallSlug={mall.slug} data={offers} />}
+        intro={
+          <>
+            <h1 className="font-display text-[1.625rem] leading-[1.12] font-bold tracking-tight text-balance sm:text-5xl lg:text-[3.5rem] lg:leading-[1.05]">
+              Hungry at {mall.name}?{" "}
+              <span className="block text-brand-text">One cart, one payment.</span>
+            </h1>
+            <p className="hero-soft mt-2 text-sm sm:mt-4 sm:text-lg">
               {mall.city ? `${mall.city} · ` : ""}
               {list.length} {list.length === 1 ? "restaurant" : "restaurants"}
               {list.length > 0 && `, ${open} taking orders now`}
             </p>
-          </div>
-          {photo && (
-            // eslint-disable-next-line @next/next/no-img-element -- a store's own banner from the CDN
-            <img src={photo} alt="" className="photo-ring me-1 size-20 shrink-0 rounded-full object-cover sm:me-6 sm:size-52" />
-          )}
-        </div>
-      </header>
-      {delivery && list.length > 0 && <SwiggyEntry mallSlug={mall.slug} />}
-      {list.length === 0 ? (
-        <p className="text-muted-foreground">
-          No stores are open here yet. Please check back soon.
-        </p>
-      ) : (
-        <>
-          <MallBrowser
-            mallSlug={mall.slug}
-            stores={list}
-            popular={popular}
-            featured={featured}
-            badges={badges}
-            offers={offers && <OffersStrip mallSlug={mall.slug} data={offers} />}
-          />
-        </>
-      )}
+          </>
+        }
+        art={photos.length > 0 && <HeroPlates photos={photos} />}
+        delivery={delivery && list.length > 0 && <SwiggyEntry mallSlug={mall.slug} />}
+      />
+      {list.length > 0 && <HowItWorks />}
     </main>
+  );
+}
+
+/** Up to three different food photos for the welcome: restaurants first, then popular dishes. */
+function heroPhotos(stores: PublicStoreCardOut[], popular: PopularItemOut[]): string[] {
+  const all = [...stores.map((s) => s.banner_url), ...popular.map((p) => p.product.image_url)];
+  return [...new Set(all.filter((u): u is string => !!u))].slice(0, 3);
+}
+
+/** One big plate running off the edge of the page, with two smaller ones on a wide screen. */
+function HeroPlates({ photos }: { photos: string[] }) {
+  const [big, ...small] = photos;
+  return (
+    <div aria-hidden="true" className="relative size-32 shrink-0 self-start sm:size-72 lg:size-[21rem]">
+      {/* eslint-disable-next-line @next/next/no-img-element -- a store's own photo from the CDN */}
+      <img src={big} alt="" fetchPriority="high" className="photo-ring absolute -top-1 -right-9 size-36 max-w-none rounded-full object-cover sm:-top-2 sm:right-0 sm:size-72 lg:size-[21rem]" />
+      {small.map((src, i) => (
+        // eslint-disable-next-line @next/next/no-img-element -- a store's own photo from the CDN
+        <img
+          key={src}
+          src={src}
+          alt=""
+          className={
+            i === 0
+              ? "photo-ring absolute -bottom-6 -left-14 hidden size-32 rounded-full object-cover lg:block"
+              : "photo-ring absolute -top-1 -left-10 hidden size-20 rounded-full object-cover lg:block"
+          }
+        />
+      ))}
+    </div>
+  );
+}
+
+const STEPS = [
+  { icon: Store, title: "Pick from any restaurant", text: "Everything goes in the same basket." },
+  { icon: Wallet, title: "Pay once", text: "One payment, no extra charges." },
+  { icon: Ticket, title: "Collect with one code", text: "We tell you when each counter is ready." },
+];
+
+function HowItWorks() {
+  return (
+    <section aria-label="How it works" className="mx-auto mt-10 max-w-6xl px-4">
+      <ol className="surface grid gap-5 rounded-3xl p-5 sm:grid-cols-3 sm:gap-8 sm:p-8">
+        {STEPS.map(({ icon: Icon, title, text }) => (
+          <li key={title} className="flex items-center gap-4">
+            <span className="well flex size-12 shrink-0 items-center justify-center rounded-full">
+              <Icon className="size-5" aria-hidden="true" />
+            </span>
+            <span>
+              <span className="font-display block font-semibold">{title}</span>
+              <span className="block text-sm text-muted-foreground">{text}</span>
+            </span>
+          </li>
+        ))}
+      </ol>
+    </section>
   );
 }
 

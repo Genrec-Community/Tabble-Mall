@@ -10,6 +10,7 @@ import { Clock, Lock, MapPin, Plus, ShoppingBag } from "lucide-react";
 import { CouponBox } from "@/components/customer/coupon-box";
 import { GoesWellWith } from "@/components/customer/goes-well-with";
 import { GroupOrderCard } from "@/components/customer/group-order-card";
+import { StoreLogo } from "@/components/customer/store-logo";
 import { PickupTime } from "@/components/customer/pickup-time";
 import {
   FoodMark,
@@ -61,6 +62,7 @@ export function CartView({ mallSlug }: { mallSlug: string }) {
     queryFn: async () => unwrap(await publicPublicStores({ path: { mall_slug: mallSlug } })),
     staleTime: 5 * 60_000,
   });
+  const logoOf = new Map((counters.data ?? []).map((s) => [s.slug, s.logo_url] as const));
   const counterOf = new Map((counters.data ?? []).map((s) => [s.slug, s.pickup_point] as const));
   const setCart = (next: CartOut) =>
     queryClient.setQueryData(cartQueryKey(mallSlug), next);
@@ -162,17 +164,17 @@ export function CartView({ mallSlug }: { mallSlug: string }) {
   );
 
   return (
-    <main className="mx-auto w-full max-w-5xl px-4 pt-4 pb-8 lg:pb-16">
-      <header className="mb-5">
-        <ol aria-label="Steps" className="mb-3 flex items-center gap-2 text-xs font-semibold">
+    <main className="mx-auto w-full max-w-6xl px-4 pt-5 pb-8 lg:pt-8 lg:pb-16">
+      <header className="mb-6">
+        <ol aria-label="Steps" className="mb-4 flex items-center gap-2 text-[0.8125rem] font-semibold">
           {["Cart", "Pay", "Collect"].map((step, i) => (
             <li key={step} className="flex items-center gap-2">
-              {i > 0 && <span aria-hidden="true" className="h-px w-6 bg-border" />}
+              {i > 0 && <span aria-hidden="true" className="h-0.5 w-8 rounded-full bg-border" />}
               <span
                 aria-current={i === 0 ? "step" : undefined}
                 className={cn(
-                  "flex items-center gap-1.5 rounded-full px-2.5 py-1",
-                  i === 0 ? "bg-gold text-on-gold" : "bg-secondary text-muted-foreground",
+                  "flex items-center gap-1.5 rounded-full px-3 py-1.5",
+                  i === 0 ? "bg-nav-pill" : "bg-secondary text-muted-foreground",
                 )}
               >
                 <span aria-hidden="true">{i + 1}</span> {step}
@@ -180,38 +182,40 @@ export function CartView({ mallSlug }: { mallSlug: string }) {
             </li>
           ))}
         </ol>
-        <h1 className="font-display text-3xl font-semibold">Your cart</h1>
+        <h1 className="font-display text-3xl font-bold sm:text-4xl">Your cart</h1>
         <p className="text-sm text-muted-foreground">
           {count} {count === 1 ? "item" : "items"} from {data.stores.length}{" "}
           {data.stores.length === 1 ? "restaurant" : "restaurants"}. You pay once, then
           collect at each counter with one 4-digit code.
         </p>
       </header>
-      <div className="grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-start">
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1fr)_24rem] lg:items-start lg:gap-10">
         <div className="min-w-0 space-y-5">
           {data.stores.map((store) => (
             <section
               key={store.store_slug}
               aria-label={store.store_name}
-              className="lux-card space-y-2 rounded-3xl p-4"
+              className="lux-card space-y-3 rounded-3xl p-4 sm:p-6"
             >
-              <div className="flex items-baseline justify-between gap-2">
-                <h2 className="font-display text-lg font-semibold">
-                  <Link
-                    href={`/m/${mallSlug}/s/${store.store_slug}`}
-                    className="hover:text-lux-orange"
-                  >
-                    {store.store_name}
-                  </Link>
-                </h2>
-                <span className="flex shrink-0 items-center gap-1 text-xs text-lux-orange">
-                  <Clock className="size-3.5" aria-hidden="true" /> ~{store.prep_minutes} min
-                </span>
+              <div className="flex items-center gap-3">
+                <StoreLogo name={store.store_name} logoUrl={logoOf.get(store.store_slug) ?? null} size="size-12" />
+                <div className="min-w-0 flex-1">
+                  <h2 className="font-display truncate text-lg leading-tight font-semibold">
+                    <Link href={`/m/${mallSlug}/s/${store.store_slug}`} className="hover:text-lux-orange">
+                      {store.store_name}
+                    </Link>
+                  </h2>
+                  <p className="mt-0.5 flex flex-wrap items-center gap-x-3 text-[0.8125rem] text-muted-foreground">
+                    <span className="flex items-center gap-1">
+                      <MapPin className="size-3.5 shrink-0" aria-hidden="true" />
+                      Collect at {counterOf.get(store.store_slug) ?? "the restaurant's counter"}
+                    </span>
+                    <span className="flex items-center gap-1 font-semibold text-foreground">
+                      <Clock className="size-3.5 text-lux-orange" aria-hidden="true" /> ~{store.prep_minutes} min
+                    </span>
+                  </p>
+                </div>
               </div>
-              <p className="flex items-center gap-1 text-xs text-muted-foreground">
-                <MapPin className="size-3.5 text-lux-orange" aria-hidden="true" />
-                Collect at {counterOf.get(store.store_slug) ?? "the restaurant's counter"}
-              </p>
               {!store.accepting_orders && (
                 <p className="text-xs text-destructive">
                   {PROBLEMS.store_closed}
@@ -245,14 +249,14 @@ export function CartView({ mallSlug }: { mallSlug: string }) {
           ))}
           <Link
             href={`/m/${mallSlug}`}
-            className="flex min-h-11 items-center justify-center gap-1.5 rounded-full border border-dashed border-primary/40 text-sm font-semibold text-lux-orange hover:bg-secondary"
+            className="btn-quiet btn-motion flex min-h-12 items-center justify-center gap-1.5 rounded-full text-sm font-semibold"
           >
             <Plus className="size-4" aria-hidden="true" /> Add from another
             restaurant
           </Link>
           <GoesWellWith mallSlug={mallSlug} cart={data} />
         </div>
-        <aside className="space-y-4 lg:sticky lg:top-20">
+        <aside className="space-y-4 lg:sticky lg:top-24">
           <GroupOrderCard mallSlug={mallSlug} cart={data} />
           <PickupTime
             mallSlug={mallSlug}
@@ -263,8 +267,10 @@ export function CartView({ mallSlug }: { mallSlug: string }) {
           <CouponBox mallSlug={mallSlug} cart={data} onCart={setCart} />
           <section
             aria-label="Bill"
-            className="lux-card space-y-2 rounded-3xl p-4 text-sm"
+            className="ticket-wrap text-sm"
           >
+            <div className="receipt space-y-2.5 rounded-t-3xl px-5 pt-5 pb-7 sm:px-6">
+            <h2 className="font-display text-lg font-semibold">Bill</h2>
             {data.stores.length > 1 &&
               data.stores.map((s) => (
                 <p
@@ -291,20 +297,21 @@ export function CartView({ mallSlug }: { mallSlug: string }) {
                 <span className="font-semibold text-status-ready">₹0 · Free</span>
               </span>
             </p>
-            <p className="flex justify-between border-t border-border pt-2 text-lg font-semibold">
+            <p className="perforation font-display flex justify-between pt-3 text-xl font-bold">
               <span>To pay</span>
-              <span className="text-lux-orange">
+              <span className="num">
                 {formatPrice(data.total_paise)}
               </span>
             </p>
             <p className="text-xs text-muted-foreground">
               Prices include GST. MallT charges no fee. Pickup only: no delivery.
             </p>
+            </div>
           </section>
           {needsPhone && (
             <p
               role="alert"
-              className="rounded-2xl border border-destructive/40 p-3 text-sm text-destructive"
+              className="rounded-2xl bg-destructive/10 p-4 text-sm font-medium text-destructive"
             >
               Please{" "}
               <Link href="/account" className="underline">
@@ -316,7 +323,7 @@ export function CartView({ mallSlug }: { mallSlug: string }) {
           {!data.can_checkout && (
             <p
               role="alert"
-              className="rounded-2xl border border-destructive/40 p-3 text-sm text-destructive"
+              className="rounded-2xl bg-destructive/10 p-4 text-sm font-medium text-destructive"
             >
               Remove the unavailable items to continue.
             </p>
@@ -331,7 +338,7 @@ export function CartView({ mallSlug }: { mallSlug: string }) {
             Clear cart
           </Button>
           {/* One pay button: in the summary column on a wide screen, pinned to the bottom on a phone. */}
-          <div className="fixed inset-x-0 bottom-[calc(3.5rem+env(safe-area-inset-bottom))] z-40 border-t border-border bg-card/95 px-4 py-3 shadow-bar lg:static lg:border-0 lg:bg-transparent lg:p-0 lg:backdrop-blur-none">
+          <div className="pay-bar z-40">
             <Button
               onClick={() => checkout.mutate()}
               disabled={
@@ -374,9 +381,9 @@ function LineRow({
 }) {
   return (
     <li className="flex items-center gap-3 py-3">
-      <FoodMark diet={line.diet} size={12} />
+      <FoodMark diet={line.diet} size={14} />
       <div className="min-w-0 flex-1">
-        <p className="font-medium">
+        <p className="leading-snug font-medium">
           {withVariant(line.product_name, line.variant_name)}
         </p>
         {line.options.length > 0 && (
@@ -390,9 +397,6 @@ function LineRow({
         {line.problem && (
           <p className="text-xs text-destructive">{PROBLEMS[line.problem]}</p>
         )}
-        <p className="text-xs text-lux-orange">
-          {formatPrice(quantity === line.quantity ? line.line_total_paise : line.unit_price_paise * quantity)}
-        </p>
       </div>
       <QuickAdd
         name={line.product_name}
@@ -400,6 +404,9 @@ function LineRow({
         disabled={!!line.problem}
         onChange={onQuantity}
       />
+      <span className="num w-16 shrink-0 text-right font-semibold">
+        {formatPrice(quantity === line.quantity ? line.line_total_paise : line.unit_price_paise * quantity)}
+      </span>
     </li>
   );
 }

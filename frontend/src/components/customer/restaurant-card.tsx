@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { BadgePercent, Clock, Heart, MapPin, Star } from "lucide-react";
+import { Clock, Heart, MapPin, Star } from "lucide-react";
 import { StoreLogo } from "@/components/customer/store-logo";
 import type { PublicStoreCardOut } from "@/lib/api";
 import { useFavourites } from "@/lib/customer/favourites";
@@ -39,9 +39,12 @@ export function RestaurantCard({
   return (
     <div className="group relative h-full">
       {/* A phone gets a short row (photo left, details right) so several restaurants fit one screen;
-          a wider screen gets the tall photo card. */}
-      <Link href={`/m/${mallSlug}/s/${store.slug}`} className="lux-card lift flex h-full overflow-hidden rounded-3xl sm:flex-col">
-        <span className="relative block w-28 shrink-0 overflow-hidden bg-secondary sm:aspect-[16/9] sm:w-full">
+          a wider screen gets a tall photo with the details under it. */}
+      <Link
+        href={`/m/${mallSlug}/s/${store.slug}`}
+        className="lux-card lift flex h-full gap-3.5 rounded-3xl p-2.5 sm:flex-col sm:gap-0 sm:p-3"
+      >
+        <span className="relative block min-h-32 w-32 shrink-0 overflow-hidden rounded-2xl bg-secondary sm:aspect-[3/2] sm:w-full">
           {store.banner_url ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img
@@ -54,49 +57,43 @@ export function RestaurantCard({
             />
           ) : (
             <span aria-hidden="true" className="lux-plate absolute inset-0 flex items-center justify-center">
-              <StoreLogo name={store.name} logoUrl={store.logo_url} size="size-14" />
+              <StoreLogo name={store.name} logoUrl={store.logo_url} size="size-16" />
             </span>
+          )}
+          {badge?.offer && (
+            <>
+              <span aria-hidden="true" className="photo-scrim absolute inset-0" />
+              <span className="on-photo font-display absolute inset-x-0 bottom-0 truncate p-2.5 text-sm font-bold sm:p-4 sm:text-xl">{badge.offer}</span>
+            </>
           )}
         </span>
-        <span className="flex min-w-0 flex-1 flex-col gap-1 py-3 ps-3.5 pe-12 sm:px-4 sm:pt-0 sm:pb-4">
-          <span className="flex items-end gap-3 sm:relative sm:z-10 sm:-mt-8">
-            <span className="hidden sm:block">
-              <StoreLogo name={store.name} logoUrl={store.logo_url} size="size-14" />
-            </span>
-            <span className="min-w-0 sm:pb-1">
-              <span className="block text-base leading-tight font-semibold sm:text-lg">{store.name}</span>
+        <span className="flex min-w-0 flex-1 flex-col justify-center gap-1 py-1 pe-1 sm:justify-start sm:px-2 sm:pt-4 sm:pb-2">
+          <span className="flex items-start justify-between gap-2">
+            <span className="min-w-0">
+              <span className="font-display block text-base leading-tight font-semibold sm:text-lg">{store.name}</span>
               {featuredTag && <span className="block text-[0.8125rem] font-medium text-muted-foreground">Featured</span>}
             </span>
+            {badge?.rating && (
+              <span
+                className="num flex shrink-0 items-center gap-1 rounded-lg bg-status-ready/15 px-1.5 py-0.5 text-[0.8125rem] font-semibold text-status-ready"
+                aria-label={`Rated ${badge.rating.average.toFixed(1)} out of 5 by ${badge.rating.count} ${badge.rating.count === 1 ? "customer" : "customers"}`}
+              >
+                <Star className="size-3 fill-current" aria-hidden="true" />
+                {badge.rating.average.toFixed(1)}
+              </span>
+            )}
           </span>
-          {(store.food_types.length > 0 || badge?.rating) && (
-            <span className="flex items-center gap-2 text-xs font-semibold sm:pt-1">
-              {badge?.rating && (
-                <span
-                  className="flex items-center gap-0.5 rounded-md bg-status-ready/15 px-1.5 py-0.5 text-status-ready"
-                  aria-label={`Rated ${badge.rating.average.toFixed(1)} out of 5 by ${badge.rating.count} ${badge.rating.count === 1 ? "customer" : "customers"}`}
-                >
-                  <Star className="size-3 fill-current" aria-hidden="true" />
-                  {badge.rating.average.toFixed(1)}
-                </span>
-              )}
-              {store.food_types.length > 0 && <span className="truncate text-lux-orange">{cuisines(store.food_types)}</span>}
-            </span>
-          )}
+          {store.food_types.length > 0 && <span className="truncate text-[0.8125rem] font-medium text-foreground/80 sm:text-sm">{cuisines(store.food_types)}</span>}
           {store.top_dishes.length > 0 ? (
             <span className="line-clamp-1 text-[0.8125rem] text-muted-foreground sm:text-sm">{store.top_dishes.join(", ")}</span>
           ) : (
             store.description && <span className="line-clamp-2 text-[0.8125rem] text-muted-foreground sm:text-sm">{store.description}</span>
           )}
-          {badge?.offer && (
-            <span className="flex items-center gap-1 text-xs font-semibold text-gold">
-              <BadgePercent className="size-3.5 shrink-0" aria-hidden="true" /> <span className="truncate">{badge.offer}</span>
-            </span>
-          )}
-          <span className="mt-auto flex flex-wrap items-center gap-x-3 gap-y-0.5 pt-1 text-xs text-muted-foreground">
+          <span className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-0.5 text-[0.8125rem] text-muted-foreground sm:mt-auto sm:pt-2">
             {open ? (
               store.prep_minutes != null && (
                 <span className="flex items-center gap-1.5 font-semibold text-foreground">
-                  <span aria-hidden="true" className="size-1.5 rounded-full bg-status-ready" />
+                  <span aria-hidden="true" className="size-2 rounded-full bg-status-ready" />
                   Ready in ~{store.prep_minutes} min
                 </span>
               )
@@ -118,9 +115,11 @@ export function RestaurantCard({
         onClick={() => toggle(store.slug)}
         aria-pressed={fav}
         aria-label={fav ? `Remove ${store.name} from favourites` : `Add ${store.name} to favourites`}
-        className="absolute top-1 right-1 z-20 flex size-11 items-center justify-center rounded-full transition active:scale-90 sm:top-2 sm:right-2 sm:bg-card/95 sm:shadow-sm"
+        className="absolute top-2.5 left-24 z-20 flex size-11 items-center justify-center active:scale-90 sm:top-4 sm:right-4 sm:left-auto motion-safe:transition-transform"
       >
-        <Heart className={cn("size-5 transition-colors", fav ? "fill-destructive text-destructive" : "text-foreground")} aria-hidden="true" />
+        <span className="flex size-8 items-center justify-center rounded-full bg-card/95 shadow-sm sm:size-10">
+          <Heart className={cn("size-4 transition-colors sm:size-5", fav ? "fill-destructive text-destructive" : "text-foreground")} aria-hidden="true" />
+        </span>
       </button>
     </div>
   );
