@@ -1,5 +1,6 @@
 import httpx
 
+from tests.helpers import confirmed
 from tests.modules.catalog.conftest import World, product_body
 
 
@@ -146,7 +147,9 @@ async def test_delete_archives_and_hides_from_lists(
 ) -> None:
     p = await create_product(client, world)
     assert (
-        await client.delete(url(world, f"/products/{p['id']}"), headers=world.owner)
+        await client.delete(
+            url(world, f"/products/{p['id']}"), headers=await confirmed(client, world.owner)
+        )
     ).status_code == 204
     assert (await client.get(url(world, "/products"), headers=world.owner)).json() == []
     assert (
@@ -195,7 +198,9 @@ async def test_categories_crud_and_product_assignment(
     )
     assert r.json()["name"] == "Big burgers"
     assert (
-        await client.delete(url(world, f"/categories/{cid}"), headers=world.owner)
+        await client.delete(
+            url(world, f"/categories/{cid}"), headers=await confirmed(client, world.owner)
+        )
     ).status_code == 204
     after = await client.get(url(world, f"/products/{p['id']}"), headers=world.owner)
     assert after.json()["category_id"] is None
@@ -319,7 +324,9 @@ async def test_public_directory_and_menu(client: httpx.AsyncClient, world: World
     p = await create_product(client, world, category_id=c.json()["id"])
     await create_product(client, world, name="Loose Item")
     gone = await create_product(client, world, name="Retired")
-    await client.delete(url(world, f"/products/{gone['id']}"), headers=world.owner)
+    await client.delete(
+        url(world, f"/products/{gone['id']}"), headers=await confirmed(client, world.owner)
+    )
     await client.patch(
         url(world, "/settings"), json={"food_types": ["fast_food"]}, headers=world.owner
     )

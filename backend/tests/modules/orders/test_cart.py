@@ -1,5 +1,6 @@
 import httpx
 
+from tests.helpers import confirmed
 from tests.modules.catalog.conftest import World
 from tests.modules.orders.conftest import CART, Menu, line
 
@@ -148,7 +149,8 @@ async def test_cart_reflects_current_prices_and_flags_lines_that_became_unavaila
     cart = (await client.get(CART, headers=alice)).json()
     assert cart["stores"][0]["lines"][0]["unit_price_paise"] == 15000
     await client.delete(
-        f"/api/v1/stores/{world.store.id}/products/{menu.burger['id']}", headers=world.owner
+        f"/api/v1/stores/{world.store.id}/products/{menu.burger['id']}",
+        headers=await confirmed(client, world.owner),
     )
     cart = (await client.get(CART, headers=alice)).json()
     assert cart["can_checkout"] is False

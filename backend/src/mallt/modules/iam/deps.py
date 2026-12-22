@@ -1,7 +1,7 @@
 import uuid
 from typing import Annotated
 
-from fastapi import Depends, Request
+from fastapi import Depends, Header, Request
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from mallt.core.config import Settings
@@ -24,6 +24,8 @@ def get_settings_dep(request: Request) -> Settings:
 
 SettingsDep = Annotated[Settings, Depends(get_settings_dep)]
 KvDep = Annotated[KV, Depends(get_kv)]
+# From POST /auth/staff/confirm; the deleting service consumes it (iam/stepup.py).
+ConfirmToken = Annotated[str | None, Header(alias="X-Confirm-Token", max_length=200)]
 
 
 def bearer_claims(request: Request, settings: SettingsDep) -> AccessClaims:

@@ -638,6 +638,22 @@ export type ComboUpdate = {
 };
 
 /**
+ * ConfirmOut
+ *
+ * Send ``confirm_token`` as the ``X-Confirm-Token`` header of one delete request.
+ */
+export type ConfirmOut = {
+    /**
+     * Confirm Token
+     */
+    confirm_token: string;
+    /**
+     * Expires In
+     */
+    expires_in: number;
+};
+
+/**
  * CouponIn
  */
 export type CouponIn = {
@@ -2214,6 +2230,16 @@ export type PasswordChange = {
      * New Password
      */
     new_password: string;
+};
+
+/**
+ * PasswordConfirm
+ */
+export type PasswordConfirm = {
+    /**
+     * Password
+     */
+    password: string;
 };
 
 /**
@@ -4984,6 +5010,78 @@ export type OwnerSetFeatureResponses = {
 
 export type OwnerSetFeatureResponse = OwnerSetFeatureResponses[keyof OwnerSetFeatureResponses];
 
+export type OwnerDeleteMallData = {
+    body?: never;
+    headers?: {
+        /**
+         * X-Confirm-Token
+         */
+        'X-Confirm-Token'?: string | null;
+    };
+    path: {
+        /**
+         * Mall Id
+         */
+        mall_id: string;
+    };
+    query?: never;
+    url: '/api/v1/admin/malls/{mall_id}';
+};
+
+export type OwnerDeleteMallErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type OwnerDeleteMallError = OwnerDeleteMallErrors[keyof OwnerDeleteMallErrors];
+
+export type OwnerDeleteMallResponses = {
+    /**
+     * Successful Response
+     */
+    204: void;
+};
+
+export type OwnerDeleteMallResponse = OwnerDeleteMallResponses[keyof OwnerDeleteMallResponses];
+
+export type OwnerDeleteOrgData = {
+    body?: never;
+    headers?: {
+        /**
+         * X-Confirm-Token
+         */
+        'X-Confirm-Token'?: string | null;
+    };
+    path: {
+        /**
+         * Org Id
+         */
+        org_id: string;
+    };
+    query?: never;
+    url: '/api/v1/admin/orgs/{org_id}';
+};
+
+export type OwnerDeleteOrgErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type OwnerDeleteOrgError = OwnerDeleteOrgErrors[keyof OwnerDeleteOrgErrors];
+
+export type OwnerDeleteOrgResponses = {
+    /**
+     * Successful Response
+     */
+    204: void;
+};
+
+export type OwnerDeleteOrgResponse = OwnerDeleteOrgResponses[keyof OwnerDeleteOrgResponses];
+
 export type PaymentsPaymentsOverviewData = {
     body?: never;
     path?: never;
@@ -5029,6 +5127,42 @@ export type PaymentsRetryPaymentTaskResponses = {
 };
 
 export type PaymentsRetryPaymentTaskResponse = PaymentsRetryPaymentTaskResponses[keyof PaymentsRetryPaymentTaskResponses];
+
+export type OwnerDeleteStoreData = {
+    body?: never;
+    headers?: {
+        /**
+         * X-Confirm-Token
+         */
+        'X-Confirm-Token'?: string | null;
+    };
+    path: {
+        /**
+         * Store Id
+         */
+        store_id: string;
+    };
+    query?: never;
+    url: '/api/v1/admin/stores/{store_id}';
+};
+
+export type OwnerDeleteStoreErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type OwnerDeleteStoreError = OwnerDeleteStoreErrors[keyof OwnerDeleteStoreErrors];
+
+export type OwnerDeleteStoreResponses = {
+    /**
+     * Successful Response
+     */
+    204: void;
+};
+
+export type OwnerDeleteStoreResponse = OwnerDeleteStoreResponses[keyof OwnerDeleteStoreResponses];
 
 export type AuthCustomerGoogleLoginData = {
     body: GoogleLogin;
@@ -5202,6 +5336,31 @@ export type AuthCustomerRefreshResponses = {
 };
 
 export type AuthCustomerRefreshResponse = AuthCustomerRefreshResponses[keyof AuthCustomerRefreshResponses];
+
+export type AuthStaffConfirmPasswordData = {
+    body: PasswordConfirm;
+    path?: never;
+    query?: never;
+    url: '/api/v1/auth/staff/confirm';
+};
+
+export type AuthStaffConfirmPasswordErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type AuthStaffConfirmPasswordError = AuthStaffConfirmPasswordErrors[keyof AuthStaffConfirmPasswordErrors];
+
+export type AuthStaffConfirmPasswordResponses = {
+    /**
+     * Successful Response
+     */
+    200: ConfirmOut;
+};
+
+export type AuthStaffConfirmPasswordResponse = AuthStaffConfirmPasswordResponses[keyof AuthStaffConfirmPasswordResponses];
 
 export type AuthStaffLoginData = {
     body: StaffLogin;
@@ -5682,6 +5841,12 @@ export type OffersCreateComboResponse = OffersCreateComboResponses[keyof OffersC
 
 export type OffersDeleteComboData = {
     body?: never;
+    headers?: {
+        /**
+         * X-Confirm-Token
+         */
+        'X-Confirm-Token'?: string | null;
+    };
     path: {
         /**
          * Mall Id
@@ -7603,6 +7768,12 @@ export type CatalogCreateCategoryResponse = CatalogCreateCategoryResponses[keyof
 
 export type CatalogDeleteCategoryData = {
     body?: never;
+    headers?: {
+        /**
+         * X-Confirm-Token
+         */
+        'X-Confirm-Token'?: string | null;
+    };
     path: {
         /**
          * Store Id
@@ -7795,6 +7966,12 @@ export type OffersCreateOfferResponse = OffersCreateOfferResponses[keyof OffersC
 
 export type OffersDeleteOfferData = {
     body?: never;
+    headers?: {
+        /**
+         * X-Confirm-Token
+         */
+        'X-Confirm-Token'?: string | null;
+    };
     path: {
         /**
          * Store Id
@@ -8882,6 +9059,12 @@ export type CatalogCreateProductResponse = CatalogCreateProductResponses[keyof C
 
 export type CatalogArchiveProductData = {
     body?: never;
+    headers?: {
+        /**
+         * X-Confirm-Token
+         */
+        'X-Confirm-Token'?: string | null;
+    };
     path: {
         /**
          * Store Id

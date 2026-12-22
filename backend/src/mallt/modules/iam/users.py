@@ -176,6 +176,11 @@ class IamUsers:
         staff.password_hash = hash_password(password)
         staff.must_change_password = True
 
+    async def remove_roles_at(self, scope: Scope) -> list[uuid.UUID]:
+        """Take away every role at a deleted place. Returns whose permissions changed; the caller
+        must invalidate each of them."""
+        return await self.repo.delete_assignments_at(scope)
+
     async def revoke_assignment(self, staff_id: uuid.UUID, assignment_id: uuid.UUID) -> None:
         row = await self.repo.get_assignment(staff_id, assignment_id)
         if row is None:

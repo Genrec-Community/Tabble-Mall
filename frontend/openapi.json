@@ -1143,6 +1143,25 @@
         "title": "ComboUpdate",
         "type": "object"
       },
+      "ConfirmOut": {
+        "description": "Send ``confirm_token`` as the ``X-Confirm-Token`` header of one delete request.",
+        "properties": {
+          "confirm_token": {
+            "title": "Confirm Token",
+            "type": "string"
+          },
+          "expires_in": {
+            "title": "Expires In",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "confirm_token",
+          "expires_in"
+        ],
+        "title": "ConfirmOut",
+        "type": "object"
+      },
       "CouponIn": {
         "properties": {
           "code": {
@@ -3901,6 +3920,21 @@
           "new_password"
         ],
         "title": "PasswordChange",
+        "type": "object"
+      },
+      "PasswordConfirm": {
+        "properties": {
+          "password": {
+            "maxLength": 256,
+            "minLength": 1,
+            "title": "Password",
+            "type": "string"
+          }
+        },
+        "required": [
+          "password"
+        ],
+        "title": "PasswordConfirm",
         "type": "object"
       },
       "PaymentConfirmIn": {
@@ -9046,6 +9080,112 @@
         ]
       }
     },
+    "/api/v1/admin/malls/{mall_id}": {
+      "delete": {
+        "operationId": "owner_delete_mall",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "mall_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Mall Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-Confirm-Token",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 200,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Confirm-Token"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Delete Mall",
+        "tags": [
+          "owner"
+        ]
+      }
+    },
+    "/api/v1/admin/orgs/{org_id}": {
+      "delete": {
+        "operationId": "owner_delete_org",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "org_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Org Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-Confirm-Token",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 200,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Confirm-Token"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Delete Org",
+        "tags": [
+          "owner"
+        ]
+      }
+    },
     "/api/v1/admin/payments": {
       "get": {
         "operationId": "payments_payments_overview",
@@ -9107,6 +9247,59 @@
         "summary": "Retry Payment Task",
         "tags": [
           "payments"
+        ]
+      }
+    },
+    "/api/v1/admin/stores/{store_id}": {
+      "delete": {
+        "operationId": "owner_delete_store",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "store_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Store Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-Confirm-Token",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 200,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Confirm-Token"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Delete Store",
+        "tags": [
+          "owner"
         ]
       }
     },
@@ -9364,6 +9557,48 @@
           }
         },
         "summary": "Customer Refresh",
+        "tags": [
+          "auth"
+        ]
+      }
+    },
+    "/api/v1/auth/staff/confirm": {
+      "post": {
+        "description": "Type your password again before a permanent delete.",
+        "operationId": "auth_staff_confirm_password",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PasswordConfirm"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ConfirmOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Staff Confirm Password",
         "tags": [
           "auth"
         ]
@@ -10056,6 +10291,23 @@
               "format": "uuid",
               "title": "Combo Id",
               "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-Confirm-Token",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 200,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Confirm-Token"
             }
           }
         ],
@@ -13177,6 +13429,23 @@
               "title": "Category Id",
               "type": "string"
             }
+          },
+          {
+            "in": "header",
+            "name": "X-Confirm-Token",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 200,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Confirm-Token"
+            }
           }
         ],
         "responses": {
@@ -13481,6 +13750,23 @@
               "format": "uuid",
               "title": "Offer Id",
               "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-Confirm-Token",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 200,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Confirm-Token"
             }
           }
         ],
@@ -15250,6 +15536,23 @@
               "format": "uuid",
               "title": "Product Id",
               "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-Confirm-Token",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 200,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Confirm-Token"
             }
           }
         ],

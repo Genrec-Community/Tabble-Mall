@@ -1,5 +1,6 @@
 import httpx
 
+from tests.helpers import confirmed
 from tests.modules.catalog.conftest import World, product_body
 
 URL = "/api/v1/public/malls/phoenix-pune/items"
@@ -77,7 +78,8 @@ async def test_hides_archived_items_and_inactive_or_foreign_stores(
 ) -> None:
     gone = await make(client, world, name="Retired")
     await client.delete(
-        f"/api/v1/stores/{world.store.id}/products/{gone['id']}", headers=world.owner
+        f"/api/v1/stores/{world.store.id}/products/{gone['id']}",
+        headers=await confirmed(client, world.owner),
     )
     await make(client, world, name="Keeper")
     rival = await client.post(
