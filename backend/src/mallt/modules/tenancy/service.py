@@ -1,4 +1,5 @@
 import uuid
+from datetime import UTC, datetime
 from typing import Any
 
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -56,19 +57,19 @@ class TenancyService:
 
     async def _org(self, org_id: uuid.UUID) -> Organization:
         org = await self.repo.get_org(org_id)
-        if org is None:
+        if org is None or org.deleted_at is not None:
             raise NotFound("not_found", "Not found.")
         return org
 
     async def _mall(self, mall_id: uuid.UUID) -> Mall:
         mall = await self.repo.get_mall(mall_id)
-        if mall is None:
+        if mall is None or mall.deleted_at is not None:
             raise NotFound("not_found", "Not found.")
         return mall
 
     async def _store(self, store_id: uuid.UUID) -> Store:
         store = await self.repo.get_store(store_id)
-        if store is None:
+        if store is None or store.deleted_at is not None:
             raise NotFound("not_found", "Not found.")
         return store
 
@@ -385,8 +386,33 @@ class TenancyService:
     # ---- internal lookups for other modules (no authorization: callers have already decided) ----
 
     async def accept_timeout(self, org_id: uuid.UUID) -> int:
-        """Seconds the organization's stores have to accept a paid order."""
-        return (await self._org(org_id)).accept_timeout_s
+        """Seconds the organization's stores have to accept a paid order. Answers for a deleted
+        organization too: an order that slipped in as it was deleted must still time out and
+        refund itself."""
+        org = await self.repo.get_org(org_id)
+        if org is None:
+            raise NotFound("not_found", "Not found.")
+        return org.accept_timeout_s
+
+    async def lock_beneath(self, scope: Scope) -> None:
+        """Hold the scope's rows until commit, so nothing new starts while it is being deleted."""
+        await self.repo.lock_beneath(scope)
+
+    async def mark_deleted(self, scope: Scope) -> dict[str, Any]:
+        """Hide the scope and everything beneath it, and free their addresses for reuse. Returns
+        what it was, for the audit log. The caller has authorized this and holds the locks."""
+        rows = await self.repo.lock_beneath(scope)
+        if not rows:  # deleted by someone else a moment ago
+            raise NotFound("not_found", "Not found.")
+        top = rows[0]
+        before = {"name": top.name, "slug": top.slug, "with_it": len(rows) - 1}
+        now = datetime.now(UTC)
+        for row in rows:
+            row.deleted_at = now
+            row.status = ActiveStatus.SUSPENDED
+            row.slug = f"{row.slug}~{row.id.hex}"  # "~" can't be typed in a slug: never clashes
+        await self.repo.session.flush()
+        return before
 
     async def everything(
         self, principal: Principal

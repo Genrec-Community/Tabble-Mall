@@ -1,6 +1,7 @@
 import { BadgePercent, Star } from "lucide-react";
 import type { PublicOfferOut, RatingOut, StoreReviewOut } from "@/lib/api";
 import { SectionHeading } from "@/components/customer/lux";
+import { cn } from "@/lib/utils";
 import { describeOffer } from "@/lib/offers";
 
 /** What a restaurant page adds from customers and the store: its stars, its offers, what people said. */
@@ -23,13 +24,13 @@ export function RatingChip({ rating }: { rating: RatingOut }) {
 export function OfferChips({ offers }: { offers: PublicOfferOut[] }) {
   if (offers.length === 0) return null;
   return (
-    <ul aria-label="Offers" className="no-scrollbar -mx-4 mt-3 flex gap-2 overflow-x-auto px-4 sm:mx-0 sm:px-0">
-      {offers.map((o) => (
-        <li key={o.id} className="lux-card flex shrink-0 items-center gap-2 rounded-2xl px-3 py-2">
-          <BadgePercent className="size-4 text-gold" aria-hidden="true" />
-          <span className="text-sm">
-            <span className="font-semibold">{o.title}</span>
-            <span className="block text-xs text-muted-foreground">
+    <ul aria-label="Offers" className="no-scrollbar -mx-4 mt-5 flex gap-3 overflow-x-auto px-4 pb-2">
+      {offers.map((o, i) => (
+        <li key={o.id} className={cn("flex w-72 shrink-0 items-center gap-3 rounded-2xl p-4", i % 2 ? "tile-2" : "tile-1")}>
+          <BadgePercent className="size-7 shrink-0 opacity-90" aria-hidden="true" />
+          <span className="min-w-0 text-sm">
+            <span className="font-display block truncate text-base font-semibold">{o.title}</span>
+            <span className="block text-[0.8125rem] opacity-90">
               {describeOffer(o)}
               {!o.code && " · applied in your cart"}
             </span>

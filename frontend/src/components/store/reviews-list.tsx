@@ -1,6 +1,7 @@
 "use client";
 
 import { useInfiniteQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { PageHeader } from "@/components/dash";
 import { useState } from "react";
 import { toast } from "sonner";
 import { useStoreScope } from "@/components/store/use-store-scope";
@@ -35,15 +36,12 @@ export function ReviewsList() {
   const average = items.length ? items.reduce((n, r) => n + r.rating, 0) / items.length : null;
 
   return (
-    <div className="space-y-4">
-      <div>
-        <h1 className="font-display text-[1.75rem] leading-tight font-semibold tracking-tight">Ratings and reviews</h1>
-        <p className="text-sm text-muted-foreground">
+    <div className="space-y-6">
+      <PageHeader title="Ratings and reviews" description={<>
           Customers rate an order after they collect it. Good ratings lift your dishes in the mall&apos;s Popular section.
           {average !== null && ` Average of these: ${average.toFixed(1)} ★ from ${items.length}.`}
-        </p>
-      </div>
-      {reviews.isSuccess && items.length === 0 && <p className="rounded-xl border border-dashed px-4 py-8 text-center text-sm text-muted-foreground">No ratings yet.</p>}
+        </>} />
+      {reviews.isSuccess && items.length === 0 && <p className="rounded-2xl bg-muted/50 px-4 py-8 text-center text-sm text-muted-foreground">No ratings yet.</p>}
       <ul className="space-y-3">
         {items.map((r) => (
           <ReviewRow key={r.id} review={r} canReply={canReply} storeId={storeId} />
@@ -71,7 +69,7 @@ function ReviewRow({ review, canReply, storeId }: { review: StoreReviewOut; canR
     onError: (e) => toast.error(e instanceof ApiError ? (e.detail ?? e.title) : "Could not save the reply."),
   });
   return (
-    <li className="space-y-3 rounded-xl border bg-card p-4 shadow-sm">
+    <li className="space-y-3 surface rounded-2xl p-4">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <p className="font-medium">
           <Stars rating={review.rating} /> {review.customer_name}

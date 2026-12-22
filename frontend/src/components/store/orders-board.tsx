@@ -4,9 +4,9 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useParams } from "next/navigation";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { toast } from "sonner";
-import { AlertTriangle, Bell, BellOff, CalendarClock, Clock, Printer, ReceiptText } from "lucide-react";
+import { AlertTriangle, Bell, BellOff, CalendarClock, Clock, Maximize2, Minimize2, Printer, ReceiptText } from "lucide-react";
 import { ThemeSwitch } from "@/components/theme-switch";
-import { PageHeader, Pill } from "@/components/dash";
+import { EmptyState, PageHeader, Pill, Segmented } from "@/components/dash";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
@@ -26,13 +26,14 @@ import { ApiError, unwrap } from "@/lib/api-error";
 import { useLiveOrders } from "@/lib/live";
 import { formatPaise } from "@/lib/money";
 import { STORE_STATUS } from "@/lib/order-status";
+import { cn } from "@/lib/utils";
 import { useStaffSession } from "@/lib/auth/staff-session";
 import type { Scope } from "@/lib/auth/permissions";
 
 const COLUMNS = [
-  { title: "New", statuses: ["paid"], bar: "bg-status-new-fill", hint: "Accept or reject" },
-  { title: "In the kitchen", statuses: ["accepted", "preparing"], bar: "bg-status-preparing-fill", hint: "Being made" },
-  { title: "Ready for pickup", statuses: ["ready"], bar: "bg-status-ready-fill", hint: "Ask for the code" },
+  { key: "new", title: "New", short: "New", statuses: ["paid"], bar: "bg-status-new-fill", hint: "Accept or reject" },
+  { key: "kitchen", title: "In the kitchen", short: "Kitchen", statuses: ["accepted", "preparing"], bar: "bg-status-preparing-fill", hint: "Being made" },
+  { key: "ready", title: "Ready for pickup", short: "Ready", statuses: ["ready"], bar: "bg-status-ready-fill", hint: "Ask for the code" },
 ] as const;
 
 /** Edge colour by urgency, as Tabble's kitchen tickets do (never the only signal: the pill says it too). */
@@ -83,6 +84,9 @@ export function OrdersBoard({ scope }: { scope: Scope }) {
     const t = setInterval(() => setNow(Date.now()), 30_000);
     return () => clearInterval(t);
   }, []);
+  // A phone shows one step at a time; a wide screen shows all three side by side.
+  const [shown, setShown] = useState<(typeof COLUMNS)[number]["key"]>("new");
+  const { kitchen, enter, leave } = useKitchenScreen();
   const [collecting, setCollecting] = useState<StoreOrderOut | null>(null);
   const [declining, setDeclining] = useState<{ order: StoreOrderOut; kind: "reject" | "cancel" } | null>(null);
 
@@ -121,58 +125,79 @@ export function OrdersBoard({ scope }: { scope: Scope }) {
   const canPrint = can("store.order.print", scope);
 
   return (
-    <section className="space-y-4">
+    <section className={cn("space-y-5", kitchen && "fixed inset-0 z-40 overflow-y-auto bg-background p-4 sm:p-6")}>
       <PageHeader
         title="Orders"
-        description="New orders appear here the moment they are paid. Move each one along as you cook."
+        description={kitchen ? undefined : "New orders appear here the moment they are paid. Move each one along as you cook."}
         actions={
-          <div className="flex flex-wrap gap-2">
-            <label className="flex h-11 cursor-pointer items-center gap-2 rounded-lg border bg-card px-3 text-sm font-medium shadow-xs">
+          <>
+            <label className="chip flex h-11 cursor-pointer items-center gap-2 rounded-full px-4 text-sm font-semibold">
               <input type="checkbox" className="size-4 accent-primary" checked={sound} onChange={(e) => setSound(e.target.checked)} />
               {sound ? <Bell className="size-4" aria-hidden /> : <BellOff className="size-4 text-muted-foreground" aria-hidden />}
-              Sound alert for new orders
+              <span className="sr-only sm:not-sr-only">Sound alert for new orders</span>
             </label>
-            <ThemeSwitch withLabel className="h-11 rounded-lg border bg-card shadow-xs" />
-          </div>
+            {kitchen && <ThemeSwitch withLabel className="chip h-11 px-4" />}
+            <Button variant="outline" className="h-11 rounded-full" onClick={kitchen ? leave : enter}>
+              {kitchen ? <Minimize2 aria-hidden /> : <Maximize2 aria-hidden />}
+              {kitchen ? "Leave kitchen screen" : "Kitchen screen"}
+            </Button>
+          </>
         }
       />
       {orders.isLoading && <p className="text-muted-foreground">Loading…</p>}
-      <div className="grid items-start gap-4 lg:grid-cols-3">
+      {orders.isError && (
+        <p role="alert" className="flex flex-wrap items-center gap-3 rounded-2xl bg-destructive/10 px-4 py-3 text-sm font-medium">
+          The orders could not be loaded. The board keeps trying.
+          <Button size="sm" variant="outline" onClick={() => void orders.refetch()}>Try now</Button>
+        </p>
+      )}
+      <Segmented
+        label="Step"
+        className="sticky top-16 z-10 flex w-full lg:hidden"
+        value={shown}
+        onChange={setShown}
+        options={COLUMNS.map((c) => ({
+          value: c.key,
+          label: (
+            <>
+              {c.short}
+              <span className="num text-xs">{items.filter((o) => (c.statuses as readonly string[]).includes(o.status)).length}</span>
+            </>
+          ),
+        }))}
+      />
+      <div className="grid items-start gap-4 lg:grid-cols-3 lg:gap-5">
         {COLUMNS.map((col) => {
           // Oldest first, as a kitchen works: the order that has waited longest is at the top.
           const inColumn = items
             .filter((o) => (col.statuses as readonly string[]).includes(o.status))
             .sort((a, b) => a.created_at.localeCompare(b.created_at));
           return (
-            <div key={col.title} className="overflow-hidden rounded-2xl border bg-muted/50" aria-label={col.title}>
-              <div className={`h-1 ${col.bar}`} aria-hidden />
-              <div className="flex items-center justify-between px-4 pt-3 pb-2">
-                <h2 className="text-sm font-semibold ">{col.title}</h2>
-                <span className="num flex h-7 min-w-7 items-center justify-center rounded-lg border bg-card px-2 text-sm font-semibold">
+            <div key={col.title} role="group" aria-label={col.title} className={cn("rounded-3xl bg-muted/60 lg:block lg:min-h-[60vh]", shown !== col.key && "hidden")}>
+              <div className="flex items-center gap-3 px-5 pt-4 pb-3">
+                <span className={cn("size-3 rounded-full", col.bar)} aria-hidden />
+                <h2 className="font-display text-base font-semibold">{col.title}</h2>
+                <span className="num ml-auto flex h-8 min-w-8 items-center justify-center rounded-full bg-card px-2.5 text-sm font-semibold shadow-xs">
                   {inColumn.length}
                 </span>
               </div>
-              <div className="space-y-3 px-3 pb-3">
-              {inColumn.length === 0 && (
-                <p className="rounded-lg border border-dashed px-3 py-6 text-center text-sm text-muted-foreground">
-                  Nothing here. <span className="block text-xs">{col.hint}</span>
-                </p>
-              )}
-              {inColumn.map((o) => (
-                <OrderCard
-                  key={o.id}
-                  now={now}
-                  order={o}
-                  busy={step.isPending}
-                  canCancel={canCancel}
-                  canPrint={canPrint}
-                  onStep={(to) => step.mutate({ id: o.id, to })}
-                  onReject={() => setDeclining({ order: o, kind: "reject" })}
-                  onCancel={() => setDeclining({ order: o, kind: "cancel" })}
-                  onCollect={() => setCollecting(o)}
-                  onReprint={(what) => reprint.mutate({ id: o.id, what })}
-                />
-              ))}
+              <div className={cn("space-y-3 px-3 pb-3", kitchen && "2xl:grid 2xl:grid-cols-2 2xl:gap-3 2xl:space-y-0")}>
+                {inColumn.length === 0 && <EmptyState title="Nothing here">{col.hint}</EmptyState>}
+                {inColumn.map((o) => (
+                  <OrderCard
+                    key={o.id}
+                    now={now}
+                    order={o}
+                    busy={step.isPending}
+                    canCancel={canCancel}
+                    canPrint={canPrint}
+                    onStep={(to) => step.mutate({ id: o.id, to })}
+                    onReject={() => setDeclining({ order: o, kind: "reject" })}
+                    onCancel={() => setDeclining({ order: o, kind: "cancel" })}
+                    onCollect={() => setCollecting(o)}
+                    onReprint={(what) => reprint.mutate({ id: o.id, what })}
+                  />
+                ))}
               </div>
             </div>
           );
@@ -182,6 +207,29 @@ export function OrdersBoard({ scope }: { scope: Scope }) {
       {declining && <DeclineDialog {...declining} storeId={storeId} onClose={() => { setDeclining(null); void queryClient.invalidateQueries({ queryKey: key }); }} />}
     </section>
   );
+}
+
+/** The board over the whole screen, for the tablet or monitor in the kitchen: no sidebar, and the
+ * browser goes full screen where it can. Leaving full screen (Esc) leaves it too. */
+function useKitchenScreen() {
+  const [kitchen, setKitchen] = useState(false);
+  useEffect(() => {
+    const onChange = () => !document.fullscreenElement && setKitchen(false);
+    document.addEventListener("fullscreenchange", onChange);
+    return () => document.removeEventListener("fullscreenchange", onChange);
+  }, []);
+  return {
+    kitchen,
+    enter: () => {
+      setKitchen(true);
+      // Not on an iPhone, and a browser may refuse: the board still covers the page.
+      void document.documentElement.requestFullscreen?.().catch(() => undefined);
+    },
+    leave: () => {
+      setKitchen(false);
+      if (document.fullscreenElement) void document.exitFullscreen().catch(() => undefined);
+    },
+  };
 }
 
 function OrderCard(props: {
@@ -202,12 +250,12 @@ function OrderCard(props: {
   const age = ageLevel(waited, o.status);
   return (
     <article
-      className={`relative space-y-3 overflow-hidden rounded-xl border bg-card p-4 pl-5 shadow-sm before:absolute before:inset-y-0 before:left-0 before:w-1.5 ${age === "late" ? "before:bg-status-late" : (EDGE[o.status] ?? "")}`}
+      className={`relative space-y-3 overflow-hidden surface rounded-3xl p-5 pl-6 before:absolute before:inset-y-0 before:left-0 before:w-1.5 ${age === "late" ? "before:bg-status-late" : (EDGE[o.status] ?? "")}`}
       aria-label={`Order ${o.order_no}`}
     >
       <div className="flex items-start justify-between gap-2">
         <div>
-          <h3 className="num text-[2rem] leading-none font-semibold">#{o.order_no}</h3>
+          <h3 className="num text-[2.25rem] leading-none font-bold">#{o.order_no}</h3>
           <p className="mt-1.5 text-xs text-muted-foreground">
             {o.customer_name ?? "Customer"}
             {o.customer_phone ? ` · ${o.customer_phone}` : ""}
@@ -259,13 +307,13 @@ function OrderCard(props: {
       <div className="flex flex-wrap gap-2">
         {o.status === "paid" && (
           <>
-            <Button className="h-14 flex-1 text-base font-semibold" disabled={busy} onClick={() => props.onStep("accept")}>Accept</Button>
-            <Button className="h-14" variant="outline" onClick={props.onReject}>Reject</Button>
+            <Button className="h-14 flex-1 rounded-2xl text-base font-semibold" disabled={busy} onClick={() => props.onStep("accept")}>Accept</Button>
+            <Button className="h-14 rounded-2xl" variant="outline" onClick={props.onReject}>Reject</Button>
           </>
         )}
-        {o.status === "accepted" && <Button className="h-14 flex-1 text-base font-semibold" disabled={busy} onClick={() => props.onStep("preparing")}>Start preparing</Button>}
-        {o.status === "preparing" && <Button className="h-14 flex-1 text-base font-semibold" disabled={busy} onClick={() => props.onStep("ready")}>Mark ready</Button>}
-        {o.status === "ready" && <Button className="h-14 flex-1 bg-status-ready-fill text-base font-semibold text-white hover:bg-status-ready-fill/90" onClick={props.onCollect}>Customer collecting…</Button>}
+        {o.status === "accepted" && <Button className="h-14 flex-1 rounded-2xl text-base font-semibold" disabled={busy} onClick={() => props.onStep("preparing")}>Start preparing</Button>}
+        {o.status === "preparing" && <Button className="h-14 flex-1 rounded-2xl text-base font-semibold" disabled={busy} onClick={() => props.onStep("ready")}>Mark ready</Button>}
+        {o.status === "ready" && <Button className="h-14 flex-1 rounded-2xl bg-status-ready-fill text-base font-semibold text-white hover:bg-status-ready-fill/90" onClick={props.onCollect}>Customer collecting…</Button>}
       </div>
       {(props.canPrint || (props.canCancel && o.status !== "paid")) && (
         <div className="flex flex-wrap gap-1 border-t pt-2">

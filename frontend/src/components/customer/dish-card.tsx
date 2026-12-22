@@ -70,18 +70,18 @@ export const DishCard = memo(function DishCard({
             <FoodMark diet={product.diet} size={14} />
             {bestseller && <span className="text-[0.8125rem] font-semibold text-tag ">★ Bestseller</span>}
           </span>
-          <span className="line-clamp-2 text-base leading-snug font-semibold">{product.name}</span>
+          <span className="line-clamp-2 font-display text-base leading-snug font-semibold sm:text-lg">{product.name}</span>
           {storeName && <span className="truncate text-xs font-semibold text-lux-orange">{storeName}</span>}
           <span className={cn("text-[0.9375rem] font-semibold tabular-nums", blocked && "opacity-60")}>
             {product.variants.length > 1 ? "From " : ""}
             {formatPrice(from)}
           </span>
           {product.description && (
-            <span className="mt-1 line-clamp-2 text-[0.8125rem] leading-snug text-muted-foreground">{product.description}</span>
+            <span className="mt-1 line-clamp-2 text-[0.8125rem] leading-snug text-muted-foreground sm:text-sm">{product.description}</span>
           )}
           {veil && <span className="mt-1 text-xs font-semibold text-destructive">{veil}</span>}
         </button>
-        <div className={cn("relative w-[7.5rem] shrink-0", choice ? "pb-10" : "pb-4")}>
+        <div className={cn("relative w-32 shrink-0 sm:w-36", choice ? "pb-10" : "pb-4")}>
           <button type="button" onClick={() => onOpen(product)} tabIndex={-1} aria-hidden="true" className="block w-full cursor-pointer">
             <DishImage name={product.name} imageUrl={product.image_url} hint={hint} className={cn("rounded-2xl", blocked && "grayscale-[60%]")} />
           </button>
@@ -115,7 +115,7 @@ export const DishCard = memo(function DishCard({
             </span>
           )}
         </span>
-        <span className="-mt-3 flex flex-col gap-1 px-3.5">
+        <span className="mt-3 flex flex-col gap-1 px-3.5">
           <span className="relative line-clamp-3 text-base leading-snug font-semibold">
             <span className="me-1.5 inline-flex align-[-0.1em]">
               <FoodMark diet={product.diet} size={13} />

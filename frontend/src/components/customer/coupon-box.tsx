@@ -25,7 +25,7 @@ export function CouponBox({ mallSlug, cart, onCart }: { mallSlug: string; cart: 
   });
   const coupon = cart.coupon;
   return (
-    <section aria-label="Coupon" className="lux-card space-y-2 rounded-3xl p-4 text-sm">
+    <section aria-label="Coupon" className="lux-card space-y-2 rounded-3xl p-5 text-sm">
       {coupon ? (
         <div className="flex items-start justify-between gap-2">
           <p>
@@ -63,12 +63,12 @@ export function CouponBox({ mallSlug, cart, onCart }: { mallSlug: string; cart: 
             onChange={(e) => setCode(e.target.value.toUpperCase())}
             placeholder="Have a coupon code?"
             maxLength={20}
-            className="h-11 min-w-0 flex-1 rounded-xl border border-input bg-card px-3 uppercase placeholder:normal-case"
+            className="h-11 min-w-0 flex-1 field rounded-xl border border-input px-3.5 uppercase placeholder:normal-case"
           />
           <button
             type="submit"
             disabled={!code.trim() || apply.isPending}
-            className="rounded-xl px-4 font-semibold text-lux-orange disabled:opacity-50"
+            className="btn-quiet btn-motion rounded-xl px-5 font-semibold disabled:opacity-60"
           >
             Apply
           </button>

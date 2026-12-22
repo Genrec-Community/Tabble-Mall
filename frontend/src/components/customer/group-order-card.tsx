@@ -53,9 +53,9 @@ export function GroupOrderCard({ mallSlug, cart }: { mallSlug: string; cart: Car
         type="button"
         onClick={() => start.mutate()}
         disabled={start.isPending}
-        className="lux-card flex w-full items-center gap-3 rounded-3xl p-4 text-left text-sm hover:bg-secondary"
+        className="lux-card flex w-full items-center gap-3 lift rounded-3xl p-4 text-left text-sm"
       >
-        <Users className="size-5 shrink-0 text-lux-orange" aria-hidden="true" />
+        <span className="well flex size-11 shrink-0 items-center justify-center rounded-full"><Users className="size-5" aria-hidden="true" /></span>
         <span>
           <span className="block font-semibold">Ordering with friends?</span>
           <span className="text-xs text-muted-foreground">Start a group order and share the link. Everyone pays for their own.</span>

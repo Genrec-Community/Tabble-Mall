@@ -4,7 +4,7 @@ from typing import Annotated
 from fastapi import APIRouter, Depends, Response, status
 
 from mallt.core.db import SessionDep
-from mallt.modules.iam.deps import KvDep, Staff
+from mallt.modules.iam.deps import ConfirmToken, KvDep, Staff
 from mallt.modules.offers.schemas import (
     ComboCreate,
     ComboOut,
@@ -59,9 +59,13 @@ async def set_offer_active(
 
 @router.delete("/stores/{store_id}/offers/{offer_id}", status_code=status.HTTP_204_NO_CONTENT)
 async def delete_offer(
-    store_id: uuid.UUID, offer_id: uuid.UUID, principal: Staff, svc: Svc
+    store_id: uuid.UUID,
+    offer_id: uuid.UUID,
+    principal: Staff,
+    svc: Svc,
+    confirm: ConfirmToken = None,
 ) -> Response:
-    await svc.delete_offer(principal, store_id, offer_id)
+    await svc.delete_offer(principal, store_id, offer_id, confirm)
     return Response(status_code=status.HTTP_204_NO_CONTENT)
 
 
@@ -96,9 +100,13 @@ async def set_combo_active(
 
 @router.delete("/malls/{mall_id}/combos/{combo_id}", status_code=status.HTTP_204_NO_CONTENT)
 async def delete_combo(
-    mall_id: uuid.UUID, combo_id: uuid.UUID, principal: Staff, svc: Svc
+    mall_id: uuid.UUID,
+    combo_id: uuid.UUID,
+    principal: Staff,
+    svc: Svc,
+    confirm: ConfirmToken = None,
 ) -> Response:
-    await svc.delete_combo(principal, mall_id, combo_id)
+    await svc.delete_combo(principal, mall_id, combo_id, confirm)
     return Response(status_code=status.HTTP_204_NO_CONTENT)
 
 

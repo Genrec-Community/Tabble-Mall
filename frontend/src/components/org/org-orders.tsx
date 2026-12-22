@@ -1,12 +1,11 @@
 "use client";
 
-import { useQuery } from "@tanstack/react-query";
+import { useQueries, useQuery } from "@tanstack/react-query";
 import { useParams } from "next/navigation";
 import { useState } from "react";
-import { NativeSelect } from "@/components/native-select";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import { storeOrdersListOrgOrders } from "@/lib/api";
+import { ClipboardList } from "lucide-react";
+import { EmptyState, PageHeader, Pill, Segmented } from "@/components/dash";
+import { mallsListMalls, storeOrdersListOrgOrders, storesListStores, type StoreOrderStatus } from "@/lib/api";
 import { unwrap } from "@/lib/api-error";
 import { formatPaise } from "@/lib/money";
 import { STORE_STATUS } from "@/lib/order-status";
@@ -21,28 +20,43 @@ export function OrgOrders() {
     refetchInterval: 20_000,
   });
   const items = orders.data?.items ?? [];
+  const malls = useQuery({ queryKey: ["malls", orgId], queryFn: async () => unwrap(await mallsListMalls({ path: { org_id: orgId } })) });
+  const stores = useQueries({
+    queries: (malls.data ?? []).map((m) => ({ queryKey: ["stores", m.id], queryFn: async () => unwrap(await storesListStores({ path: { mall_id: m.id } })) })),
+  });
+  const storeName = new Map(stores.flatMap((q) => q.data ?? []).map((s) => [s.id, s.name]));
   return (
-    <section className="space-y-4">
-      <div className="flex items-center gap-3">
-        <h1 className="font-display text-[1.75rem] leading-tight font-semibold tracking-tight">Orders</h1>
-        <NativeSelect aria-label="Show" className="w-40" value={view} onChange={(e) => setView(e.target.value as typeof view)}>
-          <option value="active">Open now</option><option value="history">Finished</option><option value="all">All</option>
-        </NativeSelect>
-        <Button variant="outline" size="sm" onClick={() => void orders.refetch()}>Refresh</Button>
-      </div>
+    <section className="space-y-6">
+      <PageHeader
+        title="Orders"
+        description="Every store's orders. Stores accept and hand over from their own pages."
+        actions={<Segmented label="Show" value={view} onChange={setView} options={[{ value: "active", label: "Open now" }, { value: "history", label: "Finished" }, { value: "all", label: "All" }]} />}
+      />
       {orders.isLoading && <p className="text-muted-foreground">Loading…</p>}
-      {!orders.isLoading && items.length === 0 && <p className="text-muted-foreground">No orders.</p>}
-      <ul className="divide-y rounded-md border">
-        {items.map((o) => (
-          <li key={o.id} className="flex flex-wrap items-center gap-3 p-3 text-sm">
-            <span className="w-12 font-semibold">#{o.order_no}</span>
-            <span className="min-w-0 flex-1">{o.lines.map((l) => `${l.quantity}× ${l.name}`).join(", ")}</span>
-            <Badge variant="secondary">{STORE_STATUS[o.status]}</Badge>
-            <span>{formatPaise(o.total_paise)}</span>
-            <span className="text-xs text-muted-foreground">{new Date(o.created_at).toLocaleString()}</span>
-          </li>
-        ))}
-      </ul>
+      {orders.isError && <p className="text-destructive">Could not load the orders.</p>}
+      {orders.isSuccess && items.length === 0 && <EmptyState icon={ClipboardList} title={view === "active" ? "No open orders right now" : "No orders yet"}>This page refreshes by itself.</EmptyState>}
+      {items.length > 0 && (
+        <ul className="surface divide-y divide-card-edge rounded-3xl px-2">
+          {items.map((o) => (
+            <li key={o.id} className="flex flex-wrap items-center gap-x-4 gap-y-1 px-3 py-4 text-sm">
+              <span className="num w-14 text-base font-semibold">#{o.order_no}</span>
+              <span className="min-w-0 flex-1 basis-56">
+                <span className="block font-medium">{o.lines.map((l) => `${l.quantity}× ${l.name}`).join(", ")}</span>
+                <span className="text-xs text-muted-foreground">
+                  {storeName.get(o.store_id) ? `${storeName.get(o.store_id)} · ` : ""}
+                  {new Date(o.created_at).toLocaleString("en-IN", { day: "numeric", month: "short", hour: "numeric", minute: "2-digit" })}
+                </span>
+              </span>
+              <Pill tone={TONE[o.status] ?? "neutral"}>{STORE_STATUS[o.status]}</Pill>
+              <span className="num w-24 text-right font-semibold">{formatPaise(o.total_paise)}</span>
+            </li>
+          ))}
+        </ul>
+      )}
     </section>
   );
 }
+
+const TONE: Partial<Record<StoreOrderStatus, "new" | "accepted" | "preparing" | "ready" | "bad">> = {
+  paid: "new", accepted: "accepted", preparing: "preparing", ready: "ready", rejected: "bad", expired: "bad", cancelled: "bad", payment_failed: "bad",
+};

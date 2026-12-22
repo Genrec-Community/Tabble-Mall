@@ -174,7 +174,7 @@ class PlatformService:
     async def grant_spot(self, principal: Principal, data: FeaturedSpotCreate) -> FeaturedSpotOut:
         self._require(principal)
         store = (await self.tenancy.stores_by_ids([data.store_id])).get(data.store_id)
-        if store is None:
+        if store is None or store.deleted_at is not None:
             raise NotFound("not_found", "Not found.")
         scope = Scope.store(store.organization_id, store.mall_id, store.id)
         starts = data.starts_at or datetime.now(UTC)

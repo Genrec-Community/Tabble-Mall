@@ -3,7 +3,8 @@ import uuid
 from fastapi import APIRouter, Response
 
 from mallt.core.db import SessionDep
-from mallt.modules.iam.deps import KvDep, Staff
+from mallt.modules.iam.deps import ConfirmToken, KvDep, Staff
+from mallt.modules.platform.deletion import DeletionService
 from mallt.modules.platform.schemas import (
     DirectoryOut,
     FeaturedSpotCreate,
@@ -60,3 +61,39 @@ async def revoke_featured(
     spot_id: uuid.UUID, principal: Staff, session: SessionDep, kv: KvDep
 ) -> FeaturedSpotOut:
     return await PlatformService(session, kv).revoke_spot(principal, spot_id)
+
+
+@admin_router.delete("/orgs/{org_id}", status_code=204)
+async def delete_org(
+    org_id: uuid.UUID,
+    principal: Staff,
+    session: SessionDep,
+    kv: KvDep,
+    confirm: ConfirmToken = None,
+) -> Response:
+    await DeletionService(session, kv).delete_org(principal, org_id, confirm)
+    return Response(status_code=204)
+
+
+@admin_router.delete("/malls/{mall_id}", status_code=204)
+async def delete_mall(
+    mall_id: uuid.UUID,
+    principal: Staff,
+    session: SessionDep,
+    kv: KvDep,
+    confirm: ConfirmToken = None,
+) -> Response:
+    await DeletionService(session, kv).delete_mall(principal, mall_id, confirm)
+    return Response(status_code=204)
+
+
+@admin_router.delete("/stores/{store_id}", status_code=204)
+async def delete_store(
+    store_id: uuid.UUID,
+    principal: Staff,
+    session: SessionDep,
+    kv: KvDep,
+    confirm: ConfirmToken = None,
+) -> Response:
+    await DeletionService(session, kv).delete_store(principal, store_id, confirm)
+    return Response(status_code=204)

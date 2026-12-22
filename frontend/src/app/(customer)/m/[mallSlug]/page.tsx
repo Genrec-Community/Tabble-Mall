@@ -33,6 +33,7 @@ export default async function MallPage({ params }: PageProps<"/m/[mallSlug]">) {
       featured={featured}
       offers={flags.offers === false ? { offers: [], combos: [] } : offers}
       ratings={flags.reviews === false ? { stores: {}, products: {} } : ratings}
+      delivery={flags.swiggy_delivery === true}
     />
   );
 }

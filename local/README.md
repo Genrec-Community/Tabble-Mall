@@ -40,6 +40,12 @@ The demo mall has nine fictional restaurants with real dish photos (credits in
 other seven run their kitchens on their own, so an order there goes from accepted to ready in
 about a minute and you can watch the live updates and the "ready" alert.
 
+The demo also carries about 280 **sample orders** from made-up customers, spread over the last two
+weeks (busier at weekends and meal times), with ratings and a few rejected orders. They are there
+so sales reports, payouts and reviews have something to show. They repeat every 14 days, so the
+last two weeks always look lived in, and today's live board starts empty for your own orders.
+Adding them makes the very first start a minute or two longer.
+
 1. **Customer:** open http://localhost:8080/m/demo-mall, pick a restaurant (or search for a dish)
    and add items from both Burger Hub and Chai Kadai. Sign in with any 10-digit mobile number. The code comes from `show-otp.bat`.
    Pay, and you get one order with a pickup code for each store.

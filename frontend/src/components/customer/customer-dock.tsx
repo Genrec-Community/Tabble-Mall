@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ChefHat, Home, ReceiptText, ShoppingBag, UserRound } from "lucide-react";
-import { useSyncExternalStore } from "react";
+import { useEffect, useRef, useSyncExternalStore } from "react";
 import { CartBar } from "@/components/customer/cart-bar";
 import { useCartSummary } from "@/components/customer/use-quick-add";
 import { useCustomerSession } from "@/lib/auth/customer-session";
@@ -21,19 +21,37 @@ const noSubscribe = () => () => {};
 export function CustomerDock({ mallSlug }: { mallSlug?: string }) {
   const remembered = useSyncExternalStore(noSubscribe, lastMall, () => null);
   const mall = mallSlug ?? remembered ?? "";
+  const pathname = usePathname();
+  const { count } = useCartSummary(mall);
+  // How tall the stack is right now, so a page's own floating button can sit just above it.
+  const stack = useRef<HTMLDivElement>(null);
+  const onCart = count > 0 && pathname.endsWith("/cart");
+  useEffect(() => {
+    const el = stack.current;
+    if (!el || typeof ResizeObserver === "undefined") return;
+    const root = document.documentElement;
+    const observer = new ResizeObserver(() => root.style.setProperty("--dock-height", `${el.offsetHeight}px`));
+    observer.observe(el);
+    return () => {
+      observer.disconnect();
+      root.style.removeProperty("--dock-height");
+    };
+  }, [onCart]);
+  // The cart has its own pay bar at the foot of the screen; Back leads out of it.
+  if (onCart) return <div aria-hidden="true" className="h-32 lg:h-8" />;
   return (
     <>
       {/* Keeps the page's last lines clear of the dock. */}
       <div aria-hidden="true" className="h-40 lg:h-24" />
-      <div className="pointer-events-none fixed inset-x-0 bottom-0 z-30 flex flex-col gap-2">
+      <div ref={stack} className="pointer-events-none fixed inset-x-0 bottom-0 z-30 flex flex-col gap-2">
         <div className="flex flex-col gap-2 px-3">
           <LiveOrderPill />
           {mall && <CartBar mallSlug={mall} />}
         </div>
-        {/* One block, so the stack's gap can't open a see-through strip under the tab bar. */}
-        <div>
+        {/* A floating bar: the page shows around it, and the phone's own home bar stays clear. */}
+        <div className="px-3 pb-3 lg:hidden">
           <BottomNav mall={mall} />
-          <div className="pb-inset pointer-events-auto bg-card lg:hidden" />
+          <div className="pb-inset" />
         </div>
       </div>
     </>
@@ -54,8 +72,8 @@ function LiveOrderPill() {
     <Link
       href={`/account/orders/${order.id}`}
       className={cn(
-        "pointer-events-auto mx-auto flex w-full max-w-md items-center gap-3 rounded-2xl border px-3.5 py-2.5 text-sm shadow-[0_10px_24px_-10px_rgb(60_40_20/0.3)] motion-safe:animate-[rise-in_300ms_cubic-bezier(0.2,0,0.3,1)]",
-        ready ? "border-status-ready/40 bg-status-ready/10" : "border-border bg-card",
+        "pointer-events-auto mx-auto flex w-full max-w-md items-center gap-3 rounded-2xl border px-3.5 py-2.5 text-sm shadow-float lg:ms-3 lg:me-auto lg:max-w-sm motion-safe:animate-[rise-in_300ms_cubic-bezier(0.2,0,0.3,1)]",
+        ready ? "border-status-ready bg-card" : "border-card-edge bg-card",
       )}
     >
       <span className="relative flex size-9 shrink-0 items-center justify-center rounded-full bg-secondary">
@@ -97,16 +115,16 @@ function BottomNav({ mall }: { mall: string }) {
       : { href: `/account/login?next=${encodeURIComponent(pathname.startsWith("/account") ? home : pathname)}`, label: "Sign in", icon: UserRound, on: pathname === "/account/login" },
   ];
   return (
-    <nav aria-label="Main" className="pointer-events-auto border-t border-border bg-card lg:hidden">
-      <ul className="mx-auto flex max-w-md">
+    <nav aria-label="Main" className="dock pointer-events-auto mx-auto max-w-md rounded-full p-1.5">
+      <ul className="flex">
         {tabs.map(({ href, label, icon: Icon, on, badge }) => (
           <li key={label} className="flex-1">
             <Link
               href={href}
               aria-current={on ? "page" : undefined}
               className={cn(
-                "flex min-h-14 flex-col items-center justify-center gap-0.5 text-[0.8125rem] font-semibold transition-colors",
-                on ? "text-gold" : "text-muted-foreground hover:text-foreground",
+                "relative flex min-h-12 flex-col items-center justify-center rounded-full text-[0.8125rem] leading-tight font-semibold transition-colors",
+                on ? "bg-nav-pill" : "text-muted-foreground hover:text-foreground",
               )}
             >
               <span className="relative">

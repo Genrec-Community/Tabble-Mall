@@ -145,7 +145,8 @@ html.lux body {
 }
 
 /* Every page settles in gently; nothing moves for people who asked for less motion. */
-.lux main {
+.lux main,
+.settle {
   animation: rise-in 280ms cubic-bezier(0.2, 0, 0.3, 1);
 }
 @media (prefers-reduced-motion: reduce) {
@@ -181,18 +182,60 @@ html.lux body {
     background-color: var(--primary);
     background-image: var(--primary-gradient);
     color: var(--primary-foreground);
-    box-shadow: 0 12px 24px -10px var(--primary-shadow);
+    box-shadow:
+      var(--button-sheen),
+      0 1px 2px var(--primary-shadow),
+      0 14px 26px -12px var(--primary-shadow);
   }
   /* The action gradient on its own (stock buttons). */
   .bg-action {
     background-color: var(--primary);
     background-image: var(--primary-gradient);
+    box-shadow: var(--button-shadow);
   }
   /* The active sidebar item. */
   .bg-nav-pill {
     background-color: var(--nav-active);
     background-image: var(--nav-active-gradient);
     color: var(--nav-active-text);
+    box-shadow: var(--nav-shadow);
+  }
+  .bg-sidebar-surface {
+    background-color: var(--sidebar);
+    background-image: var(--sidebar-surface);
+  }
+  /* The soft lit disc behind an icon. */
+  .well {
+    background-image: var(--well);
+    box-shadow: var(--well-ring);
+    color: var(--brand-text);
+  }
+  /* One fine gilt line across the top of a card (hero, pickup code). */
+  .gilt::after {
+    content: "";
+    position: absolute;
+    inset: 0 12% auto;
+    height: 1px;
+    background: var(--gilt);
+    pointer-events: none;
+  }
+  .ring-gilt {
+    box-shadow:
+      0 0 0 1px var(--gilt-ring),
+      var(--elev-md);
+  }
+  .code-card {
+    position: relative;
+    background-image: var(--code-surface);
+    box-shadow:
+      var(--card-sheen),
+      0 0 0 1px var(--gilt-ring),
+      var(--elev-md);
+  }
+  /* Inputs: a filled well, slightly sunk, with a quiet edge. */
+  .field {
+    background-color: var(--field);
+    box-shadow: var(--field-shadow);
   }
   /* Bars in dashboard charts. */
   .bg-chart-bar {
@@ -228,9 +271,11 @@ html.lux body {
   }
   /* Flat white card with a hairline; depth is saved for things that float. */
   .lux-card {
-    background: var(--card);
+    background: var(--card) var(--card-surface);
     border: 1px solid var(--card-edge);
-    box-shadow: var(--elev-md);
+    box-shadow:
+      var(--card-sheen),
+      var(--elev-md);
   }
   /* Cards and tiles that can be opened rise a little under the pointer and settle when pressed. */
   .lift {
@@ -245,7 +290,9 @@ html.lux body {
   @media (hover: hover) and (pointer: fine) {
     .lift:hover {
       transform: var(--lift);
-      box-shadow: var(--elev-lg);
+      box-shadow:
+        var(--card-sheen),
+        var(--elev-lg);
       transition-duration: 180ms;
     }
     .lift:hover .zoom {
@@ -263,7 +310,53 @@ html.lux body {
     background-image: var(--hero-surface);
     color: var(--hero-text);
     border: 1px solid var(--card-edge);
-    box-shadow: var(--hero-shadow);
+    box-shadow:
+      var(--card-sheen),
+      var(--hero-shadow);
+  }
+  /* The cart's pay button: a bar at the foot of a phone, part of the summary on a wide screen. */
+  @media (max-width: 63.99rem) {
+    .pay-bar {
+      position: fixed;
+      inset: auto 0 0;
+      padding: 0.875rem 1rem calc(0.875rem + env(safe-area-inset-bottom));
+      border-radius: 1.75rem 1.75rem 0 0;
+      background: var(--card) var(--card-surface);
+      box-shadow:
+        var(--card-sheen),
+        var(--dock-shadow);
+    }
+  }
+  /* Phone only: the page's own ground, for a sheet over a photo or a bar that sticks over the
+     page, and the chip look for section names (a wide screen lists them in a quiet column). */
+  @media (max-width: 63.99rem) {
+    .page-ground {
+      background-color: var(--background);
+    }
+    .chip-phone {
+      background-color: var(--chip);
+      box-shadow:
+        var(--card-sheen),
+        var(--chip-shadow);
+    }
+  }
+  /* The welcome card, only on a wide screen (a restaurant's header is a bare sheet on a phone). */
+  @media (min-width: 64rem) {
+    .hero-lg {
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+      background-image: var(--hero-surface);
+      border: 1px solid var(--card-edge);
+      box-shadow:
+        var(--card-sheen),
+        var(--hero-shadow);
+    }
+  }
+  /* The same ground running the full width of a page (mall page welcome). */
+  .hero-band {
+    border-width: 0;
+    box-shadow: none;
   }
   .hero-soft {
     color: var(--hero-soft);
@@ -277,7 +370,31 @@ html.lux body {
   .chip {
     background-color: var(--chip);
     border: 1px solid transparent;
+    box-shadow:
+      var(--card-sheen),
+      var(--chip-shadow);
+  }
+  /* Quiet buttons: a filled step off the card with the chip's soft shadow, never an outline. */
+  .btn-quiet {
+    background-color: var(--quiet);
     box-shadow: var(--chip-shadow);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .btn-quiet:hover:not(:disabled) {
+      background-color: var(--quiet-hover);
+    }
+  }
+  .shadow-float {
+    box-shadow: var(--float-shadow);
+  }
+  .shadow-bar {
+    box-shadow: var(--bar-shadow);
+  }
+  .focus-halo:focus {
+    box-shadow: var(--focus-halo);
+  }
+  .bg-scrim {
+    background-color: var(--scrim);
   }
   /* The rim round the hero's dish photo. */
   .photo-ring {
@@ -285,15 +402,87 @@ html.lux body {
       0 0 0 6px var(--photo-ring),
       var(--elev-lg);
   }
+  /* Words laid over a photo (restaurant cards, the restaurant page's cover). */
+  .photo-scrim {
+    background-image: var(--photo-scrim);
+  }
+  .on-photo {
+    color: var(--on-photo);
+  }
+  /* The coloured tiles: offers on the mall page, the live strip on a dashboard. */
+  .tile-1,
+  .tile-2,
+  .tile-3 {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    color: var(--tile-text);
+    background-image: var(--tile-1);
+    box-shadow: var(--elev-md);
+  }
+  .tile-2 {
+    background-image: var(--tile-2);
+  }
+  .tile-3 {
+    background-image: var(--tile-3);
+    color: var(--tile-3-text);
+  }
+  .tile-1::before,
+  .tile-2::before,
+  .tile-3::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    width: 14rem;
+    aspect-ratio: 1;
+    right: -5rem;
+    top: -7rem;
+    border-radius: 999px;
+    background: var(--tile-blob);
+  }
+  .topbar {
+    background-color: var(--topbar);
+  }
+  /* The phone's floating tab bar. */
+  .dock {
+    background: var(--card) var(--card-surface);
+    border: 1px solid var(--card-edge);
+    box-shadow:
+      var(--card-sheen),
+      var(--dock-shadow);
+  }
+  /* A paper ticket: two notches bitten out of its sides where it tears. Set --notch to the
+     distance from the top to the perforation. */
+  .ticket {
+    background: var(--ticket);
+    mask:
+      radial-gradient(circle 0.625rem at 0 var(--notch, 50%), transparent 98%, #000) 0 0 / 51% 100% no-repeat,
+      radial-gradient(circle 0.625rem at 100% var(--notch, 50%), transparent 98%, #000) 100% 0 / 51% 100% no-repeat;
+  }
+  .ticket-wrap {
+    filter: var(--ticket-shadow);
+  }
+  .perforation {
+    border-top: 2px dashed var(--ticket-line);
+  }
+  /* The receipt's torn foot. */
+  .receipt {
+    background: var(--ticket);
+    mask:
+      linear-gradient(#000 0 0) 0 0 / 100% calc(100% - 0.5rem) no-repeat,
+      conic-gradient(from 135deg at top, transparent, #000 1deg 89deg, transparent 90deg) bottom / 1rem 0.5rem repeat-x;
+  }
   /* A row that scrolls sideways fades out at its right edge, so it reads as "more this way". */
   .fade-right {
     mask-image: linear-gradient(to right, #000 calc(100% - 3.5rem), transparent);
   }
   /* Staff surfaces: the same soft depth as the customer cards. */
   .surface {
-    background: var(--card);
+    background: var(--card) var(--card-surface);
     border: 1px solid var(--card-edge);
-    box-shadow: var(--elev-md);
+    box-shadow:
+      var(--card-sheen),
+      var(--elev-md);
   }
   /* Photos meet the white card edge cleanly; kept as a hook for cards that need a fade. */
   .lux-photo-fade {
@@ -333,8 +522,7 @@ html.lux body {
 
 /* Money, order numbers and codes line up in columns (Tabble uses a mono face for these). */
 .num {
-  font-family: var(--font-mono);
-  font-variant-numeric: tabular-nums slashed-zero;
+  font-variant-numeric: tabular-nums;
 }
 
 input[type="checkbox"],

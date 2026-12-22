@@ -64,13 +64,21 @@ export function GroupView({ mallSlug, token }: { mallSlug: string; token: string
   if (group.isError || !group.data) {
     const err = group.error;
     return (
-      <main className="mx-auto w-full max-w-md space-y-3 px-4 py-16 text-center">
-        <Users className="mx-auto size-10 text-lux-orange" aria-hidden="true" />
+      <main className="mx-auto w-full max-w-md px-4 py-10">
+        <div className="lux-card flex flex-col items-center gap-3 rounded-3xl px-6 py-12 text-center">
+        <span className="flex size-14 items-center justify-center rounded-full well">
+          <Users className="size-7" aria-hidden="true" />
+        </span>
         <h1 className="font-display text-2xl font-semibold">Group order</h1>
-        <p className="text-muted-foreground">{err instanceof ApiError ? (err.detail ?? err.title) : "This group link is not valid."}</p>
+        <p className="text-muted-foreground">
+          {err instanceof ApiError && err.status !== 401 && err.status !== 404
+            ? (err.detail ?? err.title)
+            : "This group link is not valid any more. Ask your friend for a new one."}
+        </p>
         <Link href={`/m/${mallSlug}`} className={cn(LUX_PRIMARY, "inline-flex min-h-12 items-center px-6 text-sm")}>
           Order on your own
         </Link>
+        </div>
       </main>
     );
   }

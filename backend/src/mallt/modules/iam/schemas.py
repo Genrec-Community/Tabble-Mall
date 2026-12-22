@@ -42,6 +42,17 @@ class PasswordChange(BaseModel):
     new_password: str = Field(min_length=10, max_length=256)
 
 
+class PasswordConfirm(BaseModel):
+    password: str = Field(min_length=1, max_length=256)
+
+
+class ConfirmOut(BaseModel):
+    """Send ``confirm_token`` as the ``X-Confirm-Token`` header of one delete request."""
+
+    confirm_token: str
+    expires_in: int
+
+
 class TotpSetupOut(BaseModel):
     secret: str
     otpauth_uri: str

@@ -21,7 +21,10 @@ MallT is a multi-tenant mall ordering platform.
   **Zoho Payments Split** and each store receives its whole share minus its own gateway fee
   (payments reopened 2026-11-23; design in
   [`docs/superpowers/specs/2026-11-23-zoho-split-payments.md`](docs/superpowers/specs/2026-11-23-zoho-split-payments.md)).
-- **Fulfilment:** v1 is **pickup only**. There is no delivery.
+- **Fulfilment:** v1 is **pickup only**. MallT itself delivers nothing. The one exception is
+  **Delivery by Swiggy** (owner, 2026-12-15; off by default): a customer signs in to their own
+  Swiggy account and Swiggy takes, delivers and bills the order. See
+  [`docs/superpowers/specs/2026-12-15-swiggy-delivery.md`](docs/superpowers/specs/2026-12-15-swiggy-delivery.md).
 - **Printing:** each store prints a KOT and a bill through a desktop `print-agent/` on its counter
   PC (spec §14). Printing never blocks ordering.
 
@@ -49,7 +52,7 @@ backend/
   src/mallt/
     main.py                  # app factory, router mounting
     core/                    # config, db, redis, security, storage, errors, logging, rbac
-    modules/<domain>/        # iam, tenancy, catalog, orders, payments, printing, audit
+    modules/<domain>/        # iam, tenancy, catalog, orders, payments, printing, audit, swiggy
       router.py              # HTTP only: parse → call service → serialize
       schemas.py             # Pydantic request/response models
       service.py             # business rules + authorization checks
@@ -176,6 +179,13 @@ by the same targets (`uv run --no-project`); its releases are built per OS with 
 - **Anything that changes roles, status or passwords must call `AuthzService.invalidate(staff_id)`**
   (Redis caches a principal for 60 s). It clears the cache now *and again after commit*
   (`defer_after_commit`); use that helper for any cache you invalidate from inside a request. Tests that change those by raw SQL must call it too.
+- **Deleting asks for a password** (owner, 2026-12-22). Every permanent delete (organization, mall,
+  store, category, dish, offer, combo) needs a one-use `X-Confirm-Token` header from
+  `POST /auth/staff/confirm`, which checks the signed-in person's own password (`iam/stepup.py`: 2
+  minutes, 10 tries per 15 minutes). Organizations, malls and stores can be deleted by a platform
+  admin only, never while an order is open or money is moving, and are hidden (`deleted_at`), so past
+  orders and the audit log stay. In the UI every delete goes through `DeleteDialog`. See
+  [`2026-12-22-redesign-and-deletes.md`](docs/superpowers/specs/2026-12-22-redesign-and-deletes.md).
 - **Audit:** every staff mutation writes an append-only audit log row.
 - **Tests:** every new tenant-scoped endpoint gets a **cross-tenant test**.
   Staff of org A must get 404 (not 403) for org B's resources, so the
@@ -213,6 +223,14 @@ by the same targets (`uv run --no-project`); its releases are built per OS with 
   2. The API stores only the key.
   3. Images are served from the CDN URL.
 
+- **Delivery by Swiggy** (`modules/swiggy`, feature switch `swiggy_delivery`): MallT only relays
+  the customer's own Swiggy account through Swiggy's MCP servers. Their rules are ours: no order
+  without the customer confirming items and total; `place_food_order` is never retried; menus and
+  prices are fetched live and never stored, compared or exported; every Swiggy screen shows the
+  square logo with "Powered by Swiggy" (`PoweredBySwiggy`), unaltered; never say "official" or
+  "certified". A Swiggy order is not a MallT order: no StoreOrder, no pickup code, no payment, no
+  report line. The customer's Swiggy token is kept encrypted in `KV` and never logged.
+
 - **Printing rules** (from the Tabble reference): the agent dials out and the store comes from its
   authenticated row; the job id is the idempotency key (record on disk, then ack, and ack an
   already-printed job without reprinting); a KOT contains no prices; a bill is per StoreOrder and
@@ -246,6 +264,26 @@ by the same targets (`uv run --no-project`); its releases are built per OS with 
 >   plum appears only in those waves. Dark cream is clear steps of plum-espresso (page, card,
 >   sidebar), not one brown. Light is the default look. Sideways rows fade at the right
 >   (`fade-right`).
+> - Finish pass (2026-12-11): quiet buttons (`variant="outline"`: Cancel, Rename, Print) are filled
+>   with `btn-quiet`, never outlined; staff cards are `surface rounded-2xl`, never `border bg-card`.
+>   Sign-in, welcome, "page not found" (`app/not-found.tsx`) and error (`app/error.tsx`) pages use
+>   the hero card with waves (`AuthFrame`, `StatusPage`) and follow the light/dark choice through
+>   `<ThemeMode/>`. Shadows and scrims are tokens too (`shadow-float`, `shadow-bar`, `focus-halo`,
+>   `bg-scrim`); no `rgb()` in a component.
+> - Luxury pass (owner, 2026-12-12: "premium and so luxurious"), all from theme.css tokens: cards are
+>   lit from above (`--card-surface`, `--card-sheen`) with a whisper of gold at the edge and deeper
+>   layered shadows; gradient buttons carry a sheen and glow (`--button-shadow`); one fine gilt line
+>   (`gilt`) tops the hero cards and the pickup code (`code-card`); icons sit in lit discs (`well`);
+>   inputs are filled, slightly sunk wells (`field`), 40px tall; buttons are 40px (44px `lg`).
+> - Layout (owner, 2026-12-22: "redesign the layout"). **Customer:** the mall page opens on a
+>   full-width `hero hero-band` with a two-line headline (second line spice red), a big plate photo
+>   and the search in it; restaurants are photo cards with the offer on the photo; offers are
+>   coloured tiles (`tile-1..3`). A restaurant is a full-width photo with a sheet over it on a phone,
+>   and three columns on a wide screen (sections, dishes, `CartPanel`). The bill is a `receipt`, the
+>   pickup code a perforated `ticket`. The phone's tab bar floats (`dock`); the cart page replaces it
+>   with its `pay-bar`. **Staff:** `StaffShell` has a place switcher, a top bar with "Go to…"
+>   (Ctrl K) and a phone tab bar; store and organization homes are live dashboards (period switch,
+>   tiles with the change, orders by hour, what is open now).
 > - Kept from the taste-skill pass: sentence case (no tracked capitals), nothing under 13px
 >   (`text-xs` is 13px), buttons step up on hover and sink on press (`btn-motion`), a linked card
 >   lifts 2px and its photo (`zoom`) eases to 1.03, hover moves only for a fine pointer, and
@@ -332,7 +370,8 @@ by the same targets (`uv run --no-project`); its releases are built per OS with 
 
 ## 11. Things to never do
 
-- Build delivery or a native app before they are reopened.
+- Build MallT's own delivery or a native app before they are reopened (Delivery by Swiggy, where
+  Swiggy does the delivering, is the one approved exception).
 - Put permissions in JWTs, or skip the service-layer authorization check.
 - Use floats for money.
 - Let the API stream image bytes, or render store-supplied HTML or CSS.

@@ -6,6 +6,7 @@ from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from mallt.core.ids import uuid7
+from mallt.core.rbac import Scope, ScopeType
 from mallt.modules.payments.enums import LedgerKind, PayoutStatus, TaskKind, TaskStatus
 from mallt.modules.payments.models import LedgerEntry, PaymentTask, PayoutAccount, WebhookEvent
 
@@ -33,6 +34,17 @@ class PaymentsRepository:
         return list((await self.session.execute(stmt)).scalars())
 
     # ---- tasks ----
+
+    async def count_unfinished(self, scope: Scope) -> int:
+        """Money movements at this scope or beneath it that are waiting or have failed."""
+        column, value = {
+            ScopeType.ORGANIZATION: (PaymentTask.organization_id, scope.organization_id),
+            ScopeType.MALL: (PaymentTask.mall_id, scope.mall_id),
+            ScopeType.STORE: (PaymentTask.store_id, scope.store_id),
+        }[scope.type]
+        waiting = [TaskStatus.PENDING, TaskStatus.FAILED]
+        stmt = select(func.count()).where(column == value, PaymentTask.status.in_(waiting))
+        return int((await self.session.execute(stmt)).scalar_one())
 
     async def tasks_for_order(
         self, customer_order_id: uuid.UUID, *, lock: bool = False

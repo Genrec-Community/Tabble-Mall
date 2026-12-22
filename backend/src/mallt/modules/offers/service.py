@@ -19,6 +19,7 @@ from mallt.core.rbac import P, Scope
 from mallt.modules.audit.service import Actor, AuditService
 from mallt.modules.catalog.service import OrderableMall, OrderableProduct, OrderingCatalog
 from mallt.modules.iam.authz import AuthzService, Principal
+from mallt.modules.iam.stepup import StepUpService
 from mallt.modules.offers.models import Combo, ComboItem, Offer
 from mallt.modules.offers.pricing import (
     ComboRule,
@@ -81,6 +82,7 @@ class OffersService:
         self.tenancy = TenancyService(session, kv)
         self.authz = AuthzService(session, kv)
         self.audit = AuditService(session)
+        self.stepup = StepUpService(session, kv)
         self.catalog = OrderingCatalog(session, kv)
 
     async def _record(
@@ -175,10 +177,11 @@ class OffersService:
         return OfferOut.model_validate(offer)
 
     async def delete_offer(
-        self, principal: Principal, store_id: uuid.UUID, offer_id: uuid.UUID
+        self, principal: Principal, store_id: uuid.UUID, offer_id: uuid.UUID, confirm: str | None
     ) -> None:
         scope = await self._store_scope(principal, store_id, P.STORE_PRODUCT_WRITE, write=True)
         offer = await self._owned_offer(store_id, offer_id)
+        await self.stepup.consume(principal, confirm)
         offer.is_archived, offer.is_active = True, False  # kept: past orders point at it
         await self.session.flush()
         await self._record(principal, "offer.delete", "offer", offer.id, scope, None)
@@ -333,10 +336,11 @@ class OffersService:
         return (await self._combo_out([combo], await self._mall_or_none(slug)))[0]
 
     async def delete_combo(
-        self, principal: Principal, mall_id: uuid.UUID, combo_id: uuid.UUID
+        self, principal: Principal, mall_id: uuid.UUID, combo_id: uuid.UUID, confirm: str | None
     ) -> None:
         scope, _ = await self._mall_scope(principal, mall_id, P.ORG_MALL_MANAGE, write=True)
         combo = await self._owned_combo(mall_id, combo_id)
+        await self.stepup.consume(principal, confirm)
         combo.is_archived, combo.is_active = True, False
         await self.session.flush()
         await self._record(principal, "combo.delete", "combo", combo.id, scope, None)

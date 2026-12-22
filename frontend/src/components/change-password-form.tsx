@@ -48,7 +48,7 @@ export function ChangePasswordForm() {
   return (
     <Card className="w-full">
       <CardHeader>
-        <CardTitle>Choose a new password</CardTitle>
+        <CardTitle className="font-display text-2xl font-semibold tracking-tight">Choose a new password</CardTitle>
         <CardDescription>
           {me.must_change_password ? "Your password was set for you. Pick your own to continue." : "Change your password."}
         </CardDescription>
@@ -57,17 +57,17 @@ export function ChangePasswordForm() {
         <form onSubmit={submit} className="space-y-4">
           <div className="space-y-2">
             <Label htmlFor="current">Current password</Label>
-            <Input id="current" type="password" autoComplete="current-password" value={current} onChange={(e) => setCurrent(e.target.value)} required />
+            <Input id="current" type="password" className="h-11" autoComplete="current-password" value={current} onChange={(e) => setCurrent(e.target.value)} required />
           </div>
           <div className="space-y-2">
             <Label htmlFor="new">New password</Label>
-            <Input id="new" type="password" autoComplete="new-password" value={next} onChange={(e) => setNext(e.target.value)} required />
+            <Input id="new" type="password" className="h-11" autoComplete="new-password" value={next} onChange={(e) => setNext(e.target.value)} required />
           </div>
           <div className="space-y-2">
             <Label htmlFor="confirm">Repeat new password</Label>
-            <Input id="confirm" type="password" autoComplete="new-password" value={confirm} onChange={(e) => setConfirm(e.target.value)} required />
+            <Input id="confirm" type="password" className="h-11" autoComplete="new-password" value={confirm} onChange={(e) => setConfirm(e.target.value)} required />
           </div>
-          <Button type="submit" className="w-full" disabled={busy}>
+          <Button type="submit" size="lg" className="h-11 w-full" disabled={busy}>
             {busy ? "Saving…" : "Save password"}
           </Button>
         </form>

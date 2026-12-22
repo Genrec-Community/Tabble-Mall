@@ -10,10 +10,10 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
       area="platform"
       title="Platform owner"
       nav={[
-        { href: "/admin/owner", label: "Owner controls", icon: SlidersHorizontal },
-        { href: "/admin", label: "Organizations", icon: Building },
-        { href: "/admin/payments", label: "Payments", icon: CreditCard },
-        { href: "/admin/audit", label: "Audit log", icon: History },
+        { href: "/admin/owner", label: "Owner controls", tabLabel: "Controls", icon: SlidersHorizontal, tab: true },
+        { href: "/admin", label: "Organizations", tabLabel: "Orgs", icon: Building, tab: true },
+        { href: "/admin/payments", label: "Payments", icon: CreditCard, tab: true },
+        { href: "/admin/audit", label: "Audit log", icon: History, tab: true },
       ]}
     >
       {children}

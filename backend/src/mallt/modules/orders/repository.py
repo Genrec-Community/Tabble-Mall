@@ -6,6 +6,7 @@ from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
+from mallt.core.rbac import Scope, ScopeType
 from mallt.modules.orders.enums import CustomerOrderStatus, StoreOrderStatus
 from mallt.modules.orders.models import (
     Cart,
@@ -26,6 +27,17 @@ _ORDER_LOAD = (selectinload(StoreOrder.lines),)
 class OrdersRepository:
     def __init__(self, session: AsyncSession) -> None:
         self.session = session
+
+    async def count_open(self, scope: Scope) -> int:
+        """Orders at this scope or beneath it that are not finished yet."""
+        column, value = {
+            ScopeType.ORGANIZATION: (StoreOrder.organization_id, scope.organization_id),
+            ScopeType.MALL: (StoreOrder.mall_id, scope.mall_id),
+            ScopeType.STORE: (StoreOrder.store_id, scope.store_id),
+        }[scope.type]
+        unfinished = [StoreOrderStatus.PENDING_PAYMENT, *OPEN_STATES]
+        stmt = select(func.count()).where(column == value, StoreOrder.status.in_(unfinished))
+        return int((await self.session.execute(stmt)).scalar_one())
 
     # ---- cart ----
 

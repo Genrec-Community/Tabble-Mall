@@ -16,7 +16,8 @@ import {
 } from "@/lib/api";
 import { ApiError, unwrap } from "@/lib/api-error";
 import { formatPaise } from "@/lib/money";
-import { hourLabel, invoicesCsv, peakHour, todayInIndia } from "@/lib/reports";
+import { businessHours, invoicesCsv, peakHour, shiftDay, todayInIndia } from "@/lib/reports";
+import { HourChart } from "@/components/reports/hour-chart";
 
 type Target = { kind: "store"; storeId: string } | { kind: "mall"; mallId: string };
 
@@ -62,7 +63,7 @@ export function SalesReport({ target }: { target: Target }) {
           </>
         }
       />
-      <div className="flex flex-wrap items-end gap-3 rounded-xl border bg-card p-3 shadow-sm print:hidden">
+      <div className="flex flex-wrap items-end gap-3 surface rounded-2xl p-3 print:hidden">
         <div className="grid gap-1">
           <Label htmlFor="report-start" className="text-xs text-muted-foreground">From</Label>
           <Input id="report-start" type="date" value={start} max={today} onChange={(e) => { setStart(e.target.value); if (e.target.value > end) setEnd(e.target.value); }} />
@@ -92,12 +93,6 @@ export function SalesReport({ target }: { target: Target }) {
   );
 }
 
-function shiftDay(iso: string, days: number) {
-  const d = new Date(`${iso}T12:00:00Z`);
-  d.setUTCDate(d.getUTCDate() + days);
-  return d.toISOString().slice(0, 10);
-}
-
 const RANGES: { label: string; range: (today: string) => [string, string] }[] = [
   { label: "Today", range: (t) => [t, t] },
   { label: "Yesterday", range: (t) => [shiftDay(t, -1), shiftDay(t, -1)] },
@@ -105,80 +100,9 @@ const RANGES: { label: string; range: (today: string) => [string, string] }[] = 
   { label: "Last 30 days", range: (t) => [shiftDay(t, -29), t] },
 ];
 
-/** Orders by hour as a bar chart: one series, the data blue, a hover/focus tooltip per bar. The
- * list of values stays available to screen readers (and in print) as a table. */
-function HourChart({ hours }: { hours: SalesReportOut["hours"] }) {
-  const [hover, setHover] = useState<number | null>(null);
-  const max = Math.max(1, ...hours.map((h) => h.orders));
-  const nice = max <= 4 ? 4 : Math.ceil(max / 4) * 4;
-  const ticks = [0, nice / 2, nice];
-  const W = 100 / hours.length;
-  const active = hover === null ? null : hours[hover];
-  return (
-    <div>
-      <div className="relative h-52" onMouseLeave={() => setHover(null)}>
-        <div className="absolute top-2 right-0 bottom-7 left-0" aria-hidden>
-          {ticks.map((t) => (
-            <div key={t} className="absolute inset-x-0 flex translate-y-1/2 items-center gap-2" style={{ bottom: `${(t / nice) * 100}%` }}>
-              <span className="num w-6 text-right text-[0.8125rem] text-muted-foreground">{t}</span>
-              <span className={`h-px flex-1 ${t === 0 ? "bg-input" : "bg-border"}`} />
-            </div>
-          ))}
-        </div>
-        <div className="absolute top-2 right-0 bottom-7 left-8 flex items-end">
-          {hours.map((h, i) => (
-            <button
-              key={h.hour}
-              type="button"
-              className="group relative flex h-full items-end justify-center outline-none"
-              style={{ width: `${W}%` }}
-              onMouseEnter={() => setHover(i)}
-              onFocus={() => setHover(i)}
-              onBlur={() => setHover(null)}
-              aria-label={`${hourLabel(h.hour)}: ${h.orders} order${h.orders === 1 ? "" : "s"}`}
-            >
-              <span
-                className={`w-[70%] max-w-7 rounded-t-[4px] bg-chart-bar transition-opacity ${hover !== null && hover !== i ? "opacity-40" : ""} group-focus-visible:ring-2 group-focus-visible:ring-ring`}
-                style={{ height: `${(h.orders / nice) * 100}%`, minHeight: h.orders ? 3 : 0 }}
-              />
-            </button>
-          ))}
-        </div>
-        <div className="absolute right-0 bottom-0 left-8 flex" aria-hidden>
-          {hours.map((h, i) => (
-            <span key={h.hour} className="num text-center text-[0.8125rem] text-muted-foreground" style={{ width: `${W}%` }}>
-              {i % 2 === 0 ? hourLabel(h.hour).replace(" ", "").toLowerCase() : ""}
-            </span>
-          ))}
-        </div>
-        {active && hover !== null && (
-          <div
-            className="pointer-events-none absolute z-10 -translate-x-1/2 rounded-lg border bg-popover px-3 py-2 text-xs shadow-md"
-            style={{ left: `calc(2rem + (100% - 2rem) * ${(hover + 0.5) / hours.length})`, top: `calc(${(1 - active.orders / nice) * 100}% * 0.8 - 2.5rem)` }}
-          >
-            <p className="font-semibold">{hourLabel(active.hour)}–{hourLabel((active.hour + 1) % 24)}</p>
-            <p className="num text-muted-foreground">{active.orders} order{active.orders === 1 ? "" : "s"}</p>
-          </div>
-        )}
-      </div>
-      <table className="sr-only">
-        <caption>Orders by hour</caption>
-        <tbody>
-          {hours.map((h) => (
-            <tr key={h.hour}><th scope="row">{hourLabel(h.hour)}</th><td>{h.orders}</td></tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
-  );
-}
-
 function ReportBody({ report, mall }: { report: SalesReportOut; mall: boolean }) {
   const t = report.totals;
-  const open = report.hours.filter((h) => h.orders > 0);
-  const firstHour = open.length ? open[0].hour : 9;
-  const lastHour = open.length ? open[open.length - 1].hour : 21;
-  const shown = report.hours.filter((h) => h.hour >= Math.min(firstHour, 9) && h.hour <= Math.max(lastHour, 21));
+  const shown = businessHours(report.hours);
   return (
     <div className="space-y-6">
       <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
@@ -189,7 +113,7 @@ function ReportBody({ report, mall }: { report: SalesReportOut; mall: boolean })
       </div>
 
       <div className="grid gap-6 lg:grid-cols-2">
-        <Panel title="Best sellers" bodyClassName="p-0">
+        <Panel title="Best sellers" bodyClassName="overflow-hidden rounded-b-3xl pt-4">
           <DataTable
             bare
             rows={report.best_sellers}
@@ -208,7 +132,7 @@ function ReportBody({ report, mall }: { report: SalesReportOut; mall: boolean })
       </div>
 
       {mall && (
-        <Panel title="Stores" bodyClassName="p-0">
+        <Panel title="Stores" bodyClassName="overflow-hidden rounded-b-3xl pt-4">
           <DataTable
             bare
             rows={report.stores}
@@ -226,7 +150,7 @@ function ReportBody({ report, mall }: { report: SalesReportOut; mall: boolean })
       )}
 
       <div className="grid gap-6 lg:grid-cols-2">
-        <Panel title="GST summary" bodyClassName="p-0">
+        <Panel title="GST summary" bodyClassName="overflow-hidden rounded-b-3xl pt-4">
           <DataTable
             bare
             rows={report.gst}
@@ -242,7 +166,7 @@ function ReportBody({ report, mall }: { report: SalesReportOut; mall: boolean })
           />
         </Panel>
         {report.days.length > 1 && (
-          <Panel title="By day" bodyClassName="p-0">
+          <Panel title="By day" bodyClassName="overflow-hidden rounded-b-3xl pt-4">
             <DataTable
               bare
               rows={report.days}

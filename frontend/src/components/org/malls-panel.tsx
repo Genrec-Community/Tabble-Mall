@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useState, type FormEvent } from "react";
 import { toast } from "sonner";
+import { PageHeader } from "@/components/dash";
 import { DataTable, type Column } from "@/components/data-table";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -31,11 +32,12 @@ export function MallsPanel() {
   ];
 
   return (
-    <section className="space-y-4">
-      <div className="flex items-center justify-between">
-        <h1 className="font-display text-[1.75rem] leading-tight font-semibold tracking-tight">Malls</h1>
-        {canCreate && <NewMallButton orgId={orgId} onCreated={() => queryClient.invalidateQueries({ queryKey: ["malls", orgId] })} />}
-      </div>
+    <section className="space-y-6">
+      <PageHeader
+        title="Malls"
+        description="One QR code per mall opens every restaurant in it."
+        actions={canCreate && <NewMallButton orgId={orgId} onCreated={() => queryClient.invalidateQueries({ queryKey: ["malls", orgId] })} />}
+      />
       {malls.isLoading ? <p className="text-muted-foreground">Loading…</p> : <DataTable columns={columns} rows={malls.data ?? []} rowKey={(m) => m.id} empty="No malls yet." />}
     </section>
   );

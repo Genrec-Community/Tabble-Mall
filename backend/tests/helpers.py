@@ -31,3 +31,12 @@ async def customer_headers(client: httpx.AsyncClient, sms: FakeSms, phone: str) 
     r = await client.post(f"{base}/otp/verify", json={"phone": phone, "otp": sms.last_otp(phone)})
     assert r.status_code == 200, r.text
     return {"Authorization": f"Bearer {r.json()['access_token']}"}
+
+
+async def confirmed(
+    client: httpx.AsyncClient, headers: dict[str, str], password: str = DEFAULT_PASSWORD
+) -> dict[str, str]:
+    """``headers`` plus a fresh one-time token from typing the password again (for deletes)."""
+    r = await client.post(f"{STAFF}/confirm", json={"password": password}, headers=headers)
+    assert r.status_code == 200, r.text
+    return {**headers, "X-Confirm-Token": r.json()["confirm_token"]}

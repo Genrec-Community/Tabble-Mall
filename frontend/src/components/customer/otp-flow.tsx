@@ -56,9 +56,9 @@ export function OtpFlow({
       <form onSubmit={send} className="space-y-4">
         <div className="space-y-2">
           <Label htmlFor="phone">Mobile number</Label>
-          <Input id="phone" type="tel" inputMode="tel" autoComplete="tel" placeholder="98765 43210" value={phone} onChange={(e) => setPhone(e.target.value)} required />
+          <Input id="phone" type="tel" inputMode="tel" autoComplete="tel" placeholder="98765 43210" className="h-12 text-base" value={phone} onChange={(e) => setPhone(e.target.value)} required />
         </div>
-        <Button type="submit" className="w-full" disabled={busy}>Send code</Button>
+        <Button type="submit" className="h-12 w-full text-base" disabled={busy}>Send code</Button>
       </form>
     );
   }
@@ -67,9 +67,9 @@ export function OtpFlow({
       <p className="text-sm text-muted-foreground">We sent a 6-digit code to {phone}.</p>
       <div className="space-y-2">
         <Label htmlFor="code">Code</Label>
-        <Input id="code" inputMode="numeric" autoComplete="one-time-code" maxLength={6} value={code} onChange={(e) => setCode(e.target.value.replace(/\D/g, ""))} autoFocus required />
+        <Input id="code" inputMode="numeric" autoComplete="one-time-code" maxLength={6} className="h-12 text-center text-xl tracking-[0.4em]" value={code} onChange={(e) => setCode(e.target.value.replace(/\D/g, ""))} autoFocus required />
       </div>
-      <Button type="submit" className="w-full" disabled={busy || code.length !== 6}>{submitLabel}</Button>
+      <Button type="submit" className="h-12 w-full text-base" disabled={busy || code.length !== 6}>{submitLabel}</Button>
       <Button type="button" variant="ghost" className="w-full" onClick={() => setStep("phone")}>Use a different number</Button>
     </form>
   );

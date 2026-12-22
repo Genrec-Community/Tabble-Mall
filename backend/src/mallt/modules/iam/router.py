@@ -7,7 +7,9 @@ from mallt.core.logging import get_client_ip
 from mallt.modules.iam.deps import ClaimsDep, KvDep, SettingsDep, Staff, StaffAny
 from mallt.modules.iam.http import clear_refresh_cookie, require_csrf, set_refresh_cookie
 from mallt.modules.iam.schemas import (
+    ConfirmOut,
     PasswordChange,
+    PasswordConfirm,
     SessionOut,
     StaffLogin,
     StaffMe,
@@ -16,6 +18,7 @@ from mallt.modules.iam.schemas import (
     TotpSetupOut,
 )
 from mallt.modules.iam.staff_auth import StaffAuthService, TokenPair
+from mallt.modules.iam.stepup import CONFIRM_TTL_S, StepUpService
 
 staff_router = APIRouter(prefix="/api/v1/auth/staff", tags=["auth"])
 
@@ -108,6 +111,15 @@ async def staff_change_password(
         principal, claims.sid, body.current_password, body.new_password
     )
     return Response(status_code=status.HTTP_204_NO_CONTENT)
+
+
+@staff_router.post("/confirm")
+async def staff_confirm_password(
+    body: PasswordConfirm, principal: Staff, session: SessionDep, kv: KvDep
+) -> ConfirmOut:
+    """Type your password again before a permanent delete."""
+    token = await StepUpService(session, kv).confirm(principal, body.password)
+    return ConfirmOut(confirm_token=token, expires_in=CONFIRM_TTL_S)
 
 
 @staff_router.post("/totp/setup")

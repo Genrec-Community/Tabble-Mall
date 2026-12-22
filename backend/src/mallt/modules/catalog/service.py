@@ -55,6 +55,7 @@ from mallt.modules.catalog.schemas import (
     theme_from,
 )
 from mallt.modules.iam.authz import AuthzService, Principal
+from mallt.modules.iam.stepup import StepUpService
 from mallt.modules.platform.service import FeatureService
 from mallt.modules.tenancy.models import Store
 from mallt.modules.tenancy.service import TenancyService
@@ -84,6 +85,7 @@ class CatalogService:
         self.tenancy = TenancyService(session, kv)
         self.authz = AuthzService(session, kv)
         self.audit = AuditService(session)
+        self.stepup = StepUpService(session, kv)
         self.features = FeatureService(session)
         self.storage = storage
 
@@ -262,10 +264,11 @@ class CatalogService:
         return category
 
     async def delete_category(
-        self, principal: Principal, store_id: uuid.UUID, category_id: uuid.UUID
+        self, principal: Principal, store_id: uuid.UUID, category_id: uuid.UUID, confirm: str | None
     ) -> None:
         store, scope = await self._store(principal, store_id, P.STORE_PRODUCT_WRITE, write=True)
         category = await self._category(store, category_id)
+        await self.stepup.consume(principal, confirm)
         # Products keep existing (FK is SET NULL); make the in-session rows agree.
         for product in await self.repo.list_products(store.id):
             if product.category_id == category.id:
@@ -462,10 +465,11 @@ class CatalogService:
         return self.product_out(await self._product(store, product_id))
 
     async def archive_product(
-        self, principal: Principal, store_id: uuid.UUID, product_id: uuid.UUID
+        self, principal: Principal, store_id: uuid.UUID, product_id: uuid.UUID, confirm: str | None
     ) -> None:
         store, scope = await self._store(principal, store_id, P.STORE_PRODUCT_WRITE, write=True)
         product = await self._product(store, product_id)
+        await self.stepup.consume(principal, confirm)
         product.is_archived = True
         await self.repo.session.flush()
         await self._record(principal, "product.archived", "product", product.id, scope)

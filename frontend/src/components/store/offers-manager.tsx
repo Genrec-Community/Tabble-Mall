@@ -3,9 +3,11 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { toast } from "sonner";
+import { DeleteDialog } from "@/components/delete-dialog";
 import { NativeSelect } from "@/components/native-select";
 import { useStoreScope } from "@/components/store/use-store-scope";
-import { TicketPercent } from "lucide-react";
+import { TicketPercent, Trash2 } from "lucide-react";
+import { PageHeader } from "@/components/dash";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -86,12 +88,6 @@ export function OffersManager() {
     onSuccess: done,
     onError: fail,
   });
-  const remove = useMutation({
-    mutationFn: async (id: string) => ensureOk(await offersDeleteOffer({ path: { store_id: storeId, offer_id: id } })),
-    onSuccess: done,
-    onError: fail,
-  });
-
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
     const body = offerBody(draft);
@@ -103,18 +99,17 @@ export function OffersManager() {
 
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="font-display text-[1.75rem] leading-tight font-semibold tracking-tight">Offers and coupons</h1>
-        <p className="text-sm text-muted-foreground">
-          A discount comes out of your share of the order. Without a code it applies by itself; with a code it is a coupon customers type in. Only the best one applies per order.
-        </p>
-      </div>
+      <PageHeader
+        title="Offers and coupons"
+        description="A discount comes out of your share of the order. Without a code it applies by itself; with a code it is a coupon customers type in. Only the best one applies per order."
+      />
 
-      <ul className="space-y-2" aria-label="Your offers">
-        {offers.data?.length === 0 && <li className="rounded-xl border border-dashed px-4 py-8 text-center text-sm text-muted-foreground">No offers yet. Create your first one below.</li>}
+      <div className="grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_26rem]">
+      <ul className="space-y-3" aria-label="Your offers">
+        {offers.data?.length === 0 && <li className="rounded-2xl bg-muted/50 px-4 py-8 text-center text-sm text-muted-foreground">No offers yet. Create your first one here.</li>}
         {offers.data?.map((o: OfferOut) => (
-          <li key={o.id} className="flex flex-wrap items-center gap-3 rounded-xl border bg-card p-4 shadow-sm">
-            <span className="flex size-10 items-center justify-center rounded-lg bg-brand-tint text-brand-text" aria-hidden><TicketPercent className="size-5" /></span>
+          <li key={o.id} className="flex flex-wrap items-center gap-3 surface rounded-3xl p-4 sm:p-5">
+            <span className="flex size-12 items-center justify-center rounded-full well" aria-hidden><TicketPercent className="size-5" /></span>
             <div className="min-w-0 flex-1">
               <p className="font-medium">{o.title}</p>
               <p className="text-sm text-muted-foreground">{describeOffer(o)}{o.per_customer_limit ? " · once per customer" : ""}</p>
@@ -126,17 +121,24 @@ export function OffersManager() {
               {o.is_active ? "On" : "Off"}
             </label>
             {canWrite && (
-              <Button variant="ghost" size="sm" onClick={() => remove.mutate(o.id)} disabled={remove.isPending}>
-                Delete
-              </Button>
+              <DeleteDialog
+                trigger={<Button variant="ghost" size="sm" aria-label={`Delete ${o.title}`}><Trash2 aria-hidden />Delete</Button>}
+                title={`Delete “${o.title}”?`}
+                description="Customers stop getting it at once. To pause it instead, switch it off."
+                success="Offer deleted."
+                onDelete={async (headers) => {
+                  ensureOk(await offersDeleteOffer({ path: { store_id: storeId, offer_id: o.id }, headers }));
+                  await done();
+                }}
+              />
             )}
           </li>
         ))}
       </ul>
 
       {canWrite && (
-        <form onSubmit={submit} className="grid max-w-2xl gap-4 rounded-xl border bg-card p-5 shadow-sm sm:grid-cols-2" aria-label="New offer">
-          <h2 className="font-semibold sm:col-span-2">New offer</h2>
+        <form onSubmit={submit} className="grid gap-4 surface rounded-3xl p-5 sm:grid-cols-2 sm:p-6 xl:sticky xl:top-24" aria-label="New offer">
+          <h2 className="font-display text-lg font-semibold sm:col-span-2">New offer</h2>
           <div className="space-y-1 sm:col-span-2">
             <Label htmlFor="offer-title">Name customers see</Label>
             <Input id="offer-title" value={draft.title} onChange={set("title")} placeholder="20% off on weekdays" />
@@ -180,6 +182,7 @@ export function OffersManager() {
           </div>
         </form>
       )}
+      </div>
     </div>
   );
 }

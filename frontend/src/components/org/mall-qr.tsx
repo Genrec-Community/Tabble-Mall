@@ -54,10 +54,10 @@ export function MallQrCard({ slug, orgId, mallId }: { slug: string; orgId: strin
     URL.revokeObjectURL(a.href);
   };
   return (
-    <section className="flex flex-wrap items-start gap-4 rounded-xl border bg-card p-5 shadow-sm" aria-labelledby="mall-qr-heading">
+    <section className="flex flex-wrap items-start gap-5 surface rounded-3xl p-5 sm:p-6" aria-labelledby="mall-qr-heading">
       <QrImage svg={svg} label={`QR code for ${url ?? "the mall page"}`} className="size-32 rounded bg-white" />
       <div className="min-w-0 flex-1 space-y-2">
-        <h2 id="mall-qr-heading" className="text-lg font-semibold">Mall QR code</h2>
+        <h2 id="mall-qr-heading" className="font-display text-[1.0625rem] font-semibold">Mall QR code</h2>
         <p className="text-sm text-muted-foreground">
           One code for the whole mall. Put it at the entrance, the food court or anywhere: it opens every restaurant&apos;s menu, and customers pay once.
         </p>
@@ -68,7 +68,7 @@ export function MallQrCard({ slug, orgId, mallId }: { slug: string; orgId: strin
             size="sm"
             variant="ghost"
             disabled={!url}
-            onClick={() => url && navigator.clipboard.writeText(url).then(() => toast.success("Link copied."))}
+            onClick={() => url && navigator.clipboard.writeText(url).then(() => toast.success("Link copied."), () => toast.error("Could not copy the link."))}
           >
             Copy link
           </Button>
@@ -92,14 +92,14 @@ export function MallQrPosters() {
   return (
     <div className="space-y-6">
       <div className="space-y-3 print:hidden">
-        <Link href={`/org/${orgId}/malls/${mallId}`} className="text-sm text-muted-foreground underline-offset-4 hover:underline">← {mall.data.name}</Link>
-        <h1 className="font-display text-[1.75rem] leading-tight font-semibold tracking-tight">QR posters</h1>
+        <Link href={`/org/${orgId}/malls/${mallId}`} className="inline-block text-sm text-muted-foreground underline-offset-4 hover:underline">← {mall.data.name}</Link>
+        <h1 className="font-display text-[1.875rem] leading-tight font-semibold tracking-tight">QR posters</h1>
         <p className="text-sm text-muted-foreground">
           Every poster has the same code. The place name only helps your team put each one in the right spot.
         </p>
         <div className="max-w-md space-y-1">
           <Label htmlFor="qr-places">Places, one per line (optional)</Label>
-          <textarea id="qr-places" rows={4} value={places} onChange={(e) => setPlaces(e.target.value)} className="w-full rounded-md border bg-transparent px-3 py-2 text-sm" />
+          <textarea id="qr-places" rows={4} value={places} onChange={(e) => setPlaces(e.target.value)} className="field w-full rounded-xl border border-input px-3.5 py-2.5 text-sm" />
         </div>
         <Button onClick={() => window.print()} disabled={!svg}>Print {labels.length === 1 ? "poster" : `${labels.length} posters`}</Button>
       </div>

@@ -2,7 +2,7 @@ import uuid
 from dataclasses import dataclass
 from datetime import datetime
 
-from sqlalchemy import func, select, text, update
+from sqlalchemy import delete, func, select, text, update
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -65,6 +65,16 @@ class IamRepository:
     async def staff_by_ids(self, ids: list[uuid.UUID]) -> list[StaffUser]:
         stmt = select(StaffUser).where(StaffUser.id.in_(ids)).order_by(StaffUser.username)
         return list((await self.session.execute(stmt)).scalars())
+
+    async def delete_assignments_at(self, scope: Scope) -> list[uuid.UUID]:
+        """Remove every role held at this scope or beneath it; returns whose they were."""
+        column, value = {
+            ScopeType.ORGANIZATION: (RoleAssignment.organization_id, scope.organization_id),
+            ScopeType.MALL: (RoleAssignment.mall_id, scope.mall_id),
+            ScopeType.STORE: (RoleAssignment.store_id, scope.store_id),
+        }[scope.type]
+        stmt = delete(RoleAssignment).where(column == value).returning(RoleAssignment.staff_user_id)
+        return list(set((await self.session.execute(stmt)).scalars()))
 
     async def staff_ids_at(self, scope: Scope) -> list[uuid.UUID]:
         """Staff holding any role at this scope or beneath it."""

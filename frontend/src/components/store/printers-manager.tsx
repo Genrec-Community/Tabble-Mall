@@ -87,10 +87,10 @@ export function PrintersManager() {
     <section className="space-y-5">
       <PageHeader title="Printers" description="A small program on the counter PC prints kitchen tickets and bills. Set it up once, in three steps." />
 
-      <div className="space-y-3 rounded-xl border bg-card p-5 shadow-sm">
+      <div className="space-y-3 surface rounded-2xl p-5">
         <h2 className="flex items-center gap-3 font-semibold"><span className="num flex size-7 items-center justify-center rounded-full bg-brand-tint text-sm text-brand-text" aria-hidden>1</span><span><span className="sr-only">1. </span>The PC next to your printers</span></h2>
         <p className="text-sm text-muted-foreground">Install the MallT print agent on that PC. It finds the printers connected to it and prints your orders automatically. Nothing prints until a PC is paired and running.</p>
-        <ul className="divide-y overflow-hidden rounded-lg border">
+        <ul className="divide-y overflow-hidden rounded-xl bg-muted/40">
           {(agents.data ?? []).length === 0 && <li className="p-3 text-sm text-muted-foreground">No PC paired yet.</li>}
           {(agents.data ?? []).map((a) => (
             <li key={a.id} className="flex flex-wrap items-center gap-3 p-3">
@@ -110,10 +110,10 @@ export function PrintersManager() {
         </form>
       </div>
 
-      <div className="space-y-3 rounded-xl border bg-card p-5 shadow-sm">
+      <div className="space-y-3 surface rounded-2xl p-5">
         <h2 className="flex items-center gap-3 font-semibold"><span className="num flex size-7 items-center justify-center rounded-full bg-brand-tint text-sm text-brand-text" aria-hidden>2</span><span><span className="sr-only">2. </span>Printers found on your PC</span></h2>
         {onlineAgents.length === 0 && <p className="text-sm text-muted-foreground">Pair and start the agent to see printers here.</p>}
-        <ul className="divide-y overflow-hidden rounded-lg border">
+        <ul className="divide-y overflow-hidden rounded-xl bg-muted/40">
           {(detected.data ?? []).length === 0 && onlineAgents.length > 0 && <li className="p-3 text-sm text-muted-foreground">No printers reported yet. If your printer is on the network, press “Scan network”.</li>}
           {(detected.data ?? []).map((d) => (
             <DetectedRow key={d.key + d.agent_id} d={d} added={known.has(`${d.connection}|${d.target}`)} onUse={(role) => setAdding({ name: d.name, role, connection: d.connection, target: d.target, paper_width: 32 })} />
@@ -122,9 +122,9 @@ export function PrintersManager() {
         <Button variant="outline" size="sm" onClick={() => setAdding({ role: "kitchen", connection: "lan", target: "", paper_width: 32 })}>Add a network printer by address</Button>
       </div>
 
-      <div className="space-y-3 rounded-xl border bg-card p-5 shadow-sm">
+      <div className="space-y-3 surface rounded-2xl p-5">
         <h2 className="flex items-center gap-3 font-semibold"><span className="num flex size-7 items-center justify-center rounded-full bg-brand-tint text-sm text-brand-text" aria-hidden>3</span><span><span className="sr-only">3. </span>Your printers</span></h2>
-        <ul className="divide-y overflow-hidden rounded-lg border">
+        <ul className="divide-y overflow-hidden rounded-xl bg-muted/40">
           {(printers.data ?? []).length === 0 && <li className="p-3 text-sm text-muted-foreground">No printers set up yet.</li>}
           {(printers.data ?? []).map((p) => (
             <li key={p.id} className="flex flex-wrap items-center gap-3 p-3">

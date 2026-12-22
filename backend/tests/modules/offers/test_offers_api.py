@@ -4,6 +4,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from mallt.modules.orders.models import StoreOrder
 from mallt.modules.payments.provider import FakePaymentProvider
+from tests.helpers import confirmed
 from tests.modules.catalog.conftest import World
 from tests.modules.orders.conftest import CART, Menu, line
 
@@ -40,7 +41,11 @@ async def test_store_owner_creates_lists_toggles_and_deletes_offers(
         f"{offers_url(world)}/{offer['id']}/active", json={"is_active": False}, headers=world.owner
     )
     assert off.json()["is_active"] is False
-    gone = await client.delete(f"{offers_url(world)}/{offer['id']}", headers=world.owner)
+    unconfirmed = await client.delete(f"{offers_url(world)}/{offer['id']}", headers=world.owner)
+    assert unconfirmed.status_code == 403
+    gone = await client.delete(
+        f"{offers_url(world)}/{offer['id']}", headers=await confirmed(client, world.owner)
+    )
     assert gone.status_code == 204
     assert (await client.get(offers_url(world), headers=world.owner)).json() == []
 

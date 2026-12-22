@@ -60,7 +60,7 @@ export function CountdownRing({ order }: { order: CustomerStoreOrderOut }) {
     <div className="flex items-center gap-4">
       <div className="relative size-28 shrink-0">
         <svg viewBox="0 0 100 100" className="size-full -rotate-90" aria-hidden="true">
-          <circle cx="50" cy="50" r={R} fill="none" strokeWidth="8" className="stroke-white/10" />
+          <circle cx="50" cy="50" r={R} fill="none" strokeWidth="8" className="stroke-secondary" />
           <circle
             cx="50"
             cy="50"
@@ -163,7 +163,7 @@ export function FullScreenButton({ onClick }: { onClick: () => void }) {
     <button
       type="button"
       onClick={onClick}
-      className="mx-auto mt-2 flex min-h-10 items-center gap-1.5 rounded-full border border-border px-4 text-xs font-semibold text-foreground hover:border-gold/50"
+      className="btn-quiet btn-motion mx-auto mt-4 flex min-h-11 items-center gap-1.5 rounded-full px-5 text-[0.8125rem] font-semibold"
     >
       <Maximize2 className="size-3.5" aria-hidden="true" /> Show code full screen
     </button>

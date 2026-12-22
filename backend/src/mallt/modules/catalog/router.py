@@ -21,7 +21,7 @@ from mallt.modules.catalog.schemas import (
     SettingsUpdate,
 )
 from mallt.modules.catalog.service import CatalogService
-from mallt.modules.iam.deps import KvDep, Staff
+from mallt.modules.iam.deps import ConfirmToken, KvDep, Staff
 
 
 def get_storage(request: Request) -> Storage:
@@ -92,9 +92,13 @@ async def update_category(
     "/stores/{store_id}/categories/{category_id}", status_code=status.HTTP_204_NO_CONTENT
 )
 async def delete_category(
-    store_id: uuid.UUID, category_id: uuid.UUID, principal: Staff, svc: Svc
+    store_id: uuid.UUID,
+    category_id: uuid.UUID,
+    principal: Staff,
+    svc: Svc,
+    confirm: ConfirmToken = None,
 ) -> Response:
-    await svc.delete_category(principal, store_id, category_id)
+    await svc.delete_category(principal, store_id, category_id, confirm)
     return Response(status_code=status.HTTP_204_NO_CONTENT)
 
 
@@ -131,9 +135,13 @@ async def update_product(
 
 @router.delete("/stores/{store_id}/products/{product_id}", status_code=status.HTTP_204_NO_CONTENT)
 async def archive_product(
-    store_id: uuid.UUID, product_id: uuid.UUID, principal: Staff, svc: Svc
+    store_id: uuid.UUID,
+    product_id: uuid.UUID,
+    principal: Staff,
+    svc: Svc,
+    confirm: ConfirmToken = None,
 ) -> Response:
-    await svc.archive_product(principal, store_id, product_id)
+    await svc.archive_product(principal, store_id, product_id, confirm)
     return Response(status_code=status.HTTP_204_NO_CONTENT)
 
 

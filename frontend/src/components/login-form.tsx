@@ -37,25 +37,25 @@ export function LoginForm() {
   }
 
   return (
-    <Card className="w-full gap-5 border-0 bg-transparent py-0 shadow-none">
-      <CardHeader className="px-0">
-        <CardTitle className="text-2xl font-semibold tracking-tight">Staff sign in</CardTitle>
+    <Card className="w-full gap-5">
+      <CardHeader>
+        <CardTitle className="font-display text-2xl font-semibold tracking-tight">Staff sign in</CardTitle>
         <CardDescription>For platform, organization and store teams.</CardDescription>
       </CardHeader>
-      <CardContent className="px-0">
+      <CardContent>
         <form onSubmit={submit} className="space-y-4">
           <div className="space-y-2">
             <Label htmlFor="username">Username</Label>
-            <Input id="username" autoComplete="username" value={username} onChange={(e) => setUsername(e.target.value)} required />
+            <Input id="username" className="h-11" autoComplete="username" value={username} onChange={(e) => setUsername(e.target.value)} required />
           </div>
           <div className="space-y-2">
             <Label htmlFor="password">Password</Label>
-            <Input id="password" type="password" autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} required />
+            <Input id="password" className="h-11" type="password" autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} required />
           </div>
           {needsTotp && (
             <div className="space-y-2">
               <Label htmlFor="totp">Authenticator code</Label>
-              <Input id="totp" inputMode="numeric" autoComplete="one-time-code" maxLength={6} value={totp} onChange={(e) => setTotp(e.target.value)} autoFocus required />
+              <Input id="totp" className="num h-11" inputMode="numeric" autoComplete="one-time-code" maxLength={6} value={totp} onChange={(e) => setTotp(e.target.value)} autoFocus required />
             </div>
           )}
           <Button type="submit" size="lg" className="h-11 w-full" disabled={busy}>
