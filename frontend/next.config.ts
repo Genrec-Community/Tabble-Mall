@@ -7,6 +7,11 @@ const apiProxyUrl = process.env.DEMO_API === "1" ? undefined : process.env.API_P
 
 const nextConfig: NextConfig = {
   output: "standalone",
+  experimental: {
+    // Vercel restores the previous build's cache, and with it Turbopack once shipped an old
+    // globals.css with new pages (2026-12-22: no background on the phone tab bar). Build clean.
+    turbopackFileSystemCacheForBuild: false,
+  },
   async rewrites() {
     return apiProxyUrl
       ? [{ source: "/api/:path*", destination: `${apiProxyUrl}/api/:path*` }]
